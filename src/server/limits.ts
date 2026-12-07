@@ -7,7 +7,7 @@ export const LIMITS = {
   /** Live plans one client may request per minute. */
   perClientPerMinute: 6,
   /** Credits this instance may spend on live calls per hour. */
-  creditsPerHour: 250,
+  creditsPerHour: 400,
   /** Live per-coin derivatives calls in one plan (holdings + proxy instruments). */
   liveCallsPerPlan: 14,
 };
