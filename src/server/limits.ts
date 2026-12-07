@@ -20,17 +20,21 @@ let hourCredits = 0;
 export const CREDIT_RESERVE = 2_000;
 
 /**
- * Client identity for rate limiting. On Vercel, `x-vercel-forwarded-for` is set by the platform
- * and cannot be forged by the caller; elsewhere use the right-most hop our own proxy appended.
+ * Client identity for rate limiting. On Vercel, `x-vercel-forwarded-for` is set by the platform and
+ * cannot be forged by the caller. Proxy headers are trusted only when TRUSTED_PROXY=1 says a proxy we
+ * run sets them; otherwise every caller shares one key. The hourly credit budget caps spending either way.
  */
 export function clientKey(request: Request): string {
   const vercel = request.headers.get("x-vercel-forwarded-for");
-  if (vercel) return vercel.split(",")[0].trim();
-  const real = request.headers.get("x-real-ip");
-  if (real) return real.trim();
-  const hops = request.headers.get("x-forwarded-for")?.split(",").map((h) => h.trim()).filter(Boolean) ?? [];
-  return hops[hops.length - 1] ?? "local";
+  if (process.env.VERCEL && vercel) return vercel.split(",")[0].trim();
+  if (process.env.TRUSTED_PROXY === "1") {
+    const hops = request.headers.get("x-forwarded-for")?.split(",").map((h) => h.trim()).filter(Boolean) ?? [];
+    return hops[hops.length - 1] ?? request.headers.get("x-real-ip")?.trim() ?? "shared";
+  }
+  return "shared";
 }
+
+const MAX_CLIENTS = 10_000;
 
 /** Returns a reason when this client or this instance is over its live budget, else null (and records the hit). */
 export function liveBudgetDenied(client: string, now = Date.now()): string | null {
@@ -43,8 +47,13 @@ export function liveBudgetDenied(client: string, now = Date.now()): string | nul
   if (hits.length >= LIMITS.perClientPerMinute) return "too many live plans from this client in the last minute";
   hits.push(now);
   clients.set(client, hits);
-  if (clients.size > 5_000) {
+  if (clients.size > MAX_CLIENTS / 2) {
     for (const [k, v] of clients) if (!v.some((t) => now - t < 60_000)) clients.delete(k);
+  }
+  // Hard cap: drop the oldest-inserted clients first.
+  for (const k of clients.keys()) {
+    if (clients.size <= MAX_CLIENTS) break;
+    clients.delete(k);
   }
   return null;
 }
