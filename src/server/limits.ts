@@ -36,7 +36,11 @@ export function clientKey(request: Request): string {
 
 const MAX_CLIENTS = 10_000;
 
-/** Returns a reason when this client or this instance is over its live budget, else null (and records the hit). */
+/**
+ * Returns a reason when this client or this instance is over its live budget. Otherwise returns null,
+ * records the hit and reserves the worst case in the same synchronous step, so concurrent requests
+ * cannot all pass the check before any of them has reserved. The caller must settle the reservation.
+ */
 export function liveBudgetDenied(client: string, now = Date.now()): string | null {
   if (now - hourStart > 3_600_000) {
     hourStart = now;
@@ -47,6 +51,7 @@ export function liveBudgetDenied(client: string, now = Date.now()): string | nul
   if (hits.length >= LIMITS.perClientPerMinute) return "too many live plans from this client in the last minute";
   hits.push(now);
   clients.set(client, hits);
+  hourCredits += worstCaseCredits();
   if (clients.size > MAX_CLIENTS / 2) {
     for (const [k, v] of clients) if (!v.some((t) => now - t < 60_000)) clients.delete(k);
   }

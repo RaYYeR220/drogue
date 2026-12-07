@@ -3,7 +3,7 @@ import type { Receipt } from "@/cmc/receipt";
 import type { PerpMarket } from "@/domain/types";
 import { DEFAULT_POLICY, enrichMarket, pickVenues, trustMarket, type Leg } from "@/engine/venues";
 import { chargedCredits } from "@/cmc/receipt";
-import { CREDIT_RESERVE, liveBudgetDenied, reserveCredits, settleCredits } from "./limits";
+import { CREDIT_RESERVE, liveBudgetDenied, settleCredits, worstCaseCredits } from "./limits";
 import { PlanInputError } from "./plan-service";
 import { loadSnapshot } from "./snapshot";
 
@@ -46,7 +46,7 @@ export async function coverage(sel: { id?: number; symbol?: string; notionalUsd?
   let markets: PerpMarket[] = snap.perps.filter((m) => m.baseId === coin.id);
   let receipts: Receipt[] = [];
   if (process.env.CMC_PRO_API_KEY && !liveBudgetDenied(client)) {
-    reserveCredits(1);
+    // liveBudgetDenied reserved the worst case; settle it once below.
     let spent = 0;
     try {
       if ((await getKeyUsage()).data.creditsLeft >= CREDIT_RESERVE) {
@@ -59,7 +59,7 @@ export async function coverage(sel: { id?: number; symbol?: string; notionalUsd?
     } catch {
       mode = "snapshot";
     } finally {
-      settleCredits(1, spent);
+      settleCredits(worstCaseCredits(), spent);
     }
   }
   const policy = { ...DEFAULT_POLICY, venueSlugs: sel.venues?.length ? sel.venues : undefined };

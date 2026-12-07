@@ -14,7 +14,7 @@ import type { Coin, LiqRow, PerpMarket, Venue } from "@/domain/types";
 import { buildPlan, type HedgePlan } from "@/engine/plan";
 import type { HoldingInput } from "@/engine/route";
 import { DEFAULT_POLICY, type TrustPolicy } from "@/engine/venues";
-import { CREDIT_RESERVE, LIMITS, liveBudgetDenied, reserveCredits, settleCredits, worstCaseCredits } from "./limits";
+import { CREDIT_RESERVE, LIMITS, liveBudgetDenied, settleCredits, worstCaseCredits } from "./limits";
 import { indexMarkets, loadSnapshot, type Snapshot } from "./snapshot";
 
 export const PlanRequestSchema = z.object({
@@ -110,9 +110,12 @@ export async function planHedge(input: unknown, client = "local"): Promise<PlanR
 
   let mode: "live" | "snapshot" = "snapshot";
   let creditsBefore: number | null = null;
-  const denied = !req.snapshot && process.env.CMC_PRO_API_KEY ? liveBudgetDenied(client) : null;
+  const wantsLive = !req.snapshot && Boolean(process.env.CMC_PRO_API_KEY);
+  const denied = wantsLive ? liveBudgetDenied(client) : null;
+  // A passed check has already reserved the worst case; every path below settles it exactly once.
+  const reserved = wantsLive && !denied ? worstCaseCredits() : 0;
   if (denied) notes.push(`Answered from the snapshot: ${denied}.`);
-  else if (!req.snapshot && process.env.CMC_PRO_API_KEY) {
+  else if (wantsLive) {
     try {
       const usage = (await getKeyUsage()).data;
       creditsBefore = usage.creditsLeft;
@@ -134,15 +137,11 @@ export async function planHedge(input: unknown, client = "local"): Promise<PlanR
     liveReceipts.push(...r.receipts);
     return r.data;
   };
-  if (mode === "live") {
-    const reserved = worstCaseCredits();
-    reserveCredits(reserved);
-    try {
-      await runLive();
-    } finally {
-      // Count what was charged even when a later call failed.
-      settleCredits(reserved, chargedCredits(liveReceipts));
-    }
+  try {
+    if (mode === "live") await runLive();
+  } finally {
+    // Release the reservation, keeping what was charged even when a later call failed.
+    if (reserved) settleCredits(reserved, chargedCredits(liveReceipts));
   }
   async function runLive(): Promise<void> {
     const ls: Sources = { price: {}, perps: {}, history: {}, venues: null, liquidations: null };

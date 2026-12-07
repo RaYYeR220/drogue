@@ -86,3 +86,16 @@ describe("decodeBag", () => {
     expect(decodeBag("BTC:1e999,SOL:2,ETH:-1,LINK:abc")).toEqual([{ symbol: "SOL", amount: 2 }]);
   });
 });
+
+describe("credit reservation", () => {
+  it("reserves inside the budget check, so the hourly cap holds under concurrency", async () => {
+    const { liveBudgetDenied, resetLimits, settleCredits, worstCaseCredits, LIMITS } = await import("@/server/limits");
+    resetLimits();
+    const passes = Array.from({ length: 40 }, (_, i) => liveBudgetDenied(`client-${i}`, 1_000)).filter((x) => x === null).length;
+    expect(passes).toBe(Math.floor(LIMITS.creditsPerHour / worstCaseCredits()));
+    // Settling an unused reservation frees the budget again.
+    for (let i = 0; i < passes; i++) settleCredits(worstCaseCredits(), 0);
+    expect(liveBudgetDenied("late-client", 1_000)).toBeNull();
+    resetLimits();
+  });
+});
