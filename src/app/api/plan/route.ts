@@ -1,3 +1,4 @@
+import { clientKey } from "@/server/limits";
 import { PlanInputError, planHedge } from "@/server/plan-service";
 
 export const maxDuration = 60;
@@ -11,7 +12,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "body must be JSON" }, { status: 400 });
   }
   try {
-    return Response.json(await planHedge(body));
+    return Response.json(await planHedge(body, clientKey(request)));
   } catch (e) {
     if (e instanceof PlanInputError) return Response.json({ error: e.message }, { status: 400 });
     console.error(e);

@@ -14,6 +14,7 @@ import type { Coin, LiqRow, PerpMarket, Venue } from "@/domain/types";
 import { buildPlan, type HedgePlan } from "@/engine/plan";
 import type { HoldingInput } from "@/engine/route";
 import { DEFAULT_POLICY, type TrustPolicy } from "@/engine/venues";
+import { LIMITS, liveBudgetDenied, spendCredits } from "./limits";
 import { indexMarkets, loadSnapshot, type Snapshot } from "./snapshot";
 
 export const PlanRequestSchema = z.object({
@@ -92,7 +93,7 @@ function receiptFor(snap: Snapshot, endpoint: string, id?: number): string | nul
   return r?.id ?? null;
 }
 
-export async function planHedge(input: unknown): Promise<PlanResponse> {
+export async function planHedge(input: unknown, client = "local"): Promise<PlanResponse> {
   const parsed = PlanRequestSchema.safeParse(input);
   if (!parsed.success) throw new PlanInputError(parsed.error.issues.map((i) => i.message).join("; "));
   const req = parsed.data;
@@ -111,7 +112,9 @@ export async function planHedge(input: unknown): Promise<PlanResponse> {
 
   let mode: "live" | "snapshot" = "snapshot";
   let creditsBefore: number | null = null;
-  if (!req.snapshot && process.env.CMC_PRO_API_KEY) {
+  const denied = !req.snapshot && process.env.CMC_PRO_API_KEY ? liveBudgetDenied(client) : null;
+  if (denied) notes.push(`Answered from the snapshot: ${denied}.`);
+  else if (!req.snapshot && process.env.CMC_PRO_API_KEY) {
     try {
       const usage = (await getKeyUsage()).data;
       creditsBefore = usage.creditsLeft;
@@ -139,7 +142,10 @@ export async function planHedge(input: unknown): Promise<PlanResponse> {
       }
       // Fresh perps for every holding; snapshot perps for everything else until we know the instruments.
       const live = new Map<number, PerpMarket[]>();
-      for (const c of coins.filter((x) => !x.isStable)) {
+      let liveCalls = 0;
+      // Largest holdings first; past the per-plan cap, the rest use snapshot perps.
+      for (const c of coins.filter((x) => !x.isStable).sort((a, b) => b.amount * b.priceUsd - a.amount * a.priceUsd)) {
+        if (++liveCalls > LIMITS.liveCallsPerPlan) break;
         const pr = await getPerpsByCrypto(c.id);
         live.set(c.id, take(pr));
         sources.perps[c.id] = pr.receipts[0].id;
@@ -151,6 +157,7 @@ export async function planHedge(input: unknown): Promise<PlanResponse> {
       const firstPlan = buildPlan(toHoldings(coins, prices), { returns: snap.returns, ...firstIdx, liquidations: new Map() });
       for (const inst of firstPlan.instruments) {
         if (live.has(inst.id)) continue;
+        if (++liveCalls > LIMITS.liveCallsPerPlan) break;
         const pr = await getPerpsByCrypto(inst.id);
         live.set(inst.id, take(pr));
         sources.perps[inst.id] = pr.receipts[0].id;
@@ -198,6 +205,7 @@ export async function planHedge(input: unknown): Promise<PlanResponse> {
   let credits: PlanResponse["credits"];
   if (mode === "live" && creditsBefore !== null) {
     const used = receipts.reduce((s, r) => s + r.creditCount, 0);
+    spendCredits(used);
     credits = { used, left: creditsBefore - used };
   }
   if (mode === "snapshot" && !notes.length) notes.push("Prices and perp markets come from the dated snapshot.");

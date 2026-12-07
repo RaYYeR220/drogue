@@ -67,3 +67,14 @@ describe("searchCoins", () => {
     expect(searchCoins("sol")[0].symbol).toBe("SOL");
   });
 });
+
+describe("live budget guard", () => {
+  it("answers from the snapshot once a client exceeds its per-minute live budget", async () => {
+    const { liveBudgetDenied, resetLimits, LIMITS } = await import("@/server/limits");
+    resetLimits();
+    for (let i = 0; i < LIMITS.perClientPerMinute; i++) expect(liveBudgetDenied("1.2.3.4", 1_000)).toBeNull();
+    expect(liveBudgetDenied("1.2.3.4", 1_000)).toMatch(/too many live plans/);
+    expect(liveBudgetDenied("5.6.7.8", 1_000)).toBeNull();
+    resetLimits();
+  });
+});
