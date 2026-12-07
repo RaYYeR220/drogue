@@ -1,16 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+  // The dated CoinMarketCap snapshot is read at runtime by the API routes.
+  outputFileTracingIncludes: {
+    "/api/**": ["./data/**/*", "./results/**/*"],
+    "/*": ["./data/**/*", "./results/**/*"],
   },
 };
 
