@@ -42,7 +42,7 @@ export function liveBudgetDenied(client: string, now = Date.now()): string | nul
     hourStart = now;
     hourCredits = 0;
   }
-  if (hourCredits >= LIMITS.creditsPerHour) return "the live CoinMarketCap budget for this hour is spent";
+  if (hourCredits + worstCaseCredits() > LIMITS.creditsPerHour) return "the live CoinMarketCap budget for this hour is spent";
   const hits = (clients.get(client) ?? []).filter((t) => now - t < 60_000);
   if (hits.length >= LIMITS.perClientPerMinute) return "too many live plans from this client in the last minute";
   hits.push(now);
@@ -58,8 +58,19 @@ export function liveBudgetDenied(client: string, now = Date.now()): string | nul
   return null;
 }
 
-export function spendCredits(n: number): void {
+/** Most credits one live plan can spend: venues, quotes, liquidations, plus the per-coin perp calls. */
+export function worstCaseCredits(): number {
+  return 3 + LIMITS.liveCallsPerPlan;
+}
+
+/** Hold the worst case before the calls, so concurrent requests can't all slip under the cap. */
+export function reserveCredits(n: number): void {
   hourCredits += n;
+}
+
+/** Release what a reservation didn't use. */
+export function settleCredits(reserved: number, spent: number): void {
+  hourCredits += spent - reserved;
 }
 
 export function resetLimits(): void {

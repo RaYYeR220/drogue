@@ -51,12 +51,15 @@ export function Planner() {
         const payload = json as PlanPayload;
         setData(payload);
         // Fill in names and ids the server resolved, so the bag reads clearly and the URL pins exact coins.
-        setRows((prev) =>
-          prev.map((r) => {
-            const h = payload.plan.holdings.find((x) => (r.id ? x.id === r.id : x.symbol.toUpperCase() === r.symbol.toUpperCase()));
-            return h ? { ...r, id: h.id, symbol: h.symbol, name: h.name } : r;
-          }),
-        );
+        const pinned = bag.map((r) => {
+          const h = payload.plan.holdings.find((x) => (r.id ? x.id === r.id : x.symbol.toUpperCase() === r.symbol.toUpperCase()));
+          return h ? { ...r, id: h.id, symbol: h.symbol, name: h.name } : r;
+        });
+        setRows(pinned);
+        // Re-write the link with CoinMarketCap ids, so a shared plan always means the same coins.
+        const q2 = new URLSearchParams({ b: encodeBag(pinned) });
+        if (venueSlugs.length) q2.set("v", venueSlugs.join(","));
+        router.replace(`/plan?${q2.toString()}`, { scroll: false });
       } catch (e) {
         setError((e as Error).message);
       } finally {

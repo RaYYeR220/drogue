@@ -145,6 +145,7 @@ export async function cmcGet<T>(
     tier: keyless ? "keyless" : "keyed",
     httpStatus,
     creditCount: Number(env.status?.credit_count ?? 0),
+    cached: Boolean(hit),
     fetchedAt,
     cmcTimestamp: env.status?.timestamp,
     sha256,

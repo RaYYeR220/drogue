@@ -31,3 +31,12 @@ Written before the final run. The final run uses bag seed **2** on test windows 
   - tail median HE: DROGUE 0.875 → 0.865;
   - target 4 (DROGUE vs BTC_BETA): 0.0997 vs 0.2664 → 0.1017 vs 0.2573;
   - target 5 (DROGUE vs BTC_BETA): 0.1222 vs 0.1133 → 0.1304 vs 0.1287.
+- 2026-12-07 19:45 CET. A code review found that the forward selection in `routeHolding` depended on candidate order: from the second instrument on, a later candidate had to beat the running leader by the gain bar. It now scores every candidate, takes the best, and adds it only if it clears the bar. Everything was re-run. Changes:
+  - median HE: no change in any bag type;
+  - target 4: 0.1017 → 0.1032 vs 0.2573;
+  - target 5: 0.1304 → 0.1306 vs 0.1287;
+  - census proxy counts: no change;
+  - every target still passes.
+- Clarifications (no change to results):
+  - The proxy's reported R² is measured on the last 30 days of each fit window. Those days are held back from the weights but used to choose the basket, so the figure is optimistic. The UI now says "on held-back days" instead of "out of sample". The walk-forward test above is the out-of-sample measure.
+  - The coin universe and which coins have a perp come from the 2026-12-07 snapshot, so the test has survivorship bias: coins that died during the year are absent.

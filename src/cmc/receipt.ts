@@ -13,6 +13,8 @@ export interface Receipt {
   tier: Tier;
   httpStatus: number;
   creditCount: number;
+  /** Served from Drogue's cache: the credits were charged once, when it was first fetched. */
+  cached?: boolean;
   /** When this process received the bytes (or when the snapshot was taken). */
   fetchedAt: string;
   /** `status.timestamp` reported by CoinMarketCap. */
@@ -69,4 +71,9 @@ export function dedupeReceipts(list: Receipt[]): Receipt[] {
     out.push(r);
   }
   return out;
+}
+
+/** Credits actually charged by these receipts (cached answers cost nothing again). */
+export function chargedCredits(list: Receipt[]): number {
+  return list.reduce((s, r) => s + (r.cached ? 0 : r.creditCount), 0);
 }

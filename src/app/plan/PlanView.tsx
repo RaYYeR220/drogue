@@ -109,7 +109,7 @@ export function PlanView({ data, onReceipt }: { data: PlanPayload; onReceipt: (i
                     <Num receipt={data.sources.history[h.id]} onReceipt={onReceipt} title="Fitted on CoinMarketCap daily history">
                       {pct(h.route.validationR2, 0)}
                     </Num>{" "}
-                    of its daily moves out of sample
+                    of its daily moves on held-back days
                   </>
                 ) : (
                   h.route.reason
@@ -128,7 +128,9 @@ export function PlanView({ data, onReceipt }: { data: PlanPayload; onReceipt: (i
               <header className={s.instHead}>
                 <span className={s.sym}>{i.symbol}-PERP</span>
                 <span className={s.instSize}>{usd(i.notionalUsd)}</span>
-                <span className={`${s.squeeze} ${s[`sq${i.squeeze.level}`]}`}>{i.squeeze.level === "calm" ? "No squeeze signs" : i.squeeze.level === "watch" ? "Watch" : "Squeeze risk"}</span>
+                <span className={`${s.squeeze} ${s[`sq${i.squeeze.level}`]}`}>
+                  {i.squeeze.level === "calm" ? "No squeeze signs" : i.squeeze.level === "watch" ? "Watch" : i.squeeze.level === "hot" ? "Squeeze risk" : "No liquidation data"}
+                </span>
               </header>
               {i.from.length > 1 || i.from[0]?.id !== i.id ? (
                 <p className={s.from}>

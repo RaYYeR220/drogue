@@ -207,7 +207,7 @@
         "kind": "NAKED",
         "r2": 0.115669277611534,
         "weights": "",
-        "reason": "the best liquid proxy explains 12% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 12% of its daily moves on held-back days"
       },
       {
         "id": 2694,
@@ -216,16 +216,16 @@
         "kind": "PROXY",
         "r2": 0.8135618989955694,
         "weights": "0.55×BTC + 0.24×BNB",
-        "reason": "no trusted perp; 0.55×BTC + 0.24×BNB explains 81% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.55×BTC + 0.24×BNB explains 81% of its daily moves on held-back days"
       },
       {
         "id": 16086,
         "symbol": "BTT",
         "rank": 90,
         "kind": "PROXY",
-        "r2": 0.41460164847427294,
-        "weights": "0.31×BTC + 0.15×ETH",
-        "reason": "no trusted perp; 0.31×BTC + 0.15×ETH explains 41% of its daily moves out of sample"
+        "r2": 0.41547007349792864,
+        "weights": "0.39×BTC + 0.05×NEAR",
+        "reason": "no trusted perp; 0.39×BTC + 0.05×NEAR explains 42% of its daily moves on held-back days"
       },
       {
         "id": 1659,
@@ -234,7 +234,7 @@
         "kind": "PROXY",
         "r2": 0.4948297158944511,
         "weights": "0.48×ETH + 0.25×BNB",
-        "reason": "no trusted perp; 0.48×ETH + 0.25×BNB explains 49% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.48×ETH + 0.25×BNB explains 49% of its daily moves on held-back days"
       },
       {
         "id": 2394,
@@ -243,7 +243,7 @@
         "kind": "PROXY",
         "r2": 0.28716517109548245,
         "weights": "0.28×BTC + 0.51×XRP",
-        "reason": "no trusted perp; 0.28×BTC + 0.51×XRP explains 29% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.28×BTC + 0.51×XRP explains 29% of its daily moves on held-back days"
       },
       {
         "id": 1168,
@@ -252,7 +252,7 @@
         "kind": "PROXY",
         "r2": 0.5841883445764362,
         "weights": "0.56×ETH",
-        "reason": "no trusted perp; 0.56×ETH explains 58% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.56×ETH explains 58% of its daily moves on held-back days"
       },
       {
         "id": 9816,
@@ -261,7 +261,7 @@
         "kind": "NAKED",
         "r2": -0.07889083207929004,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 30636,
@@ -270,7 +270,7 @@
         "kind": "PROXY",
         "r2": 0.49642973139596824,
         "weights": "0.82×ETH",
-        "reason": "no trusted perp; 0.82×ETH explains 50% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.82×ETH explains 50% of its daily moves on held-back days"
       },
       {
         "id": 10180,
@@ -279,7 +279,7 @@
         "kind": "PROXY",
         "r2": 0.30651833144121476,
         "weights": "0.30×ETH",
-        "reason": "no trusted perp; 0.30×ETH explains 31% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.30×ETH explains 31% of its daily moves on held-back days"
       },
       {
         "id": 4041,
@@ -288,7 +288,7 @@
         "kind": "NAKED",
         "r2": -0.08400823107450828,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 37322,
@@ -297,7 +297,7 @@
         "kind": "PROXY",
         "r2": 0.3174719614210869,
         "weights": "0.36×BTC",
-        "reason": "no trusted perp; 0.36×BTC explains 32% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.36×BTC explains 32% of its daily moves on held-back days"
       },
       {
         "id": 2467,
@@ -306,7 +306,7 @@
         "kind": "PROXY",
         "r2": 0.8274188565152873,
         "weights": "0.41×SOL + 0.37×BTC + 0.13×HYPE",
-        "reason": "no trusted perp; 0.41×SOL + 0.37×BTC + 0.13×HYPE explains 83% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.41×SOL + 0.37×BTC + 0.13×HYPE explains 83% of its daily moves on held-back days"
       },
       {
         "id": 20969,
@@ -315,7 +315,7 @@
         "kind": "PROXY",
         "r2": 0.20773699888435349,
         "weights": "0.31×ADA + 0.19×NEAR",
-        "reason": "no trusted perp; 0.31×ADA + 0.19×NEAR explains 21% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.31×ADA + 0.19×NEAR explains 21% of its daily moves on held-back days"
       },
       {
         "id": 9104,
@@ -324,7 +324,7 @@
         "kind": "PROXY",
         "r2": 0.6090068590356943,
         "weights": "0.90×XRP",
-        "reason": "no trusted perp; 0.90×XRP explains 61% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.90×XRP explains 61% of its daily moves on held-back days"
       },
       {
         "id": 30933,
@@ -333,7 +333,7 @@
         "kind": "PROXY",
         "r2": 0.3635479422040224,
         "weights": "0.54×DOGE",
-        "reason": "no trusted perp; 0.54×DOGE explains 36% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.54×DOGE explains 36% of its daily moves on held-back days"
       },
       {
         "id": 42538,
@@ -351,7 +351,7 @@
         "kind": "NAKED",
         "r2": 0.0036158514899217176,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 38341,
@@ -360,16 +360,16 @@
         "kind": "NAKED",
         "r2": 0.007398309263370928,
         "weights": "",
-        "reason": "the best liquid proxy explains 1% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 1% of its daily moves on held-back days"
       },
       {
         "id": 29160,
         "symbol": "HTX",
         "rank": 208,
         "kind": "PROXY",
-        "r2": 0.9154507735199845,
-        "weights": "0.58×TRX + 0.07×XRP + 0.04×BNB",
-        "reason": "no trusted perp; 0.58×TRX + 0.07×XRP + 0.04×BNB explains 92% of its daily moves out of sample"
+        "r2": 0.9288886289436881,
+        "weights": "0.57×TRX + 0.09×DOGE + 0.03×ASTER",
+        "reason": "no trusted perp; 0.57×TRX + 0.09×DOGE + 0.03×ASTER explains 93% of its daily moves on held-back days"
       },
       {
         "id": 37745,
@@ -378,7 +378,7 @@
         "kind": "NAKED",
         "r2": -0.3100090654926855,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 20279,
@@ -387,16 +387,16 @@
         "kind": "NAKED",
         "r2": 0.0011044844094552086,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 41876,
         "symbol": "PEARL",
         "rank": 213,
         "kind": "PROXY",
-        "r2": 0.1523355387226475,
-        "weights": "0.36×ZEC + 0.38×ETH",
-        "reason": "no trusted perp; 0.36×ZEC + 0.38×ETH explains 15% of its daily moves out of sample"
+        "r2": 0.1595438154962917,
+        "weights": "0.26×ZEC + 0.29×NEAR",
+        "reason": "no trusted perp; 0.26×ZEC + 0.29×NEAR explains 16% of its daily moves on held-back days"
       },
       {
         "id": 28853,
@@ -405,7 +405,7 @@
         "kind": "PROXY",
         "r2": 0.9814576061310168,
         "weights": "0.54×SOL",
-        "reason": "no trusted perp; 0.54×SOL explains 98% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.54×SOL explains 98% of its daily moves on held-back days"
       },
       {
         "id": 3987,
@@ -414,7 +414,7 @@
         "kind": "NAKED",
         "r2": -0.00044775672177488346,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 27048,
@@ -423,7 +423,7 @@
         "kind": "NAKED",
         "r2": 0.08555809662155345,
         "weights": "",
-        "reason": "the best liquid proxy explains 9% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 9% of its daily moves on held-back days"
       },
       {
         "id": 40986,
@@ -432,7 +432,7 @@
         "kind": "NAKED",
         "r2": -0.10655582722174417,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 33537,
@@ -441,7 +441,7 @@
         "kind": "NAKED",
         "r2": -0.012858048714458281,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 5305,
@@ -450,7 +450,7 @@
         "kind": "NAKED",
         "r2": -0.009864253917919452,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 38948,
@@ -459,7 +459,7 @@
         "kind": "NAKED",
         "r2": -0.005079694144449087,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 34261,
@@ -468,7 +468,7 @@
         "kind": "NAKED",
         "r2": 0.019995433740633173,
         "weights": "",
-        "reason": "the best liquid proxy explains 2% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 2% of its daily moves on held-back days"
       },
       {
         "id": 40215,
@@ -477,7 +477,7 @@
         "kind": "PROXY",
         "r2": 0.20426664770149328,
         "weights": "0.20×SOL + 0.18×BNB + 0.19×HYPE",
-        "reason": "no trusted perp; 0.20×SOL + 0.18×BNB + 0.19×HYPE explains 20% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.20×SOL + 0.18×BNB + 0.19×HYPE explains 20% of its daily moves on held-back days"
       },
       {
         "id": 11374,
@@ -486,7 +486,7 @@
         "kind": "NAKED",
         "r2": -376.4604574758018,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 7184,
@@ -495,7 +495,7 @@
         "kind": "PROXY",
         "r2": 0.16380104956138009,
         "weights": "0.20×BNB + 0.07×XMR",
-        "reason": "no trusted perp; 0.20×BNB + 0.07×XMR explains 16% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.20×BNB + 0.07×XMR explains 16% of its daily moves on held-back days"
       },
       {
         "id": 29960,
@@ -504,7 +504,7 @@
         "kind": "PROXY",
         "r2": 0.28567413537497344,
         "weights": "0.25×BNB + 0.19×BTC",
-        "reason": "no trusted perp; 0.25×BNB + 0.19×BTC explains 29% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.25×BNB + 0.19×BTC explains 29% of its daily moves on held-back days"
       },
       {
         "id": 39686,
@@ -513,7 +513,7 @@
         "kind": "PROXY",
         "r2": 0.2839565434906762,
         "weights": "0.54×ETH + 0.44×NEAR",
-        "reason": "no trusted perp; 0.54×ETH + 0.44×NEAR explains 28% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.54×ETH + 0.44×NEAR explains 28% of its daily moves on held-back days"
       },
       {
         "id": 2941,
@@ -522,7 +522,7 @@
         "kind": "NAKED",
         "r2": -2.5034837869419846e-7,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 25194,
@@ -531,7 +531,7 @@
         "kind": "PROXY",
         "r2": 0.17428612778198593,
         "weights": "0.05×ZEC + 0.07×HYPE",
-        "reason": "no trusted perp; 0.05×ZEC + 0.07×HYPE explains 17% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.05×ZEC + 0.07×HYPE explains 17% of its daily moves on held-back days"
       },
       {
         "id": 36743,
@@ -540,7 +540,7 @@
         "kind": "PROXY",
         "r2": 0.6337791818450071,
         "weights": "0.53×DOGE + 0.31×ETH + 0.30×LINK",
-        "reason": "no trusted perp; 0.53×DOGE + 0.31×ETH + 0.30×LINK explains 63% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.53×DOGE + 0.31×ETH + 0.30×LINK explains 63% of its daily moves on held-back days"
       },
       {
         "id": 2099,
@@ -549,7 +549,7 @@
         "kind": "NAKED",
         "r2": -1.3772908592051523,
         "weights": "",
-        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+        "reason": "the best liquid proxy explains 0% of its daily moves on held-back days"
       },
       {
         "id": 2499,
@@ -558,7 +558,7 @@
         "kind": "PROXY",
         "r2": 0.28357939065188886,
         "weights": "0.46×DOGE",
-        "reason": "no trusted perp; 0.46×DOGE explains 28% of its daily moves out of sample"
+        "reason": "no trusted perp; 0.46×DOGE explains 28% of its daily moves on held-back days"
       }
     ]
   },

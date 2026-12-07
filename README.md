@@ -81,11 +81,11 @@ The test covers <!--v:eval.design.bagsPerType|int-->100<!--/v--> random bags per
 | Tail (#151–420) | <!--v:eval.summary.tail.medianHE.BTC_1TO1|frac-->28.1%<!--/v--> | <!--v:eval.summary.tail.medianHE.BTC_BETA|frac-->30.3%<!--/v--> | **<!--v:eval.summary.tail.medianHE.DROGUE|frac-->86.5%<!--/v-->** |
 
 - **Negative control.** The same hedge applied to returns shifted 15 days removes nothing (median <!--v:eval.summary.mid.medianHE.NEG_CONTROL|frac-->-84.6%<!--/v--> for mid caps). The effect is real, not an artefact.
-- **Coins with no usable perp.** The proxy basket is not better than a BTC × beta short on the median, and we don't claim it is. It refuses more often: the hedge added variance in <!--v:eval.targets.3.values.DROGUE|frac-->10.2%<!--/v--> of these cases for Drogue and in <!--v:eval.targets.3.values.BTC_BETA|frac-->25.7%<!--/v--> for the beta short.
+- **Coins with no usable perp.** The proxy basket is not better than a BTC × beta short on the median, and we don't claim it is. It refuses more often: the hedge added variance in <!--v:eval.targets.3.values.DROGUE|frac-->10.3%<!--/v--> of these cases for Drogue and in <!--v:eval.targets.3.values.BTC_BETA|frac-->25.7%<!--/v--> for the beta short.
 - **Honest limits.**
   - A perp leg is modelled as spot plus tracking noise sized from CMC's `index_basis`.
   - Funding is not inside the variance numbers, because CMC has no funding history.
-  - Perp availability is taken from the snapshot date.
+  - Perp availability and the coin universe come from the snapshot date, so coins that died during the year are not in the test.
   - The data is one year, in a bear market.
 
 ## Run it

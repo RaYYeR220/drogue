@@ -48,7 +48,7 @@ export function Receipts({ receipts, focus, onClose }: { receipts: Receipt[]; fo
                 <code>{Object.entries(r.params).map(([k, v]) => `${k}=${v.length > 60 ? `${v.slice(0, 60)}…` : v}`).join("&") || "—"}</code>
               </dd>
               <dt>credits</dt>
-              <dd>{r.creditCount}</dd>
+              <dd>{r.cached ? `${r.creditCount} (cached, not charged again)` : r.creditCount}</dd>
               <dt>CMC time</dt>
               <dd>{r.cmcTimestamp ?? r.fetchedAt}</dd>
               <dt>sha256</dt>

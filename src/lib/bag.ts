@@ -57,7 +57,7 @@ export function decodeBag(s: string | null | undefined): BagRow[] {
   return s
     .split(",")
     .map((part) => part.trim().split(":"))
-    .filter(([k, v]) => k && v && Number(v) > 0)
+    .filter(([k, v]) => k && v && Number.isFinite(Number(v)) && Number(v) > 0 && Number(v) <= 1e15)
     .slice(0, 25)
     .map(([k, v]) => (/^\d+$/.test(k) ? { id: Number(k), symbol: k, amount: Number(v) } : { symbol: k.toUpperCase(), amount: Number(v) }));
 }

@@ -148,7 +148,9 @@ describe("squeezeRead", () => {
     const calm = trustedMarkets([market({ fundingRate: 0.0001 })], new Map([[270, venue()]]));
     const liq = { id: 1, symbol: "BTC", long1h: 0, short1h: 0, long4h: 0, short4h: 0, long24h: 1e6, short24h: 5e6, total24h: 6e6, updatedAt: "" };
     expect(squeezeRead(liq, calm).level).toBe("hot");
-    expect(squeezeRead(undefined, calm).level).toBe("calm");
+    expect(squeezeRead(liq ? { ...liq, long24h: 5e6, short24h: 1e6 } : undefined, calm).level).toBe("calm");
+    // No liquidation row is reported as unknown, never as calm.
+    expect(squeezeRead(undefined, calm).level).toBe("unknown");
   });
 });
 
@@ -177,5 +179,30 @@ describe("buildPlan", () => {
     expect(plan.risk.varianceRemoved).toBeGreaterThan(0.6);
     expect(plan.risk.worstWeek).not.toBeNull();
     expect(plan.risk.worstWeek!.hedgedUsd).toBeGreaterThan(plan.risk.worstWeek!.unhedgedUsd);
+  });
+});
+
+describe("review fixes", () => {
+  it("never books positive carry from a venue whose funding interval is assumed", () => {
+    const v = new Map([[998, venue({ id: 998, slug: "unknownfund", rank: 12 })]]);
+    const ms = trustedMarkets([market({ venueId: 998, venueSlug: "unknownfund", fundingRate: 0.001 })], v);
+    const { legs } = pickVenues(ms, 1000);
+    expect(legs[0].intervalAssumed).toBe(true);
+    expect(legs[0].carryUsd).toBe(0);
+  });
+
+  it("only counts seven consecutive calendar days as a worst week", async () => {
+    const { riskRead } = await import("@/engine/plan");
+    const { ReturnStore } = await import("@/engine/returns");
+    // Prices with a 3-day hole: the window across the hole must be skipped.
+    // Four days, a three-day hole, then forty consecutive days.
+    const day = (n: number) => new Date(Date.UTC(2026, 0, 1 + n)).toISOString().slice(0, 10);
+    const t = [0, 1, 2, 3, ...Array.from({ length: 40 }, (_, i) => 7 + i)].map(day);
+    const close = t.map((_, i) => (i === 4 ? 60 : 100 * (1 + 0.01 * Math.sin(i))));
+    const store = new ReturnStore([{ id: 1, t, close }]);
+    const lines = [{ id: 1, symbol: "X", name: "X", amount: 1, priceUsd: 100, valueUsd: 100, route: { kind: "NAKED" as const, reason: "", weights: [], validationR2: null, fitDays: 0 } }];
+    const r = riskRead(lines, [], store, 365);
+    const span = (Date.parse(r.worstWeek!.end) - Date.parse(r.worstWeek!.start)) / 86_400_000;
+    expect(span).toBe(6);
   });
 });

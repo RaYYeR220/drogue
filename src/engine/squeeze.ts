@@ -1,7 +1,7 @@
 import type { LiqRow } from "@/domain/types";
 import { weightedFundingPer8h, type TrustedMarket } from "./venues";
 
-export type SqueezeLevel = "calm" | "watch" | "hot";
+export type SqueezeLevel = "calm" | "watch" | "hot" | "unknown";
 
 export interface SqueezeRead {
   level: SqueezeLevel;
@@ -29,8 +29,8 @@ export function squeezeRead(liq: LiqRow | undefined, markets: TrustedMarket[]): 
   const shortLiqToOi = oi > 0 && liq ? shortLiq24h / oi : null;
   const reasons: string[] = [];
   let level: SqueezeLevel = "calm";
-  const raise = (l: SqueezeLevel) => {
-    if (l === "hot" || (l === "watch" && level === "calm")) level = l;
+  const raise = (l: "watch" | "hot") => {
+    if (l === "hot" || level === "calm") level = l;
   };
 
   if (fundingPer8h !== null && fundingPer8h < -0.0003) {
@@ -47,6 +47,9 @@ export function squeezeRead(liq: LiqRow | undefined, markets: TrustedMarket[]): 
     raise("watch");
     reasons.push(`shorts took ${Math.round(shortShare * 100)}% of the last 24 h liquidations`);
   }
-  if (level === "calm") reasons.push("no sign of a short squeeze");
+  if (level === "calm" && !liq) {
+    level = "unknown";
+    reasons.push("CoinMarketCap has no liquidation data for it");
+  } else if (level === "calm") reasons.push("no sign of a short squeeze");
   return { level, reasons, fundingPer8h, shortLiq24h, longLiq24h, shortShare, shortLiqToOi };
 }

@@ -105,6 +105,7 @@ export async function getLiquidations(sel: { ids?: number[]; limit?: number } = 
   type Raw = Parameters<typeof normalizeLiquidations>[0] & { has_more?: boolean };
   const out: LiqRow[] = [];
   const receipts: Receipt[] = [];
+  if (sel.ids && sel.ids.length === 0) return { data: [], receipts: [] };
   if (sel.ids?.length) {
     const ids = [...new Set(sel.ids)].sort((a, b) => a - b);
     for (let i = 0; i < ids.length; i += 100) {

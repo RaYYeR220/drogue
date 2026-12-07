@@ -73,7 +73,7 @@ export interface Route {
   kind: RouteKind;
   reason: string;
   weights: RouteWeight[];
-  /** Out-of-sample R² on the last `valDays` of the fit window (PROXY/NAKED). */
+  /** R² on the last `valDays` of the fit window, held back from the weights (used to pick the basket, so optimistic). */
   validationR2: number | null;
   fitDays: number;
 }
@@ -139,20 +139,21 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
   const chosen: number[] = [];
   let bestR2 = -Infinity;
   while (chosen.length < cfg.maxInstruments) {
+    // Score every remaining candidate, then add the best one only if it clears the gain bar.
     let pick: number | null = null;
-    let pickR2 = bestR2;
+    let pickR2 = -Infinity;
     for (const c of candidates) {
       if (chosen.includes(c.id)) continue;
       const ids = [...chosen, c.id];
       const Xtr = design(ids, 0, split);
       const w = nnlsRidge(Xtr, y.slice(0, split), cfg.lambdaPerObs * split);
       const score = r2(y.slice(split), predict(design(ids, split, dates.length), w));
-      if (score > pickR2 + (chosen.length ? cfg.minGain : 0)) {
+      if (score > pickR2) {
         pickR2 = score;
         pick = c.id;
       }
     }
-    if (pick === null) break;
+    if (pick === null || !(pickR2 > bestR2 + (chosen.length ? cfg.minGain : 0))) break;
     chosen.push(pick);
     bestR2 = pickR2;
   }
@@ -161,7 +162,7 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
     const pct = Math.max(0, Math.round((Number.isFinite(bestR2) ? bestR2 : 0) * 100));
     return {
       kind: "NAKED",
-      reason: `${thin}the best liquid proxy explains ${pct}% of its daily moves out of sample`,
+      reason: `${thin}the best liquid proxy explains ${pct}% of its daily moves on held-back days`,
       weights: [],
       validationR2: Number.isFinite(bestR2) ? bestR2 : null,
       fitDays: dates.length,
@@ -175,7 +176,7 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
     .filter((w) => w.ratio > 1e-4);
   return {
     kind: "PROXY",
-    reason: `${thin || "no trusted perp; "}${weights.map((w) => `${w.ratio.toFixed(2)}×${w.symbol}`).join(" + ")} explains ${Math.round(bestR2 * 100)}% of its daily moves out of sample`,
+    reason: `${thin || "no trusted perp; "}${weights.map((w) => `${w.ratio.toFixed(2)}×${w.symbol}`).join(" + ")} explains ${Math.round(bestR2 * 100)}% of its daily moves on held-back days`,
     weights,
     validationR2: bestR2,
     fitDays: dates.length,

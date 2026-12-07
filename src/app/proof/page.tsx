@@ -162,7 +162,10 @@ export default function ProofPage() {
         <ul className={s.limits}>
           <li>A perp leg is modelled as the coin&apos;s spot return plus tracking noise sized from the <code>index_basis</code> CoinMarketCap reports. Real basis can jump in a crash.</li>
           <li>Funding is not charged inside the variance numbers: CoinMarketCap has no funding history. The planner shows today&apos;s funding as weekly cost or income instead.</li>
-          <li>Which coins have a perp is taken from the {e.asOf.slice(0, 10)} snapshot and applied to past windows.</li>
+          <li>
+            Which coins have a perp, and the coin universe itself (today&apos;s top 420 with a full year of history), come from the {e.asOf.slice(0, 10)} snapshot and are applied to past windows: coins that died
+            during the year are not in the test.
+          </li>
           <li>One year of daily data (the Basic plan&apos;s history window) and a bear market. {e.windows.length} held-out windows of 30 days.</li>
         </ul>
       </section>

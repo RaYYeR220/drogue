@@ -9,12 +9,12 @@ import {
 } from "@/cmc/endpoints";
 import { CmcError } from "@/cmc/client";
 import { sectorTags } from "@/cmc/normalize";
-import { dedupeReceipts, type Receipt } from "@/cmc/receipt";
+import { chargedCredits, dedupeReceipts, type Receipt } from "@/cmc/receipt";
 import type { Coin, LiqRow, PerpMarket, Venue } from "@/domain/types";
 import { buildPlan, type HedgePlan } from "@/engine/plan";
 import type { HoldingInput } from "@/engine/route";
 import { DEFAULT_POLICY, type TrustPolicy } from "@/engine/venues";
-import { CREDIT_RESERVE, LIMITS, liveBudgetDenied, spendCredits } from "./limits";
+import { CREDIT_RESERVE, LIMITS, liveBudgetDenied, reserveCredits, settleCredits, worstCaseCredits } from "./limits";
 import { indexMarkets, loadSnapshot, type Snapshot } from "./snapshot";
 
 export const PlanRequestSchema = z.object({
@@ -24,7 +24,7 @@ export const PlanRequestSchema = z.object({
         .object({
           id: z.number().int().positive().optional(),
           symbol: z.string().trim().min(1).max(20).optional(),
-          amount: z.number().finite().positive(),
+          amount: z.number().finite().positive().max(1e15),
         })
         .refine((h) => h.id !== undefined || h.symbol !== undefined, "each holding needs an id or a symbol"),
     )
@@ -128,59 +128,85 @@ export async function planHedge(input: unknown, client = "local"): Promise<PlanR
   let liqRows: LiqRow[] = snap.liquidations.coins;
   const prices = new Map(coins.map((c) => [c.id, c.priceUsd]));
 
+  // Live receipts are kept aside and only become part of the answer if every live call succeeds.
+  const liveReceipts: Receipt[] = [];
+  const takeLive = <T>(r: WithReceipts<T>) => {
+    liveReceipts.push(...r.receipts);
+    return r.data;
+  };
   if (mode === "live") {
+    const reserved = worstCaseCredits();
+    reserveCredits(reserved);
     try {
       await runLive();
     } finally {
-      // Count what was spent even when a later call failed.
-      spendCredits(receipts.reduce((s, r) => s + r.creditCount, 0));
+      // Count what was charged even when a later call failed.
+      settleCredits(reserved, chargedCredits(liveReceipts));
     }
   }
   async function runLive(): Promise<void> {
+    const ls: Sources = { price: {}, perps: {}, history: {}, venues: null, liquidations: null };
     try {
       const vr = await getDerivVenues();
-      venues = take(vr);
-      sources.venues = vr.receipts[0].id;
+      const liveVenues = takeLive(vr);
+      ls.venues = vr.receipts[0].id;
       const qr = await getQuotes(coins.map((c) => c.id));
-      for (const q of take(qr)) {
-        prices.set(q.id, q.priceUsd);
-        sources.price[q.id] = qr.receipts[0].id;
+      const livePrices = new Map<number, number>();
+      for (const q of takeLive(qr)) {
+        livePrices.set(q.id, q.priceUsd);
+        ls.price[q.id] = qr.receipts[0].id;
       }
-      // Fresh perps for every holding; snapshot perps for everything else until we know the instruments.
+      const priced = new Map([...prices, ...livePrices]);
+      // Fresh perps for every holding (largest first); past the per-plan cap the rest keep snapshot perps.
       const live = new Map<number, PerpMarket[]>();
+      const stale: string[] = [];
       let liveCalls = 0;
-      // Largest holdings first; past the per-plan cap, the rest use snapshot perps.
       for (const c of coins.filter((x) => !x.isStable).sort((a, b) => b.amount * b.priceUsd - a.amount * a.priceUsd)) {
-        if (++liveCalls > LIMITS.liveCallsPerPlan) break;
+        if (++liveCalls > LIMITS.liveCallsPerPlan) {
+          stale.push(c.symbol);
+          continue;
+        }
         const pr = await getPerpsByCrypto(c.id);
-        live.set(c.id, take(pr));
-        sources.perps[c.id] = pr.receipts[0].id;
+        live.set(c.id, takeLive(pr));
+        ls.perps[c.id] = pr.receipts[0].id;
       }
       const merge = () => [...snap.perps.filter((m) => !live.has(m.baseId)), ...[...live.values()].flat()];
-      perps = merge();
-      // First pass to learn which proxy instruments the plan uses, then refresh those too.
-      const firstIdx = indexMarkets(perps, venues, snap.universe, snap.returns, policy);
-      const firstPlan = buildPlan(toHoldings(coins, prices), { returns: snap.returns, ...firstIdx, liquidations: new Map() });
+      // A first pass learns which proxy instruments the plan uses; refresh those too.
+      const firstIdx = indexMarkets(merge(), liveVenues, snap.universe, snap.returns, policy);
+      const firstPlan = buildPlan(toHoldings(coins, priced), { returns: snap.returns, ...firstIdx, liquidations: new Map() });
       for (const inst of firstPlan.instruments) {
         if (live.has(inst.id)) continue;
-        if (++liveCalls > LIMITS.liveCallsPerPlan) break;
+        if (++liveCalls > LIMITS.liveCallsPerPlan) {
+          stale.push(inst.symbol);
+          continue;
+        }
         const pr = await getPerpsByCrypto(inst.id);
-        live.set(inst.id, take(pr));
-        sources.perps[inst.id] = pr.receipts[0].id;
+        live.set(inst.id, takeLive(pr));
+        ls.perps[inst.id] = pr.receipts[0].id;
       }
+      // Liquidations for the instruments the final plan actually shorts.
+      const finalIdx = indexMarkets(merge(), liveVenues, snap.universe, snap.returns, policy);
+      const finalIds = buildPlan(toHoldings(coins, priced), { returns: snap.returns, ...finalIdx, liquidations: new Map() }).instruments.map((i) => i.id);
+      let liveLiq: LiqRow[] = [];
+      if (finalIds.length) {
+        const lr = await getLiquidations({ ids: finalIds });
+        liveLiq = takeLive(lr);
+        ls.liquidations = lr.receipts[0]?.id ?? null;
+      }
+      // Every call succeeded: commit.
+      venues = liveVenues;
       perps = merge();
-      const lr = await getLiquidations({ ids: firstPlan.instruments.map((i) => i.id) });
-      liqRows = take(lr);
-      sources.liquidations = lr.receipts[0]?.id ?? null;
+      if (finalIds.length) liqRows = liveLiq;
+      for (const [id, p] of livePrices) prices.set(id, p);
+      Object.assign(sources, ls);
+      receipts.push(...liveReceipts);
+      if (stale.length) notes.push(`Per-plan live call cap reached: perp markets for ${stale.join(", ")} come from the snapshot.`);
     } catch (e) {
       mode = "snapshot";
-      venues = snap.venues;
-      perps = snap.perps;
-      liqRows = snap.liquidations.coins;
-      for (const c of coins) prices.set(c.id, c.priceUsd);
-      sources.price = {};
-      sources.perps = {};
-      notes.push(`A live CoinMarketCap call failed (${e instanceof CmcError ? `${e.code} on ${e.endpoint}` : (e as Error).message}); this plan uses the snapshot.`);
+      const spent = chargedCredits(liveReceipts);
+      notes.push(
+        `A live CoinMarketCap call failed (${e instanceof CmcError ? `${e.code} on ${e.endpoint}` : (e as Error).message}) after ${spent} credit${spent === 1 ? "" : "s"}; this plan uses the snapshot.`,
+      );
     }
   }
 
@@ -210,7 +236,7 @@ export async function planHedge(input: unknown, client = "local"): Promise<PlanR
 
   let credits: PlanResponse["credits"];
   if (mode === "live" && creditsBefore !== null) {
-    const used = receipts.reduce((s, r) => s + r.creditCount, 0);
+    const used = chargedCredits(receipts);
     credits = { used, left: creditsBefore - used };
   }
   if (mode === "snapshot" && !notes.length) notes.push("Prices and perp markets come from the dated snapshot.");

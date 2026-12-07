@@ -129,7 +129,7 @@ export default function CensusPage() {
         <h2 className={s.h2}>Coins with no perp of their own</h2>
         <p>
           {c.proxies.coinsWithoutPerp} coins in the top {c.universe} have no trusted perp. For {c.proxies.proxied} of them ({pct(c.proxies.proxiedPct)}), a basket of at most three liquid perps explains at least 15% of their daily moves
-          out of sample (median {Math.round(c.proxies.medianR2 * 100)}%). The other {c.proxies.naked} move with nothing liquid, and Drogue says so instead of selling a hedge that isn&apos;t one.
+          on held-back days (median {Math.round(c.proxies.medianR2 * 100)}%). The other {c.proxies.naked} move with nothing liquid, and Drogue says so instead of selling a hedge that isn&apos;t one.
         </p>
         <div className={s.twoCol}>
           <table className={s.table}>

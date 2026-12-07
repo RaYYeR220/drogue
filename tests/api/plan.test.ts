@@ -19,6 +19,7 @@ describe("planHedge input", () => {
     [{ holdings: [{ amount: 3 }] }, /id or a symbol/],
     [{ holdings: Array.from({ length: 26 }, () => ({ symbol: "SOL", amount: 1 })) }, /at most 25/],
     [{ holdings: [{ symbol: "NOTACOIN123", amount: 1 }] }, /not in the CoinMarketCap top 500/],
+    [{ holdings: [{ symbol: "SOL", amount: 1e300 }] }, /less than or equal|too big|1000000000000000/i],
   ])("rejects %j", async (input, msg) => {
     const err = await planHedge(input).catch((e) => e);
     expect(err).toBeInstanceOf(PlanInputError);
@@ -76,5 +77,12 @@ describe("live budget guard", () => {
     expect(liveBudgetDenied("1.2.3.4", 1_000)).toMatch(/too many live plans/);
     expect(liveBudgetDenied("5.6.7.8", 1_000)).toBeNull();
     resetLimits();
+  });
+});
+
+describe("decodeBag", () => {
+  it("drops non-finite and absurd amounts from a shared link", async () => {
+    const { decodeBag } = await import("@/lib/bag");
+    expect(decodeBag("BTC:1e999,SOL:2,ETH:-1,LINK:abc")).toEqual([{ symbol: "SOL", amount: 2 }]);
   });
 });

@@ -158,7 +158,8 @@ export function pickVenues(
       fundingPer8h: m.fundingPer8h,
       intervalH: m.intervalH,
       intervalAssumed: m.intervalAssumed,
-      carryUsd: take * m.carry7dPerUsd * (horizonDays / 7),
+      // An unconfirmed interval may overstate income by up to 8x: count it only when it costs.
+      carryUsd: take * (m.intervalAssumed ? Math.min(0, m.carry7dPerUsd) : m.carry7dPerUsd) * (horizonDays / 7),
       feesUsd: take * 2 * m.takerFee,
       feeAssumed: m.feeAssumed,
       oiUsd: m.oiUsd,

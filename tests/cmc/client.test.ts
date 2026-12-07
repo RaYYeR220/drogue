@@ -91,6 +91,11 @@ describe("cmcGet", () => {
     const b = await cmcGet("/v1/z", { q: "1" }, { fetchImpl: fn, apiKey: KEY, cacheDir: null, ttlSec: 60 });
     expect(calls.length).toBe(1);
     expect(b.receipt.id).toBe(a.receipt.id);
+    // A cached answer is not charged twice.
+    const { chargedCredits } = await import("@/cmc/receipt");
+    expect(a.receipt.cached).toBe(false);
+    expect(b.receipt.cached).toBe(true);
+    expect(chargedCredits([a.receipt, b.receipt])).toBe(1);
   });
 
   it("serves a repeat call from the disk cache across memory resets", async () => {

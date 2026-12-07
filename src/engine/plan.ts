@@ -172,8 +172,11 @@ export function riskRead(lines: HoldingLine[], instruments: InstrumentLine[], re
   const vh = variance(hedged);
 
   let worst: WorstWeek | null = null;
+  const day = (d: string) => Date.parse(`${d}T00:00:00Z`) / 86_400_000;
   for (let t = 6; t < dates.length; t++) {
     const from = t - 6;
+    // Seven consecutive calendar days only: a gap in the shared history would stretch the week.
+    if (day(dates[t]) - day(dates[from]) !== 6) continue;
     const cum = (id: number) => R.get(id)!.slice(from, t + 1).reduce((s, x) => s + x, 0);
     const unhedged = included.reduce((s, l) => s + l.valueUsd * (Math.exp(cum(l.id)) - 1), 0);
     const shortPnl = hedges.reduce((s, h) => s - h.filledUsd * (Math.exp(cum(h.id)) - 1), 0);
