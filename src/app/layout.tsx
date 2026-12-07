@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   openGraph: { title: "Drogue · Hold the bag. Short its shadow.", description: "A perp hedge for the coins you won't sell, on CoinMarketCap data.", type: "website" },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={mono.variable}>
       <head>
