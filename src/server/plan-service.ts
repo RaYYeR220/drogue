@@ -14,7 +14,7 @@ import type { Coin, LiqRow, PerpMarket, Venue } from "@/domain/types";
 import { buildPlan, type HedgePlan } from "@/engine/plan";
 import type { HoldingInput } from "@/engine/route";
 import { DEFAULT_POLICY, type TrustPolicy } from "@/engine/venues";
-import { LIMITS, liveBudgetDenied, spendCredits } from "./limits";
+import { CREDIT_RESERVE, LIMITS, liveBudgetDenied, spendCredits } from "./limits";
 import { indexMarkets, loadSnapshot, type Snapshot } from "./snapshot";
 
 export const PlanRequestSchema = z.object({
@@ -61,8 +61,6 @@ export interface PlanResponse {
   credits?: { used: number; left: number };
 }
 
-/** Keep the live path inside the Basic plan during judging; below this we answer from the snapshot. */
-const CREDIT_RESERVE = 2_000;
 
 function resolve(snap: Snapshot, req: PlanRequest): { coins: Array<Coin & { amount: number }>; unknown: string[] } {
   const byId = new Map(snap.universe.map((c) => [c.id, c]));
@@ -131,6 +129,14 @@ export async function planHedge(input: unknown, client = "local"): Promise<PlanR
   const prices = new Map(coins.map((c) => [c.id, c.priceUsd]));
 
   if (mode === "live") {
+    try {
+      await runLive();
+    } finally {
+      // Count what was spent even when a later call failed.
+      spendCredits(receipts.reduce((s, r) => s + r.creditCount, 0));
+    }
+  }
+  async function runLive(): Promise<void> {
     try {
       const vr = await getDerivVenues();
       venues = take(vr);
@@ -205,7 +211,6 @@ export async function planHedge(input: unknown, client = "local"): Promise<PlanR
   let credits: PlanResponse["credits"];
   if (mode === "live" && creditsBefore !== null) {
     const used = receipts.reduce((s, r) => s + r.creditCount, 0);
-    spendCredits(used);
     credits = { used, left: creditsBefore - used };
   }
   if (mode === "snapshot" && !notes.length) notes.push("Prices and perp markets come from the dated snapshot.");

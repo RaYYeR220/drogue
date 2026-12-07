@@ -6,11 +6,11 @@
     "minOiUsd": 250000,
     "capacityShare": 0.01
   },
-  "trustedMarkets": 3805,
-  "trustedVenues": 15,
+  "trustedMarkets": 3663,
+  "trustedVenues": 14,
   "coverage": {
-    "withTrustedPerp": 280,
-    "pct": 70,
+    "withTrustedPerp": 275,
+    "pct": 68.8,
     "mcapPct": 98,
     "byBand": [
       {
@@ -34,15 +34,15 @@
       {
         "band": "201-400",
         "coins": 177,
-        "withTrustedPerp": 89,
-        "pct": 50.3
+        "withTrustedPerp": 84,
+        "pct": 47.5
       }
     ],
     "capacity": [
       {
         "usd": 10000,
-        "coins": 258,
-        "pct": 64.5
+        "coins": 255,
+        "pct": 63.8
       },
       {
         "usd": 100000,
@@ -51,8 +51,8 @@
       },
       {
         "usd": 1000000,
-        "coins": 28,
-        "pct": 7
+        "coins": 27,
+        "pct": 6.8
       }
     ]
   },
@@ -60,8 +60,8 @@
     "venues": 24,
     "markets": 7906,
     "totalUsd": 91488688620,
-    "trustedUsd": 65882927589,
-    "trustedPct": 72,
+    "trustedUsd": 64145887161,
+    "trustedPct": 70.1,
     "cmcExcludedUsd": 23199863558,
     "cmcExcludedPct": 25.4,
     "dropReasons": [
@@ -82,8 +82,13 @@
       },
       {
         "reason": "open interest out of line with volume",
-        "usd": 2398633010,
+        "usd": 2347231464,
         "pct": 2.6
+      },
+      {
+        "reason": "quoted in USD",
+        "usd": 1788441974,
+        "pct": 2
       },
       {
         "reason": "quoted in U",
@@ -181,18 +186,18 @@
     ]
   },
   "funding": {
-    "markets": 3616,
-    "shortsPaidPct": 51.9,
-    "shortsPaidOiPct": 33.7,
-    "medianPer8h": 0.00001,
-    "hourlyMarkets": 208,
-    "intervalAssumedMarkets": 445
+    "markets": 3477,
+    "shortsPaidPct": 52.6,
+    "shortsPaidOiPct": 34.6,
+    "medianPer8h": 0.000013,
+    "hourlyMarkets": 207,
+    "intervalAssumedMarkets": 362
   },
   "proxies": {
-    "coinsWithoutPerp": 120,
-    "proxied": 67,
-    "proxiedPct": 55.8,
-    "medianR2": 0.3582282237422145,
+    "coinsWithoutPerp": 125,
+    "proxied": 72,
+    "proxiedPct": 57.6,
+    "medianR2": 0.3374205867259628,
     "naked": 53,
     "examples": [
       {
@@ -308,9 +313,9 @@
         "symbol": "GEOD",
         "rank": 157,
         "kind": "PROXY",
-        "r2": 0.1943404385198998,
-        "weights": "0.50×DOGE",
-        "reason": "no trusted perp; 0.50×DOGE explains 19% of its daily moves out of sample"
+        "r2": 0.20773699888435349,
+        "weights": "0.31×ADA + 0.19×NEAR",
+        "reason": "no trusted perp; 0.31×ADA + 0.19×NEAR explains 21% of its daily moves out of sample"
       },
       {
         "id": 9104,
@@ -452,7 +457,7 @@
         "symbol": "USX",
         "rank": 225,
         "kind": "NAKED",
-        "r2": -0.011450734308869226,
+        "r2": -0.005079694144449087,
         "weights": "",
         "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
       },

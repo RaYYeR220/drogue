@@ -14,7 +14,7 @@ const holding = z.object({
 });
 
 /** Drogue's tools for agents. Every answer carries the CoinMarketCap receipts behind its numbers. */
-export function createMcpServer(): McpServer {
+export function createMcpServer(client = "local"): McpServer {
   const server = new McpServer({ name: "drogue", version: "1.0.0" });
 
   server.registerTool(
@@ -30,7 +30,7 @@ export function createMcpServer(): McpServer {
       },
     },
     async ({ holdings, venues, horizon_days }) => {
-      const r = await planHedge({ holdings, venues, horizonDays: horizon_days });
+      const r = await planHedge({ holdings, venues, horizonDays: horizon_days }, client);
       const p = r.plan;
       const lines = [
         `Mode: ${r.mode} (as of ${r.asOf}). Bag ${usd(p.valueUsd)}; short ${usd(p.filledUsd)} of ${usd(p.hedgedNotionalUsd)} wanted.`,
@@ -66,7 +66,7 @@ export function createMcpServer(): McpServer {
       },
     },
     async ({ symbol, id, notional_usd, venues }) => {
-      const c = await coverage({ symbol, id, notionalUsd: notional_usd, venues });
+      const c = await coverage({ symbol, id, notionalUsd: notional_usd, venues }, client);
       const trusted = c.markets.filter((m) => m.trusted);
       const text = [
         `${c.coin.name} (${c.coin.symbol}, CMC #${c.coin.rank}) — ${c.mode}, ${c.asOf}`,

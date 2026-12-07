@@ -2,6 +2,7 @@ import { getKeyUsage, getPerpsByCrypto } from "@/cmc/endpoints";
 import type { Receipt } from "@/cmc/receipt";
 import type { PerpMarket } from "@/domain/types";
 import { DEFAULT_POLICY, enrichMarket, pickVenues, trustMarket, type Leg } from "@/engine/venues";
+import { CREDIT_RESERVE, liveBudgetDenied, spendCredits } from "./limits";
 import { PlanInputError } from "./plan-service";
 import { loadSnapshot } from "./snapshot";
 
@@ -33,7 +34,7 @@ export interface Coverage {
   receipts: Receipt[];
 }
 
-export async function coverage(sel: { id?: number; symbol?: string; notionalUsd?: number; venues?: string[] }): Promise<Coverage> {
+export async function coverage(sel: { id?: number; symbol?: string; notionalUsd?: number; venues?: string[] }, client = "local"): Promise<Coverage> {
   const snap = loadSnapshot();
   const coin = sel.id !== undefined
     ? snap.universe.find((c) => c.id === sel.id)
@@ -43,10 +44,11 @@ export async function coverage(sel: { id?: number; symbol?: string; notionalUsd?
   let mode: "live" | "snapshot" = "snapshot";
   let markets: PerpMarket[] = snap.perps.filter((m) => m.baseId === coin.id);
   let receipts: Receipt[] = [];
-  if (process.env.CMC_PRO_API_KEY) {
+  if (process.env.CMC_PRO_API_KEY && !liveBudgetDenied(client)) {
     try {
-      if ((await getKeyUsage()).data.creditsLeft >= 2_000) {
+      if ((await getKeyUsage()).data.creditsLeft >= CREDIT_RESERVE) {
         const r = await getPerpsByCrypto(coin.id);
+        spendCredits(r.receipts.reduce((s, x) => s + x.creditCount, 0));
         markets = r.data;
         receipts = r.receipts;
         mode = "live";

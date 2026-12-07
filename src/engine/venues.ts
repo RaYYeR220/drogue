@@ -19,7 +19,8 @@ export const FUNDING_INTERVAL_H: Record<string, number> = {
   hyperliquid: 1,
 };
 
-const STABLE_QUOTES = new Set(["USDT", "USDC", "USD", "FDUSD", "USDE", "USD1", "RLUSD", "DAI"]);
+// Linear, stablecoin-margined contracts only. "USD" pairs are mostly inverse (coin-margined) and are left out.
+const STABLE_QUOTES = new Set(["USDT", "USDC", "FDUSD", "USDE", "USD1", "RLUSD"]);
 
 export interface TrustPolicy {
   /** Only venues CoinMarketCap ranks at or above this (1 = best). */
@@ -41,10 +42,14 @@ export const DEFAULT_POLICY: TrustPolicy = {
   minOiUsd: 250_000,
 };
 
+/** Taker fee assumed when CoinMarketCap reports 0 for a venue (it does for Hyperliquid and several others). */
+export const DEFAULT_TAKER_FEE = 0.0005;
+
 export interface TrustedMarket extends PerpMarket {
   venueRank: number;
   makerFee: number;
   takerFee: number;
+  feeAssumed: boolean;
   intervalH: number;
   intervalAssumed: boolean;
   /** Funding normalised to an 8-hour period. */
@@ -77,7 +82,8 @@ export function enrichMarket(m: PerpMarket, venue: Venue, policy: TrustPolicy = 
     ...m,
     venueRank: venue.rank,
     makerFee: venue.makerFee,
-    takerFee: venue.takerFee,
+    takerFee: venue.takerFee > 0 ? venue.takerFee : DEFAULT_TAKER_FEE,
+    feeAssumed: !(venue.takerFee > 0),
     intervalH,
     intervalAssumed: known === undefined,
     fundingPer8h,
@@ -114,6 +120,7 @@ export interface Leg {
   carryUsd: number;
   /** Taker fee to open and close. */
   feesUsd: number;
+  feeAssumed: boolean;
   oiUsd: number;
   shareOfOi: number;
 }
@@ -153,6 +160,7 @@ export function pickVenues(
       intervalAssumed: m.intervalAssumed,
       carryUsd: take * m.carry7dPerUsd * (horizonDays / 7),
       feesUsd: take * 2 * m.takerFee,
+      feeAssumed: m.feeAssumed,
       oiUsd: m.oiUsd,
       shareOfOi: take / m.oiUsd,
     });

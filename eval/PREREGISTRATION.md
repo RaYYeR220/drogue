@@ -25,3 +25,9 @@ Written before the final run. The final run uses bag seed **2** on test windows 
 
 ## Not claimed
 - That the proxy basket beats a plain BTC-beta hedge on the median for perp-less coins. On windows 1–4 it did not: in mid bags it scored 0.05 against 0.18.
+
+## Changelog after registration
+- 2026-12-07 19:00 CET. This was a product correctness fix, not a change to the proxy estimator: hedge legs now use only linear, stablecoin-margined perps, and USD-quoted (mostly coin-margined, inverse) contracts were dropped. Fees CoinMarketCap reports as 0 are assumed to be 0.05% taker. The final run was redone on the same seed and windows. Every target still passes. Changes:
+  - tail median HE: DROGUE 0.875 → 0.865;
+  - target 4 (DROGUE vs BTC_BETA): 0.0997 vs 0.2664 → 0.1017 vs 0.2573;
+  - target 5 (DROGUE vs BTC_BETA): 0.1222 vs 0.1133 → 0.1304 vs 0.1287.

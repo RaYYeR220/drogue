@@ -34,7 +34,7 @@ let cached: Snapshot | null = null;
 
 const TOKENIZED = /^tokenized/;
 
-export function loadSnapshot(dir = path.join(process.cwd(), "data")): Snapshot {
+export function loadSnapshot(dir = path.join(/*turbopackIgnore: true*/ process.cwd(), "data")): Snapshot {
   if (cached) return cached;
   const read = <T>(name: string): T => JSON.parse(readFileSync(path.join(dir, name), "utf8")) as T;
   const series = unpackHistory(read<PackedHistory>("history.json"));
