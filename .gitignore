@@ -46,8 +46,6 @@ next-env.d.ts
 .cache/
 *.local
 AGENTS.md
-CLAUDE.md
-.claude/
 prototypes/
 variants/
 design-ref/
