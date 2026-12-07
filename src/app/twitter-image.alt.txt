@@ -1,0 +1,1 @@
+Drogue: a perp hedge planner for the coins you won't sell, on CoinMarketCap data.

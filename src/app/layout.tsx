@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     "Paste the coins you won't sell. Drogue shorts each one on the perp that tracks it best, sized, venue-picked and costed per week, every number traced to its CoinMarketCap call.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   openGraph: { title: "Drogue · Hold the bag. Short its shadow.", description: "A perp hedge for the coins you won't sell, on CoinMarketCap data.", type: "website" },
+  twitter: { card: "summary_large_image", title: "Drogue · Hold the bag. Short its shadow.", description: "A perp hedge for the coins you won't sell, on CoinMarketCap data." },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
