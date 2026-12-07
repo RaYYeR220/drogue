@@ -2,7 +2,7 @@
 
 **Hold the bag. Short its shadow.** Paste the coins you won't sell. Drogue shorts each one on the perpetual that tracks it best: sized, placed on a venue, costed per week. Every number traces back to the CoinMarketCap call that produced it.
 
-- Live app: __LIVE__ (no sign-up, no wallet, no key)
+- Live app: https://drogue-two.vercel.app (no sign-up, no wallet, no key)
 - Demo video: __VIDEO__
 - Track: Markets and Trading Tools · Build with CMC: API Hackathon, Round 2
 
