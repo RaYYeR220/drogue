@@ -1,25 +1,28 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Geist_Mono } from "next/font/google";
+import { SiteNav } from "./SiteNav";
 import "./globals.css";
 
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"], weight: ["400", "500"] });
+
 export const metadata: Metadata = {
-  title: "Drogue · hedge the bag you won't sell",
-  description: "Paste the coins you won't sell. Drogue shorts each one on the perp that tracks it best, sized, venue-picked and costed per week, every number traced to its CoinMarketCap call.",
+  title: "Drogue · Hold the bag. Short its shadow.",
+  description:
+    "Paste the coins you won't sell. Drogue shorts each one on the perp that tracks it best, sized, venue-picked and costed per week, every number traced to its CoinMarketCap call.",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  openGraph: { title: "Drogue · Hold the bag. Short its shadow.", description: "A perp hedge for the coins you won't sell, on CoinMarketCap data.", type: "website" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="en" className={mono.variable}>
+      <head>
+        <link rel="preconnect" href="https://api.fontshare.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet" />
+      </head>
       <body>
-        <nav className="nav">
-          <Link href="/" className="wordmark">Drogue</Link>
-          <div className="navLinks">
-            <Link href="/plan">Plan</Link>
-            <Link href="/census">Census</Link>
-            <Link href="/proof">Proof</Link>
-            <Link href="/api-docs">API</Link>
-          </div>
-        </nav>
+        <SiteNav />
         {children}
       </body>
     </html>

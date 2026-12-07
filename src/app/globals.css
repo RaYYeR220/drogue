@@ -1,30 +1,37 @@
-/* Theme tokens: replaced by the chosen art direction. */
+/* Theme: "Waterline". Ground, ink and one cobalt accent. */
 :root {
   --bg: #f1f0ec;
-  --surface: #fbfaf7;
-  --ink: #15161a;
-  --muted: #6b6d74;
-  --hair: rgba(21, 22, 26, 0.1);
-  --hair-strong: rgba(21, 22, 26, 0.22);
-  --wash: rgba(21, 22, 26, 0.04);
+  --surface: #f7f6f2;
+  --ink: #151512;
+  --muted: #5c5a54;
+  --faint: #8e8b83;
+  --hair: rgba(21, 21, 18, 0.1);
+  --hair-strong: rgba(21, 21, 18, 0.18);
+  --wash: rgba(21, 21, 18, 0.045);
   --accent: #2f55e4;
   --accent-ink: #2443b8;
-  --accent-wash: rgba(47, 85, 228, 0.1);
+  --accent-wash: rgba(47, 85, 228, 0.09);
   --accent-contrast: #ffffff;
-  --warn: #c98a12;
-  --danger: #c2412d;
-  --radius: 10px;
-  --radius-sm: 6px;
-  --font-display: ui-sans-serif, system-ui, sans-serif;
-  --font-body: ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --warn: #b7791f;
+  --danger: #b8432f;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --font-display: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { overflow-x: hidden; }
 a { color: inherit; }
+::selection { background: var(--accent); color: #fff; }
 .page { min-height: 100vh; }
-.nav { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; max-width: 1320px; margin: 0 auto; padding: 18px 32px; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); }
-.wordmark { font: 600 18px var(--font-display); letter-spacing: -0.02em; text-decoration: none; }
-.navLinks { display: flex; gap: 22px; font-size: 14px; }
-.navLinks a { text-decoration: none; color: var(--muted); }
-.navLinks a:hover { color: var(--ink); }
+.nav { position: relative; z-index: 10; height: 72px; display: flex; align-items: center; justify-content: space-between; max-width: 1480px; margin: 0 auto; padding: 0 60px; }
+@media (max-width: 1180px) { .nav { padding: 0 32px; } }
+@media (max-width: 720px) { .nav { padding: 0 18px; } }
+.wordmark { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; letter-spacing: -0.02em; text-decoration: none; }
+.navLinks { display: flex; gap: 34px; font-size: 14.5px; font-weight: 500; }
+@media (max-width: 720px) { .navLinks { gap: 16px; font-size: 13.5px; } }
+.navLinks a { text-decoration: none; color: var(--muted); transition: color 0.3s var(--ease); }
+.navLinks a:hover, .navLinks a.navOn { color: var(--ink); }
