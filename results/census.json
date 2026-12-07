@@ -3,56 +3,56 @@
   "universe": 400,
   "policy": {
     "maxVenueRank": 15,
-    "minOiUsd": 2000000,
+    "minOiUsd": 250000,
     "capacityShare": 0.01
   },
-  "trustedMarkets": 1306,
+  "trustedMarkets": 3805,
   "trustedVenues": 15,
   "coverage": {
-    "withTrustedPerp": 187,
-    "pct": 46.8,
-    "mcapPct": 97.3,
+    "withTrustedPerp": 280,
+    "pct": 70,
+    "mcapPct": 98,
     "byBand": [
       {
         "band": "1-50",
         "coins": 40,
-        "withTrustedPerp": 38,
-        "pct": 95
+        "withTrustedPerp": 39,
+        "pct": 97.5
       },
       {
         "band": "51-100",
         "coins": 47,
-        "withTrustedPerp": 38,
-        "pct": 80.9
+        "withTrustedPerp": 45,
+        "pct": 95.7
       },
       {
         "band": "101-200",
         "coins": 100,
-        "withTrustedPerp": 56,
-        "pct": 56
+        "withTrustedPerp": 88,
+        "pct": 88
       },
       {
         "band": "201-400",
         "coins": 177,
-        "withTrustedPerp": 48,
-        "pct": 27.1
+        "withTrustedPerp": 89,
+        "pct": 50.3
       }
     ],
     "capacity": [
       {
         "usd": 10000,
-        "coins": 187,
-        "pct": 46.8
+        "coins": 258,
+        "pct": 64.5
       },
       {
         "usd": 100000,
-        "coins": 105,
-        "pct": 26.3
+        "coins": 124,
+        "pct": 31
       },
       {
         "usd": 1000000,
-        "coins": 26,
-        "pct": 6.5
+        "coins": 28,
+        "pct": 7
       }
     ]
   },
@@ -181,19 +181,19 @@
     ]
   },
   "funding": {
-    "markets": 1189,
-    "shortsPaidPct": 50,
-    "shortsPaidOiPct": 33,
-    "medianPer8h": 0,
-    "hourlyMarkets": 108,
-    "intervalAssumedMarkets": 174
+    "markets": 3616,
+    "shortsPaidPct": 51.9,
+    "shortsPaidOiPct": 33.7,
+    "medianPer8h": 0.00001,
+    "hourlyMarkets": 208,
+    "intervalAssumedMarkets": 445
   },
   "proxies": {
-    "coinsWithoutPerp": 213,
-    "proxied": 157,
-    "proxiedPct": 73.7,
-    "medianR2": 0.5580669923248975,
-    "naked": 56,
+    "coinsWithoutPerp": 120,
+    "proxied": 67,
+    "proxiedPct": 55.8,
+    "medianR2": 0.3582282237422145,
+    "naked": 53,
     "examples": [
       {
         "id": 3957,
@@ -203,60 +203,6 @@
         "r2": 0.115669277611534,
         "weights": "",
         "reason": "the best liquid proxy explains 12% of its daily moves out of sample"
-      },
-      {
-        "id": 3635,
-        "symbol": "CRO",
-        "rank": 34,
-        "kind": "PROXY",
-        "r2": 0.6913728364735753,
-        "weights": "0.65×SOL",
-        "reason": "no trusted perp; 0.65×SOL explains 69% of its daily moves out of sample"
-      },
-      {
-        "id": 4269,
-        "symbol": "GT",
-        "rank": 64,
-        "kind": "PROXY",
-        "r2": 0.5127738951929901,
-        "weights": "0.41×BTC + 0.32×ETH",
-        "reason": "no trusted perp; 0.41×BTC + 0.32×ETH explains 51% of its daily moves out of sample"
-      },
-      {
-        "id": 2087,
-        "symbol": "KCS",
-        "rank": 65,
-        "kind": "PROXY",
-        "r2": 0.7778883013958093,
-        "weights": "0.45×BTC + 0.35×BNB",
-        "reason": "no trusted perp; 0.45×BTC + 0.35×BNB explains 78% of its daily moves out of sample"
-      },
-      {
-        "id": 2634,
-        "symbol": "XDC",
-        "rank": 69,
-        "kind": "PROXY",
-        "r2": 0.1826880857090295,
-        "weights": "0.34×XRP",
-        "reason": "no trusted perp; 0.34×XRP explains 18% of its daily moves out of sample"
-      },
-      {
-        "id": 35697,
-        "symbol": "PI",
-        "rank": 70,
-        "kind": "PROXY",
-        "r2": 0.2243187319060056,
-        "weights": "0.26×SUI + 0.21×ETH",
-        "reason": "no trusted perp; 0.26×SUI + 0.21×ETH explains 22% of its daily moves out of sample"
-      },
-      {
-        "id": 7950,
-        "symbol": "FLR",
-        "rank": 82,
-        "kind": "PROXY",
-        "r2": 0.8043252049039696,
-        "weights": "0.47×BTC + 0.28×SOL + 0.15×BNB",
-        "reason": "no trusted perp; 0.47×BTC + 0.28×SOL + 0.15×BNB explains 80% of its daily moves out of sample"
       },
       {
         "id": 2694,
@@ -275,33 +221,6 @@
         "r2": 0.41460164847427294,
         "weights": "0.31×BTC + 0.15×ETH",
         "reason": "no trusted perp; 0.31×BTC + 0.15×ETH explains 41% of its daily moves out of sample"
-      },
-      {
-        "id": 3602,
-        "symbol": "BSV",
-        "rank": 91,
-        "kind": "PROXY",
-        "r2": 0.7652439102115467,
-        "weights": "0.57×DOGE",
-        "reason": "no trusted perp; 0.57×DOGE explains 77% of its daily moves out of sample"
-      },
-      {
-        "id": 10529,
-        "symbol": "SUN",
-        "rank": 96,
-        "kind": "PROXY",
-        "r2": 0.9143193777630663,
-        "weights": "0.60×TRX + 0.10×ADA",
-        "reason": "no trusted perp; 0.60×TRX + 0.10×ADA explains 91% of its daily moves out of sample"
-      },
-      {
-        "id": 2011,
-        "symbol": "XTZ",
-        "rank": 102,
-        "kind": "PROXY",
-        "r2": 0.7180173648584178,
-        "weights": "0.32×DOGE + 0.39×TAO",
-        "reason": "no trusted perp; 0.32×DOGE + 0.39×TAO explains 72% of its daily moves out of sample"
       },
       {
         "id": 1659,
@@ -340,24 +259,6 @@
         "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
       },
       {
-        "id": 32880,
-        "symbol": "KAIA",
-        "rank": 119,
-        "kind": "PROXY",
-        "r2": 0.8236667017010904,
-        "weights": "0.71×ADA + 0.18×SUI",
-        "reason": "no trusted perp; 0.71×ADA + 0.18×SUI explains 82% of its daily moves out of sample"
-      },
-      {
-        "id": 10603,
-        "symbol": "IMX",
-        "rank": 120,
-        "kind": "PROXY",
-        "r2": 0.8116487904730831,
-        "weights": "0.19×SOL + 0.25×BNB + 0.51×ADA",
-        "reason": "no trusted perp; 0.19×SOL + 0.25×BNB + 0.51×ADA explains 81% of its daily moves out of sample"
-      },
-      {
         "id": 30636,
         "symbol": "ZBCN",
         "rank": 125,
@@ -365,15 +266,6 @@
         "r2": 0.49642973139596824,
         "weights": "0.82×ETH",
         "reason": "no trusted perp; 0.82×ETH explains 50% of its daily moves out of sample"
-      },
-      {
-        "id": 8425,
-        "symbol": "JASMY",
-        "rank": 127,
-        "kind": "PROXY",
-        "r2": 0.7525371594417457,
-        "weights": "0.19×SOL + 0.45×SUI + 0.23×BNB",
-        "reason": "no trusted perp; 0.19×SOL + 0.45×SUI + 0.23×BNB explains 75% of its daily moves out of sample"
       },
       {
         "id": 10180,
@@ -403,60 +295,6 @@
         "reason": "no trusted perp; 0.36×BTC explains 32% of its daily moves out of sample"
       },
       {
-        "id": 1720,
-        "symbol": "IOTA",
-        "rank": 134,
-        "kind": "PROXY",
-        "r2": 0.7032137227333799,
-        "weights": "0.87×ADA",
-        "reason": "no trusted perp; 0.87×ADA explains 70% of its daily moves out of sample"
-      },
-      {
-        "id": 13855,
-        "symbol": "ENS",
-        "rank": 138,
-        "kind": "PROXY",
-        "r2": 0.871978423936687,
-        "weights": "0.55×ADA + 0.41×DOGE",
-        "reason": "no trusted perp; 0.55×ADA + 0.41×DOGE explains 87% of its daily moves out of sample"
-      },
-      {
-        "id": 2416,
-        "symbol": "THETA",
-        "rank": 139,
-        "kind": "PROXY",
-        "r2": 0.8399571797916,
-        "weights": "0.65×ADA + 0.35×LTC",
-        "reason": "no trusted perp; 0.65×ADA + 0.35×LTC explains 84% of its daily moves out of sample"
-      },
-      {
-        "id": 18679,
-        "symbol": "XCN",
-        "rank": 144,
-        "kind": "PROXY",
-        "r2": 0.46644669475085965,
-        "weights": "0.38×SOL + 0.30×ADA",
-        "reason": "no trusted perp; 0.38×SOL + 0.30×ADA explains 47% of its daily moves out of sample"
-      },
-      {
-        "id": 1966,
-        "symbol": "MANA",
-        "rank": 145,
-        "kind": "PROXY",
-        "r2": 0.907480044427885,
-        "weights": "0.41×ADA + 0.18×BNB + 0.29×LTC",
-        "reason": "no trusted perp; 0.41×ADA + 0.18×BNB + 0.29×LTC explains 91% of its daily moves out of sample"
-      },
-      {
-        "id": 5964,
-        "symbol": "TWT",
-        "rank": 146,
-        "kind": "PROXY",
-        "r2": 0.6294362602556132,
-        "weights": "0.62×BNB + 0.13×BTC + 0.31×SOL",
-        "reason": "no trusted perp; 0.62×BNB + 0.13×BTC + 0.31×SOL explains 63% of its daily moves out of sample"
-      },
-      {
         "id": 2467,
         "symbol": "TRAC",
         "rank": 147,
@@ -464,42 +302,6 @@
         "r2": 0.8274188565152873,
         "weights": "0.41×SOL + 0.37×BTC + 0.13×HYPE",
         "reason": "no trusted perp; 0.41×SOL + 0.37×BTC + 0.13×HYPE explains 83% of its daily moves out of sample"
-      },
-      {
-        "id": 10791,
-        "symbol": "XEC",
-        "rank": 148,
-        "kind": "PROXY",
-        "r2": 0.8350104735973677,
-        "weights": "0.31×SOL + 0.51×DOGE",
-        "reason": "no trusted perp; 0.31×SOL + 0.51×DOGE explains 84% of its daily moves out of sample"
-      },
-      {
-        "id": 36462,
-        "symbol": "A",
-        "rank": 149,
-        "kind": "PROXY",
-        "r2": 0.8339112563093941,
-        "weights": "0.50×DOGE + 0.38×SOL",
-        "reason": "no trusted perp; 0.50×DOGE + 0.38×SOL explains 83% of its daily moves out of sample"
-      },
-      {
-        "id": 1376,
-        "symbol": "NEO",
-        "rank": 150,
-        "kind": "PROXY",
-        "r2": 0.8797926576758224,
-        "weights": "0.39×SOL + 0.42×LTC + 0.22×BNB",
-        "reason": "no trusted perp; 0.39×SOL + 0.42×LTC + 0.22×BNB explains 88% of its daily moves out of sample"
-      },
-      {
-        "id": 10508,
-        "symbol": "FLUID",
-        "rank": 155,
-        "kind": "PROXY",
-        "r2": 0.44864513012441076,
-        "weights": "0.37×BTC + 0.32×ETH + 0.43×DOGE",
-        "reason": "no trusted perp; 0.37×BTC + 0.32×ETH + 0.43×DOGE explains 45% of its daily moves out of sample"
       },
       {
         "id": 20969,
@@ -511,42 +313,6 @@
         "reason": "no trusted perp; 0.50×DOGE explains 19% of its daily moves out of sample"
       },
       {
-        "id": 36532,
-        "symbol": "B",
-        "rank": 160,
-        "kind": "PROXY",
-        "r2": 0.4310374416915156,
-        "weights": "0.35×DOGE + 0.20×BNB + 0.22×ETH",
-        "reason": "no trusted perp; 0.35×DOGE + 0.20×BNB + 0.22×ETH explains 43% of its daily moves out of sample"
-      },
-      {
-        "id": 9903,
-        "symbol": "CVX",
-        "rank": 162,
-        "kind": "PROXY",
-        "r2": 0.8335470772792416,
-        "weights": "0.80×LTC + 0.36×ETH",
-        "reason": "no trusted perp; 0.80×LTC + 0.36×ETH explains 83% of its daily moves out of sample"
-      },
-      {
-        "id": 1455,
-        "symbol": "GLM",
-        "rank": 166,
-        "kind": "PROXY",
-        "r2": 0.8428658362711469,
-        "weights": "0.31×SOL + 0.14×BNB + 0.38×DOGE",
-        "reason": "no trusted perp; 0.31×SOL + 0.14×BNB + 0.38×DOGE explains 84% of its daily moves out of sample"
-      },
-      {
-        "id": 4006,
-        "symbol": "AWE",
-        "rank": 167,
-        "kind": "PROXY",
-        "r2": 0.48938091793492755,
-        "weights": "0.39×BTC + 0.40×BNB",
-        "reason": "no trusted perp; 0.39×BTC + 0.40×BNB explains 49% of its daily moves out of sample"
-      },
-      {
         "id": 9104,
         "symbol": "AIOZ",
         "rank": 169,
@@ -554,6 +320,240 @@
         "r2": 0.6090068590356943,
         "weights": "0.90×XRP",
         "reason": "no trusted perp; 0.90×XRP explains 61% of its daily moves out of sample"
+      },
+      {
+        "id": 30933,
+        "symbol": "DOG",
+        "rank": 185,
+        "kind": "PROXY",
+        "r2": 0.3635479422040224,
+        "weights": "0.54×DOGE",
+        "reason": "no trusted perp; 0.54×DOGE explains 36% of its daily moves out of sample"
+      },
+      {
+        "id": 42538,
+        "symbol": "RWUSD",
+        "rank": 202,
+        "kind": "NAKED",
+        "r2": null,
+        "weights": "",
+        "reason": "no trusted perp; only 53 days of price history"
+      },
+      {
+        "id": 29862,
+        "symbol": "GROW",
+        "rank": 204,
+        "kind": "NAKED",
+        "r2": 0.0036158514899217176,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 38341,
+        "symbol": "RAIN",
+        "rank": 206,
+        "kind": "NAKED",
+        "r2": 0.007398309263370928,
+        "weights": "",
+        "reason": "the best liquid proxy explains 1% of its daily moves out of sample"
+      },
+      {
+        "id": 29160,
+        "symbol": "HTX",
+        "rank": 208,
+        "kind": "PROXY",
+        "r2": 0.9154507735199845,
+        "weights": "0.58×TRX + 0.07×XRP + 0.04×BNB",
+        "reason": "no trusted perp; 0.58×TRX + 0.07×XRP + 0.04×BNB explains 92% of its daily moves out of sample"
+      },
+      {
+        "id": 37745,
+        "symbol": "CTM",
+        "rank": 210,
+        "kind": "NAKED",
+        "r2": -0.3100090654926855,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 20279,
+        "symbol": "DHN",
+        "rank": 211,
+        "kind": "NAKED",
+        "r2": 0.0011044844094552086,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 41876,
+        "symbol": "PEARL",
+        "rank": 213,
+        "kind": "PROXY",
+        "r2": 0.1523355387226475,
+        "weights": "0.36×ZEC + 0.38×ETH",
+        "reason": "no trusted perp; 0.36×ZEC + 0.38×ETH explains 15% of its daily moves out of sample"
+      },
+      {
+        "id": 28853,
+        "symbol": "JLP",
+        "rank": 214,
+        "kind": "PROXY",
+        "r2": 0.9814576061310168,
+        "weights": "0.54×SOL",
+        "reason": "no trusted perp; 0.54×SOL explains 98% of its daily moves out of sample"
+      },
+      {
+        "id": 3987,
+        "symbol": "BDX",
+        "rank": 215,
+        "kind": "NAKED",
+        "r2": -0.00044775672177488346,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 27048,
+        "symbol": "APEPE",
+        "rank": 219,
+        "kind": "NAKED",
+        "r2": 0.08555809662155345,
+        "weights": "",
+        "reason": "the best liquid proxy explains 9% of its daily moves out of sample"
+      },
+      {
+        "id": 40986,
+        "symbol": "MOW",
+        "rank": 220,
+        "kind": "NAKED",
+        "r2": -0.10655582722174417,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 33537,
+        "symbol": "RALLY",
+        "rank": 223,
+        "kind": "NAKED",
+        "r2": -0.012858048714458281,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 5305,
+        "symbol": "BTSE",
+        "rank": 224,
+        "kind": "NAKED",
+        "r2": -0.009864253917919452,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 38948,
+        "symbol": "USX",
+        "rank": 225,
+        "kind": "NAKED",
+        "r2": -0.011450734308869226,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 34261,
+        "symbol": "WFI",
+        "rank": 228,
+        "kind": "NAKED",
+        "r2": 0.019995433740633173,
+        "weights": "",
+        "reason": "the best liquid proxy explains 2% of its daily moves out of sample"
+      },
+      {
+        "id": 40215,
+        "symbol": "NVDAB",
+        "rank": 229,
+        "kind": "PROXY",
+        "r2": 0.20426664770149328,
+        "weights": "0.20×SOL + 0.18×BNB + 0.19×HYPE",
+        "reason": "no trusted perp; 0.20×SOL + 0.18×BNB + 0.19×HYPE explains 20% of its daily moves out of sample"
+      },
+      {
+        "id": 11374,
+        "symbol": "D",
+        "rank": 230,
+        "kind": "NAKED",
+        "r2": -376.4604574758018,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 7184,
+        "symbol": "KOGE",
+        "rank": 231,
+        "kind": "PROXY",
+        "r2": 0.16380104956138009,
+        "weights": "0.20×BNB + 0.07×XMR",
+        "reason": "no trusted perp; 0.20×BNB + 0.07×XMR explains 16% of its daily moves out of sample"
+      },
+      {
+        "id": 29960,
+        "symbol": "SHFL",
+        "rank": 233,
+        "kind": "PROXY",
+        "r2": 0.28567413537497344,
+        "weights": "0.25×BNB + 0.19×BTC",
+        "reason": "no trusted perp; 0.25×BNB + 0.19×BTC explains 29% of its daily moves out of sample"
+      },
+      {
+        "id": 39686,
+        "symbol": "BP",
+        "rank": 235,
+        "kind": "PROXY",
+        "r2": 0.2839565434906762,
+        "weights": "0.54×ETH + 0.44×NEAR",
+        "reason": "no trusted perp; 0.54×ETH + 0.44×NEAR explains 28% of its daily moves out of sample"
+      },
+      {
+        "id": 2941,
+        "symbol": "CET",
+        "rank": 237,
+        "kind": "NAKED",
+        "r2": -2.5034837869419846e-7,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 25194,
+        "symbol": "JSM",
+        "rank": 238,
+        "kind": "PROXY",
+        "r2": 0.17428612778198593,
+        "weights": "0.05×ZEC + 0.07×HYPE",
+        "reason": "no trusted perp; 0.05×ZEC + 0.07×HYPE explains 17% of its daily moves out of sample"
+      },
+      {
+        "id": 36743,
+        "symbol": "TIBBIR",
+        "rank": 240,
+        "kind": "PROXY",
+        "r2": 0.6337791818450071,
+        "weights": "0.53×DOGE + 0.31×ETH + 0.30×LINK",
+        "reason": "no trusted perp; 0.53×DOGE + 0.31×ETH + 0.30×LINK explains 63% of its daily moves out of sample"
+      },
+      {
+        "id": 2099,
+        "symbol": "ICX",
+        "rank": 242,
+        "kind": "NAKED",
+        "r2": -1.3772908592051523,
+        "weights": "",
+        "reason": "the best liquid proxy explains 0% of its daily moves out of sample"
+      },
+      {
+        "id": 2499,
+        "symbol": "BORG",
+        "rank": 243,
+        "kind": "PROXY",
+        "r2": 0.28357939065188886,
+        "weights": "0.46×DOGE",
+        "reason": "no trusted perp; 0.46×DOGE explains 28% of its daily moves out of sample"
       }
     ]
   },

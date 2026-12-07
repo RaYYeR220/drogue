@@ -38,7 +38,7 @@ export const DEFAULT_POLICY: TrustPolicy = {
   maxVenueRank: 15,
   maxOiToVolume: 25,
   capacityShare: 0.01,
-  minOiUsd: 2_000_000,
+  minOiUsd: 250_000,
 };
 
 export interface TrustedMarket extends PerpMarket {

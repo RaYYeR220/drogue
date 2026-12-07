@@ -24,7 +24,7 @@ const pct = (a: number, b: number) => (b ? Math.round((1000 * a) / b) / 10 : 0);
 // 1. Coverage by rank band, and capacity at 1% of trusted OI.
 const bands: Array<[number, number]> = [[1, 50], [51, 100], [101, 200], [201, 400]];
 const capacityOf = (id: number) => (idx.marketsByBase.get(id) ?? []).reduce((s, m) => s + m.capacityUsd, 0);
-const withPerp = universe.filter((c) => (idx.marketsByBase.get(c.id) ?? []).some((m) => m.oiUsd >= 2_000_000));
+const withPerp = universe.filter((c) => (idx.marketsByBase.get(c.id) ?? []).length > 0);
 const byBand = bands.map(([a, b]) => {
   const coins = universe.filter((c) => c.rank >= a && c.rank <= b);
   const covered = coins.filter((c) => withPerp.includes(c));

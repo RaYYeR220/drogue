@@ -27,6 +27,8 @@ export interface RouteConfig {
   maxInstruments: number;
   minR2: number;
   minDirectOiUsd: number;
+  /** Share of the position the coin's own trusted perps must be able to take (at 1% of OI) for a DIRECT route. */
+  minDirectCoverage: number;
   proxyMinOiUsd: number;
   lambdaPerObs: number;
   majors: number[];
@@ -38,7 +40,8 @@ export const DEFAULT_ROUTE_CONFIG: RouteConfig = {
   minHistory: 60,
   maxInstruments: 3,
   minR2: 0.15,
-  minDirectOiUsd: 2_000_000,
+  minDirectOiUsd: 250_000,
+  minDirectCoverage: 0.5,
   proxyMinOiUsd: 100_000_000,
   lambdaPerObs: 1e-4,
   // BTC, ETH, SOL, BNB, XRP, DOGE
@@ -79,7 +82,10 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
   if (h.isStable) return { kind: "CASH", reason: "stablecoin: nothing to hedge", weights: [], validationR2: null, fitDays: 0 };
 
   const own = (ctx.marketsByBase.get(h.id) ?? []).filter((m) => m.oiUsd >= cfg.minDirectOiUsd);
-  if (own.length) {
+  const value = h.amount * h.priceUsd;
+  const capacity = own.reduce((s, m) => s + m.capacityUsd, 0);
+  // Short the coin's own perp when its trusted markets can take at least half the position.
+  if (own.length && capacity >= cfg.minDirectCoverage * value) {
     const oi = own.reduce((s, m) => s + m.oiUsd, 0);
     return {
       kind: "DIRECT",
@@ -89,12 +95,13 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
       fitDays: 0,
     };
   }
+  const thin = own.length ? `its own perps can take only $${fmtM(capacity)} of $${fmtM(value)}; ` : "";
 
   const ownDates = ctx.returns.commonDates([h.id], { days: cfg.fitDays, until: ctx.until });
   if (ownDates.length < cfg.minHistory) {
     return {
       kind: "NAKED",
-      reason: `no trusted perp and only ${ownDates.length} days of price history`,
+      reason: `${thin || "no trusted perp; "}only ${ownDates.length} days of price history`,
       weights: [],
       validationR2: null,
       fitDays: ownDates.length,
@@ -117,7 +124,7 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
   const candidates = [...pool.values()];
   const dates = ctx.returns.commonDates([h.id, ...candidates.map((c) => c.id)], { days: cfg.fitDays, until: ctx.until });
   if (candidates.length === 0 || dates.length < cfg.minHistory) {
-    return { kind: "NAKED", reason: "nothing liquid moves with it", weights: [], validationR2: null, fitDays: dates.length };
+    return { kind: "NAKED", reason: `${thin}nothing liquid moves with it`, weights: [], validationR2: null, fitDays: dates.length };
   }
 
   const y = ctx.returns.vector(h.id, dates);
@@ -151,7 +158,7 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
     const pct = Math.max(0, Math.round((Number.isFinite(bestR2) ? bestR2 : 0) * 100));
     return {
       kind: "NAKED",
-      reason: `the best liquid proxy explains ${pct}% of its daily moves out of sample`,
+      reason: `${thin}the best liquid proxy explains ${pct}% of its daily moves out of sample`,
       weights: [],
       validationR2: Number.isFinite(bestR2) ? bestR2 : null,
       fitDays: dates.length,
@@ -165,7 +172,7 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
     .filter((w) => w.ratio > 1e-4);
   return {
     kind: "PROXY",
-    reason: `no trusted perp; ${weights.map((w) => `${w.ratio.toFixed(2)}×${w.symbol}`).join(" + ")} explains ${Math.round(bestR2 * 100)}% of its daily moves out of sample`,
+    reason: `${thin || "no trusted perp; "}${weights.map((w) => `${w.ratio.toFixed(2)}×${w.symbol}`).join(" + ")} explains ${Math.round(bestR2 * 100)}% of its daily moves out of sample`,
     weights,
     validationR2: bestR2,
     fitDays: dates.length,
