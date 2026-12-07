@@ -25,7 +25,7 @@ For each holding, Drogue picks a route:
 | Route | When | Hedge |
 |---|---|---|
 | **Own perp** | the coin's trusted perps can absorb at least half the position at ≤1% of their open interest | short the coin's perp, 1:1 |
-| **Proxy basket** | no usable perp, and up to 3 liquid perps explain at least 15% of its daily moves out of sample | short the basket, non-negative ridge weights |
+| **Proxy basket** | no usable perp, and up to 3 liquid perps explain at least 15% of its daily moves on held-back days (the walk-forward test below is the out-of-sample check) | short the basket, non-negative ridge weights |
 | **Can't hedge** | nothing liquid tracks it | nothing; it says so and the value is counted as unhedgeable |
 | **Cash** | stablecoins | nothing |
 
