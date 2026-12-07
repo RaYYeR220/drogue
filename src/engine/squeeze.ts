@@ -38,7 +38,7 @@ export function squeezeRead(liq: LiqRow | undefined, markets: TrustedMarket[]): 
     reasons.push(`shorts pay ${(Math.abs(fundingPer8h) * 100).toFixed(3)}% every 8 h`);
   } else if (fundingPer8h !== null && fundingPer8h < 0) {
     raise("watch");
-    reasons.push(`funding is negative (${(fundingPer8h * 100).toFixed(4)}% / 8 h): the hedge costs carry`);
+    reasons.push(`funding across venues leans negative (${(fundingPer8h * 100).toFixed(4)}% / 8 h): shorts pay on most venues`);
   }
   if (shortShare !== null && shortLiqToOi !== null && shortShare > 0.65 && shortLiqToOi > 0.005) {
     raise("hot");

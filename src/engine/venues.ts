@@ -128,7 +128,8 @@ export function pickVenues(
   horizonDays = 7,
 ): { legs: Leg[]; uncoveredUsd: number } {
   const scored = markets
-    .map((m) => ({ m, score: m.carry7dPerUsd * (horizonDays / 7) - 2 * m.takerFee }))
+    // Unknown settlement interval: never chase its positive carry, only count it if it costs.
+    .map((m) => ({ m, score: (m.intervalAssumed ? Math.min(0, m.carry7dPerUsd) : m.carry7dPerUsd) * (horizonDays / 7) - 2 * m.takerFee }))
     .sort((a, b) => b.score - a.score || b.m.oiUsd - a.m.oiUsd);
   const legs: Leg[] = [];
   let left = notionalUsd;

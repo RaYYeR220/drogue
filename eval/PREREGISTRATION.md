@@ -1,0 +1,27 @@
+# Evaluation pre-registration
+
+Written before the final run. The final run uses bag seed **2** on test windows **5–8**; nothing about the estimator changes after this file is committed.
+
+## Protocol
+- Data: CoinMarketCap daily closes (`/v3/cryptocurrency/quotes/historical`, 365 days to 2026-12-07) and the derivatives snapshot of 2026-12-07 (`data/`).
+- Bags: 100 per type: majors (CMC rank 1–30), mid (31–150), tail (151–420). Each bag holds 4–8 coins with Dirichlet(1) weights, $25,000 in total.
+- Walk-forward: every hedge is fitted on the 120 days before its 30-day test window. There are eight windows; windows 1–4 were used to look at the estimator (pilot: `results/eval-pilot.json`, seed 1) and windows 5–8 are held out for the reported numbers.
+- The estimator was **not** tuned. On windows 1–4, alternatives (one instrument, two instruments with a 0.03 gain bar, 10× ridge, a 240-day fit) all scored within ±0.01 mean HE of the default. We kept the default.
+- Strategies:
+  - NONE;
+  - BTC_1TO1: short BTC for the whole bag;
+  - BTC_BETA: short BTC × the bag's fitted beta;
+  - DROGUE: per-holding route;
+  - NEG_CONTROL: Drogue's weights on instrument returns shifted by 15 days.
+- Metric: hedge effectiveness HE = 1 − Var(hedged daily returns) / Var(unhedged) per bag × window. Harm = HE < 0, meaning the hedge added variance.
+- Modelled, not measured: a DIRECT leg is the coin's spot return plus daily tracking noise. The noise sd is max(0.05%, 2 × the median |index_basis| that CoinMarketCap reports across the coin's trusted perp markets). Funding is not charged inside HE (CoinMarketCap has no funding history). Perp availability is as of 2026-12-07 and is applied to past windows.
+
+## Targets
+1. Whole bags: DROGUE median HE > BTC_BETA median HE, in each of the three bag types.
+2. Whole bags: DROGUE harm rate ≤ BTC_BETA harm rate, in each bag type.
+3. NEG_CONTROL median HE < 0, in each bag type. The effect must vanish when time is scrambled.
+4. Holdings without a usable perp, pooled across bag types: DROGUE harm rate < BTC_BETA harm rate.
+5. Holdings without a usable perp, pooled: DROGUE mean HE > BTC_BETA mean HE.
+
+## Not claimed
+- That the proxy basket beats a plain BTC-beta hedge on the median for perp-less coins. On windows 1–4 it did not: in mid bags it scored 0.05 against 0.18.

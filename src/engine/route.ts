@@ -31,6 +31,8 @@ export interface RouteConfig {
   minDirectCoverage: number;
   proxyMinOiUsd: number;
   lambdaPerObs: number;
+  /** Minimum gain in validation R² for adding another instrument. */
+  minGain: number;
   majors: number[];
 }
 
@@ -44,6 +46,7 @@ export const DEFAULT_ROUTE_CONFIG: RouteConfig = {
   minDirectCoverage: 0.5,
   proxyMinOiUsd: 100_000_000,
   lambdaPerObs: 1e-4,
+  minGain: 0.01,
   // BTC, ETH, SOL, BNB, XRP, DOGE
   majors: [1, 1027, 5426, 1839, 52, 74],
 };
@@ -144,7 +147,7 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
       const Xtr = design(ids, 0, split);
       const w = nnlsRidge(Xtr, y.slice(0, split), cfg.lambdaPerObs * split);
       const score = r2(y.slice(split), predict(design(ids, split, dates.length), w));
-      if (score > pickR2 + 0.01) {
+      if (score > pickR2 + (chosen.length ? cfg.minGain : 0)) {
         pickR2 = score;
         pick = c.id;
       }
