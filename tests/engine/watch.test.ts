@@ -21,6 +21,9 @@ describe("hedge watch", () => {
     const w = snapshotHedge(plan(10_000, 50, 1e-4), new Date("2026-12-07T00:00:00Z"));
     expect(decodeWatch(encodeWatch(w))).toEqual(w);
     expect(decodeWatch("not-base64!!")).toBeNull();
+    // Malformed tuples are dropped, not trusted.
+    const bad = encodeWatch({ t: "2026-12-07T00:00:00.000Z", legs: [[1, "<img src=x>", "binance", 1, 1, null], [1, "BTC", "binance", 1, Number.NaN as unknown as number, null], [1, "BTC", "binance", 1, 2, 0.0001]], routes: [[1, "EVIL"], [1, "DIRECT"]] } as Watched);
+    expect(decodeWatch(bad)).toEqual({ t: "2026-12-07T00:00:00.000Z", legs: [[1, "BTC", "binance", 1, 2, 0.0001]], routes: [[1, "DIRECT"]] });
   });
 
   it("asks to add when the coin rallied and the bag grew past the short", () => {

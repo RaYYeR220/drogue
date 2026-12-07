@@ -25,15 +25,40 @@ export function encodeWatch(w: Watched): string {
   return b64(JSON.stringify(w));
 }
 
+const KINDS = new Set(["DIRECT", "PROXY", "NAKED", "CASH"]);
+const TOKEN = /^[A-Za-z0-9._-]{1,24}$/;
+const num = (x: unknown): x is number => typeof x === "number" && Number.isFinite(x);
+
+/** Parse a `w=` link strictly: anything malformed is dropped, never trusted. */
 export function decodeWatch(s: string | null | undefined): Watched | null {
   if (!s || s.length > 4000) return null;
+  let raw: unknown;
   try {
-    const w = JSON.parse(unb64(s)) as Watched;
-    if (typeof w.t !== "string" || !Array.isArray(w.legs) || !Array.isArray(w.routes)) return null;
-    return w;
+    raw = JSON.parse(unb64(s));
   } catch {
     return null;
   }
+  const w = raw as Partial<Watched>;
+  if (typeof w?.t !== "string" || !Number.isFinite(Date.parse(w.t)) || !Array.isArray(w.legs) || !Array.isArray(w.routes)) return null;
+  const legs = w.legs
+    .filter(
+      (l): l is Watched["legs"][number] =>
+        Array.isArray(l) &&
+        l.length === 6 &&
+        num(l[0]) &&
+        typeof l[1] === "string" &&
+        TOKEN.test(l[1]) &&
+        typeof l[2] === "string" &&
+        TOKEN.test(l[2]) &&
+        num(l[3]) &&
+        num(l[4]) &&
+        l[4] >= 0 &&
+        l[4] < 1e15 &&
+        (l[5] === null || num(l[5])),
+    )
+    .slice(0, 100);
+  const routes = w.routes.filter((r): r is Watched["routes"][number] => Array.isArray(r) && r.length === 2 && num(r[0]) && KINDS.has(r[1] as string)).slice(0, 25);
+  return { t: new Date(w.t).toISOString(), legs, routes };
 }
 
 export interface Drift {
@@ -78,7 +103,8 @@ export function compareHedge(w: Watched, plan: HedgePlan, threshold = 0.1): Drif
   for (const [id, symbol, venue, marketId, , then] of w.legs) {
     const leg = plan.instruments.find((i) => i.id === id)?.legs.find((l) => l.marketId === marketId);
     if (leg && then !== null && leg.fundingPer8h !== null && Math.sign(then) !== Math.sign(leg.fundingPer8h) && Math.sign(leg.fundingPer8h) !== 0) {
-      flips.push({ symbol, venue, then, now: leg.fundingPer8h });
+      // Names shown come from today's plan, not from the link.
+      flips.push({ symbol: leg.baseSymbol || symbol, venue: leg.venueSlug || venue, then, now: leg.fundingPer8h });
     }
   }
   const routeChanges: Drift["routeChanges"] = [];
