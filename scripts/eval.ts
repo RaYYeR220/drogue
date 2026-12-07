@@ -220,6 +220,20 @@ const summary = Object.fromEntries(
   }),
 );
 
+// Pre-registered targets (eval/PREREGISTRATION.md), checked mechanically.
+const typeNames = types.map((t) => t.name);
+const pooled = rows.filter((r) => r.proxyHe);
+const pooledHarm = (k: "drogue" | "btcBeta") => pooled.filter((r) => r.proxyHe![k] < 0).length / Math.max(1, pooled.length);
+const pooledMean = (k: "drogue" | "btcBeta") => mean(pooled.map((r) => r.proxyHe![k]));
+const S = summary as Record<string, { medianHE: Record<string, number>; harmRate: Record<string, number> }>;
+const targets = [
+  { id: 1, text: "Whole bags: DROGUE median HE > BTC_BETA median HE in every bag type", pass: typeNames.every((t) => S[t].medianHE.DROGUE > S[t].medianHE.BTC_BETA) },
+  { id: 2, text: "Whole bags: DROGUE harm rate <= BTC_BETA harm rate in every bag type", pass: typeNames.every((t) => S[t].harmRate.DROGUE <= S[t].harmRate.BTC_BETA) },
+  { id: 3, text: "NEG_CONTROL median HE < 0 in every bag type", pass: typeNames.every((t) => S[t].medianHE.NEG_CONTROL < 0) },
+  { id: 4, text: "Perp-less holdings, pooled: DROGUE harm rate < BTC_BETA harm rate", pass: pooledHarm("drogue") < pooledHarm("btcBeta"), values: { DROGUE: pooledHarm("drogue"), BTC_BETA: pooledHarm("btcBeta") } },
+  { id: 5, text: "Perp-less holdings, pooled: DROGUE mean HE > BTC_BETA mean HE", pass: pooledMean("drogue") > pooledMean("btcBeta"), values: { DROGUE: pooledMean("drogue"), BTC_BETA: pooledMean("btcBeta") } },
+];
+
 const routeMix: Record<string, number> = {};
 for (const r of routeCache.values()) routeMix[r.kind] = (routeMix[r.kind] ?? 0) + 1;
 
@@ -229,9 +243,11 @@ const out = {
   design: { windowsUsed: wArg, bagsPerType: BAGS, holdings: "4-8, Dirichlet(1) weights", bagUsd: BAG_USD, fitDays: FIT, testDays: TEST, stepDays: STEP, windows: windows.length, negControlShiftDays: SHIFT },
   windows: windows.map((w) => ({ fitEnd: w.fitEnd, testFrom: w.test[0], testTo: w.test[w.test.length - 1] })),
   summary,
+  targets,
+  pooledPerpless: { windows: pooled.length },
   routeMix,
   bags: bagsOut,
 };
 mkdirSync("results", { recursive: true });
 writeFileSync(`results/eval${process.argv.includes("--pilot") ? "-pilot" : ""}.json`, JSON.stringify(out, null, 1));
-console.log(JSON.stringify({ seed: SEED, windows: windows.length, summary, routeMix }, null, 1));
+console.log(JSON.stringify({ seed: SEED, windows: windows.length, summary, targets, routeMix }, null, 1));

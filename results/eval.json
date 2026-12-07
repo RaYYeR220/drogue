@@ -1,0 +1,9155 @@
+{
+ "asOf": "2026-12-07T17:33:51.055Z",
+ "seed": 2,
+ "design": {
+  "windowsUsed": "5-8",
+  "bagsPerType": 100,
+  "holdings": "4-8, Dirichlet(1) weights",
+  "bagUsd": 25000,
+  "fitDays": 120,
+  "testDays": 30,
+  "stepDays": 30,
+  "windows": 4,
+  "negControlShiftDays": 15
+ },
+ "windows": [
+  {
+   "fitEnd": "2026-08-05",
+   "testFrom": "2026-08-06",
+   "testTo": "2026-09-04"
+  },
+  {
+   "fitEnd": "2026-09-04",
+   "testFrom": "2026-09-05",
+   "testTo": "2026-10-04"
+  },
+  {
+   "fitEnd": "2026-10-04",
+   "testFrom": "2026-10-05",
+   "testTo": "2026-11-03"
+  },
+  {
+   "fitEnd": "2026-11-03",
+   "testFrom": "2026-11-04",
+   "testTo": "2026-12-03"
+  }
+ ],
+ "summary": {
+  "majors": {
+   "windows": 400,
+   "medianHE": {
+    "NONE": 0,
+    "BTC_1TO1": 0.6689047687387812,
+    "BTC_BETA": 0.684487682367548,
+    "DROGUE": 0.9987064932602717,
+    "NEG_CONTROL": -0.8271667150150707
+   },
+   "p25HE": {
+    "NONE": 0,
+    "BTC_1TO1": 0.530468738456435,
+    "BTC_BETA": 0.5717154599827572,
+    "DROGUE": 0.9969404646454354,
+    "NEG_CONTROL": -1.1571656075705548
+   },
+   "medianWorst7": {
+    "NONE": -0.10185355976571975,
+    "BTC_1TO1": -0.05934909832643716,
+    "BTC_BETA": -0.054872588297203,
+    "DROGUE": -0.0040022994660507665,
+    "NEG_CONTROL": -0.1538025402389261
+   },
+   "drogueBeatsBtcBeta": 1,
+   "harmRate": {
+    "NONE": 0,
+    "BTC_1TO1": 0.005,
+    "BTC_BETA": 0,
+    "DROGUE": 0,
+    "NEG_CONTROL": 0.99
+   },
+   "proxyOnly": {
+    "windows": 120,
+    "medianShareOfBag": 0.15146837252136547,
+    "medianHE": {
+     "DROGUE": 0,
+     "BTC_BETA": 0.030501612926636223
+    },
+    "meanHE": {
+     "DROGUE": 0,
+     "BTC_BETA": 0.02904918448029581
+    },
+    "p10HE": {
+     "DROGUE": 0,
+     "BTC_BETA": -0.017791661794515745
+    },
+    "harmRate": {
+     "DROGUE": 0,
+     "BTC_BETA": 0.5
+    },
+    "drogueBeats": 0.5
+   }
+  },
+  "mid": {
+   "windows": 400,
+   "medianHE": {
+    "NONE": 0,
+    "BTC_1TO1": 0.4828354357314592,
+    "BTC_BETA": 0.4912164344696557,
+    "DROGUE": 0.9928923311540327,
+    "NEG_CONTROL": -0.8455491075252172
+   },
+   "p25HE": {
+    "NONE": 0,
+    "BTC_1TO1": 0.340799046778929,
+    "BTC_BETA": 0.3435082041912053,
+    "DROGUE": 0.9815002083897726,
+    "NEG_CONTROL": -1.2086955666006411
+   },
+   "medianWorst7": {
+    "NONE": -0.11671957305918289,
+    "BTC_1TO1": -0.0807257004135197,
+    "BTC_BETA": -0.07868699478165239,
+    "DROGUE": -0.009772214993531373,
+    "NEG_CONTROL": -0.14854536496416845
+   },
+   "drogueBeatsBtcBeta": 1,
+   "harmRate": {
+    "NONE": 0,
+    "BTC_1TO1": 0.0375,
+    "BTC_BETA": 0.0075,
+    "DROGUE": 0,
+    "NEG_CONTROL": 0.98
+   },
+   "proxyOnly": {
+    "windows": 176,
+    "medianShareOfBag": 0.16280299290497718,
+    "medianHE": {
+     "DROGUE": 0.2211081388865066,
+     "BTC_BETA": 0.2082786573279506
+    },
+    "meanHE": {
+     "DROGUE": 0.23507621538228493,
+     "BTC_BETA": 0.2431260238034106
+    },
+    "p10HE": {
+     "DROGUE": -0.011207936235519744,
+     "BTC_BETA": -0.006332333017997849
+    },
+    "harmRate": {
+     "DROGUE": 0.11931818181818182,
+     "BTC_BETA": 0.1534090909090909
+    },
+    "drogueBeats": 0.5
+   }
+  },
+  "tail": {
+   "windows": 400,
+   "medianHE": {
+    "NONE": 0,
+    "BTC_1TO1": 0.2811494863067927,
+    "BTC_BETA": 0.3033845303231752,
+    "DROGUE": 0.8749176686668332,
+    "NEG_CONTROL": -0.52366214560587
+   },
+   "p25HE": {
+    "NONE": 0,
+    "BTC_1TO1": 0.05215106943458747,
+    "BTC_BETA": 0.09800291350105961,
+    "DROGUE": 0.5621610514334565,
+    "NEG_CONTROL": -1.0257567171963817
+   },
+   "medianWorst7": {
+    "NONE": -0.11789873987991782,
+    "BTC_1TO1": -0.09624941035825164,
+    "BTC_BETA": -0.08864184431477648,
+    "DROGUE": -0.03359280647645229,
+    "NEG_CONTROL": -0.14072378855287698
+   },
+   "drogueBeatsBtcBeta": 0.945,
+   "harmRate": {
+    "NONE": 0,
+    "BTC_1TO1": 0.1725,
+    "BTC_BETA": 0.075,
+    "DROGUE": 0.03,
+    "NEG_CONTROL": 0.905
+   },
+   "proxyOnly": {
+    "windows": 376,
+    "medianShareOfBag": 0.4041941519284217,
+    "medianHE": {
+     "DROGUE": 0,
+     "BTC_BETA": 0.04302176612624331
+    },
+    "meanHE": {
+     "DROGUE": 0.10840378399739216,
+     "BTC_BETA": 0.07934806959688384
+    },
+    "p10HE": {
+     "DROGUE": -0.0046697013795049536,
+     "BTC_BETA": -0.0653351933978692
+    },
+    "harmRate": {
+     "DROGUE": 0.12234042553191489,
+     "BTC_BETA": 0.24468085106382978
+    },
+    "drogueBeats": 0.449468085106383
+   }
+  }
+ },
+ "targets": [
+  {
+   "id": 1,
+   "text": "Whole bags: DROGUE median HE > BTC_BETA median HE in every bag type",
+   "pass": true
+  },
+  {
+   "id": 2,
+   "text": "Whole bags: DROGUE harm rate <= BTC_BETA harm rate in every bag type",
+   "pass": true
+  },
+  {
+   "id": 3,
+   "text": "NEG_CONTROL median HE < 0 in every bag type",
+   "pass": true
+  },
+  {
+   "id": 4,
+   "text": "Perp-less holdings, pooled: DROGUE harm rate < BTC_BETA harm rate",
+   "pass": true,
+   "values": {
+    "DROGUE": 0.09970238095238096,
+    "BTC_BETA": 0.2663690476190476
+   }
+  },
+  {
+   "id": 5,
+   "text": "Perp-less holdings, pooled: DROGUE mean HE > BTC_BETA mean HE",
+   "pass": true,
+   "values": {
+    "DROGUE": 0.12222207840818705,
+    "BTC_BETA": 0.11326035192777391
+   }
+  }
+ ],
+ "pooledPerpless": {
+  "windows": 672
+ },
+ "routeMix": {
+  "DIRECT": 1008,
+  "NAKED": 192,
+  "PROXY": 152
+ },
+ "bags": [
+  {
+   "type": "majors",
+   "bag": 0,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.176
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.5276
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0066
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0847
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.0485
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0012
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.1554
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 1,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.0042
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0362
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0914
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1329
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.7016
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0338
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 2,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.0655
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.3789
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1312
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0196
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.1885
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0266
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0981
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0917
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 3,
+   "holdings": [
+    {
+     "symbol": "LEO",
+     "weight": 0.2139
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2579
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.1294
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.065
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.3338
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 4,
+   "holdings": [
+    {
+     "symbol": "HYPE",
+     "weight": 0.3177
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0828
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.0255
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2716
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.2482
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0542
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 5,
+   "holdings": [
+    {
+     "symbol": "XAUt",
+     "weight": 0.1351
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.0208
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.3904
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0538
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0513
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.021
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.2463
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.0813
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 6,
+   "holdings": [
+    {
+     "symbol": "ZEC",
+     "weight": 0.0714
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0878
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.3045
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.5363
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 7,
+   "holdings": [
+    {
+     "symbol": "SUI",
+     "weight": 0.4579
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0939
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0641
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.1773
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.1233
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0835
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 8,
+   "holdings": [
+    {
+     "symbol": "SUI",
+     "weight": 0.074
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.0671
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.3983
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.1118
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.1732
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0107
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.1649
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 9,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.1202
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0474
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.5512
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2813
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 10,
+   "holdings": [
+    {
+     "symbol": "XLM",
+     "weight": 0.0837
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.2862
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2213
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.358
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0507
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 11,
+   "holdings": [
+    {
+     "symbol": "XLM",
+     "weight": 0.1758
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0714
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.5215
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.2312
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 12,
+   "holdings": [
+    {
+     "symbol": "ADA",
+     "weight": 0.1526
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.2481
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.2912
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.2697
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.0384
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 13,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.0139
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.408
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.2092
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.1422
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.1016
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1251
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 14,
+   "holdings": [
+    {
+     "symbol": "ADA",
+     "weight": 0.0786
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0974
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.6174
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.0912
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.1154
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 15,
+   "holdings": [
+    {
+     "symbol": "CC",
+     "weight": 0.187
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.555
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0134
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0343
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0992
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.0309
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0802
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 16,
+   "holdings": [
+    {
+     "symbol": "SOL",
+     "weight": 0.47
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0945
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.2293
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.2062
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 17,
+   "holdings": [
+    {
+     "symbol": "ETH",
+     "weight": 0.0662
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0868
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0324
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.6161
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0396
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.1589
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 18,
+   "holdings": [
+    {
+     "symbol": "XAUt",
+     "weight": 0.0757
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0586
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.2293
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.1611
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0756
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.3997
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 19,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.3544
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.1307
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.129
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.3858
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 20,
+   "holdings": [
+    {
+     "symbol": "ETH",
+     "weight": 0.0368
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.2791
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.1413
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0118
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.3181
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.1252
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0006
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0871
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 21,
+   "holdings": [
+    {
+     "symbol": "CC",
+     "weight": 0.1691
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.4279
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.2904
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1126
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 22,
+   "holdings": [
+    {
+     "symbol": "SOL",
+     "weight": 0.0603
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1035
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.2388
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.4402
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0815
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0517
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.0098
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0141
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 23,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.1006
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.1186
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1005
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.5353
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.041
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.1041
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 24,
+   "holdings": [
+    {
+     "symbol": "UNI",
+     "weight": 0.2989
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0157
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.6706
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0148
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 25,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.0851
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1231
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.1297
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.2154
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.4466
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 26,
+   "holdings": [
+    {
+     "symbol": "DOGE",
+     "weight": 0.0396
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2986
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.0021
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1474
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.0866
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0722
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.3536
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 27,
+   "holdings": [
+    {
+     "symbol": "CC",
+     "weight": 0.1428
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1689
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.2477
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.3332
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.063
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0444
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 28,
+   "holdings": [
+    {
+     "symbol": "XRP",
+     "weight": 0.0876
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.1542
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2293
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.248
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1582
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.058
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0366
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0281
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 29,
+   "holdings": [
+    {
+     "symbol": "XMR",
+     "weight": 0.1136
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.4345
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.2905
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.065
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0964
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 30,
+   "holdings": [
+    {
+     "symbol": "BCH",
+     "weight": 0.0357
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.6751
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1343
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.1549
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 31,
+   "holdings": [
+    {
+     "symbol": "SUI",
+     "weight": 0.0548
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.506
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0812
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0704
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0671
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.0336
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.093
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0938
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 32,
+   "holdings": [
+    {
+     "symbol": "CC",
+     "weight": 0.1642
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.2915
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1275
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.2207
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0087
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.1873
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 33,
+   "holdings": [
+    {
+     "symbol": "DOGE",
+     "weight": 0.087
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.0167
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0762
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.2146
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.573
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.0325
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 34,
+   "holdings": [
+    {
+     "symbol": "UNI",
+     "weight": 0.2675
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.1641
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.3719
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.1965
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 35,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.1991
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.057
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.1065
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0437
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0239
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.119
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.2343
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.2165
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 36,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.2533
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.068
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.1366
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0036
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0153
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.2745
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.1682
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0805
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 37,
+   "holdings": [
+    {
+     "symbol": "NEAR",
+     "weight": 0.0408
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1114
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.7598
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.088
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 38,
+   "holdings": [
+    {
+     "symbol": "XRP",
+     "weight": 0.1063
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1188
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0347
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.0027
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.1327
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.3498
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.255
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 39,
+   "holdings": [
+    {
+     "symbol": "DOGE",
+     "weight": 0.3456
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.2783
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.0982
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0996
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1782
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 40,
+   "holdings": [
+    {
+     "symbol": "BCH",
+     "weight": 0.2596
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.2336
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.4022
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.1046
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 41,
+   "holdings": [
+    {
+     "symbol": "GRAM",
+     "weight": 0.0556
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.0548
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.1609
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.4065
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0603
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0434
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2185
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 42,
+   "holdings": [
+    {
+     "symbol": "XAUt",
+     "weight": 0.4256
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0324
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.013
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.2992
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0828
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.0075
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.1395
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 43,
+   "holdings": [
+    {
+     "symbol": "UNI",
+     "weight": 0.3061
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.1371
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.3778
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0791
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.1
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 44,
+   "holdings": [
+    {
+     "symbol": "XMR",
+     "weight": 0.1776
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.3397
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.1735
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.2008
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0117
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0968
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 45,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.0792
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0475
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.2318
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.3673
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0394
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0353
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0351
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1644
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 46,
+   "holdings": [
+    {
+     "symbol": "XLM",
+     "weight": 0.1514
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.2038
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1864
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.029
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.1363
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.2659
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0272
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 47,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.3379
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0651
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.257
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2223
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0074
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0826
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.0276
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 48,
+   "holdings": [
+    {
+     "symbol": "ADA",
+     "weight": 0.3855
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.3895
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0126
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.018
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0647
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.033
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0967
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 49,
+   "holdings": [
+    {
+     "symbol": "BNB",
+     "weight": 0.0998
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.232
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.1922
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.2002
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0812
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0619
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.1327
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 50,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.3818
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1385
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2651
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.125
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.0897
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 51,
+   "holdings": [
+    {
+     "symbol": "BTC",
+     "weight": 0.6977
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0867
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0187
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.1968
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 52,
+   "holdings": [
+    {
+     "symbol": "LTC",
+     "weight": 0.0187
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0501
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1082
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.3582
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2425
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.0303
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.192
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 53,
+   "holdings": [
+    {
+     "symbol": "XLM",
+     "weight": 0.0041
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.1023
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0528
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.1897
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0695
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.1969
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2376
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.147
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 54,
+   "holdings": [
+    {
+     "symbol": "LTC",
+     "weight": 0.2594
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.0284
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0997
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.2457
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0879
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0254
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.1135
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.14
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 55,
+   "holdings": [
+    {
+     "symbol": "XLM",
+     "weight": 0.3094
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0634
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.1584
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.1973
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1771
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0944
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 56,
+   "holdings": [
+    {
+     "symbol": "LTC",
+     "weight": 0.2814
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.0383
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.2097
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.2683
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1714
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.031
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 57,
+   "holdings": [
+    {
+     "symbol": "LINK",
+     "weight": 0.5714
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2991
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.0109
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.1185
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 58,
+   "holdings": [
+    {
+     "symbol": "ZEC",
+     "weight": 0.0079
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0704
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.8533
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.0685
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 59,
+   "holdings": [
+    {
+     "symbol": "HYPE",
+     "weight": 0.1004
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.3625
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.4152
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1219
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 60,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.2007
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.1063
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0444
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0145
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.4334
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.1334
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0673
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 61,
+   "holdings": [
+    {
+     "symbol": "SOL",
+     "weight": 0.1132
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.3862
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0058
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0676
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.171
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0153
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.2408
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 62,
+   "holdings": [
+    {
+     "symbol": "DOGE",
+     "weight": 0.4109
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0108
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1068
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0614
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.2519
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.156
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0022
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 63,
+   "holdings": [
+    {
+     "symbol": "ETH",
+     "weight": 0.189
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.3438
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.103
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0002
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0478
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.1778
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.013
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1255
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 64,
+   "holdings": [
+    {
+     "symbol": "XMR",
+     "weight": 0.0565
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.2031
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.1676
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.2064
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.2936
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0612
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.0117
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 65,
+   "holdings": [
+    {
+     "symbol": "XAUt",
+     "weight": 0.0673
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.384
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.0149
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.1879
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0023
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1336
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.21
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 66,
+   "holdings": [
+    {
+     "symbol": "HYPE",
+     "weight": 0.1448
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.2256
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.2064
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.008
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0425
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.0649
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.3077
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 67,
+   "holdings": [
+    {
+     "symbol": "XAUt",
+     "weight": 0.1261
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.3853
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1253
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0591
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.2215
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0826
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 68,
+   "holdings": [
+    {
+     "symbol": "ADA",
+     "weight": 0.4013
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.14
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2423
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.2163
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 69,
+   "holdings": [
+    {
+     "symbol": "ADA",
+     "weight": 0.0025
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0701
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0115
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.264
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.5417
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.1102
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 70,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.0512
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.045
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.1611
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.6761
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0665
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 71,
+   "holdings": [
+    {
+     "symbol": "LINK",
+     "weight": 0.387
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0208
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.3222
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.0942
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0864
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0894
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 72,
+   "holdings": [
+    {
+     "symbol": "XLM",
+     "weight": 0.2286
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.0168
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.6312
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.1234
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 73,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.1947
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.099
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.349
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.3303
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.027
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 74,
+   "holdings": [
+    {
+     "symbol": "LINK",
+     "weight": 0.1612
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.1027
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.3238
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.2158
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.0523
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0512
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0568
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.0361
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 75,
+   "holdings": [
+    {
+     "symbol": "SUI",
+     "weight": 0.3882
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.1923
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0416
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.2034
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0503
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.096
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.0281
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 76,
+   "holdings": [
+    {
+     "symbol": "GRAM",
+     "weight": 0.0566
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.2415
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0327
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.1929
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.1773
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1345
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0166
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.1477
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 77,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.2192
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0652
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.1456
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.0946
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.2884
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.1869
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 78,
+   "holdings": [
+    {
+     "symbol": "BCH",
+     "weight": 0.3179
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.3634
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0939
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.1322
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.015
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0266
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0402
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0108
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 79,
+   "holdings": [
+    {
+     "symbol": "SUI",
+     "weight": 0.0062
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.4303
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.3625
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.117
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0439
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0401
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 80,
+   "holdings": [
+    {
+     "symbol": "NEAR",
+     "weight": 0.1098
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.4387
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.1396
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.1764
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.1356
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 81,
+   "holdings": [
+    {
+     "symbol": "LINK",
+     "weight": 0.3172
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0446
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.0823
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.2582
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.2977
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 82,
+   "holdings": [
+    {
+     "symbol": "BCH",
+     "weight": 0.1619
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0322
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.2861
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0389
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.2472
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.2336
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 83,
+   "holdings": [
+    {
+     "symbol": "AVAX",
+     "weight": 0.0101
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.1257
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.0424
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.3733
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0242
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0177
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.3196
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.0869
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 84,
+   "holdings": [
+    {
+     "symbol": "SOL",
+     "weight": 0.0289
+    },
+    {
+     "symbol": "AVAX",
+     "weight": 0.0102
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.0409
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.2254
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.1093
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.2118
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.2855
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.0879
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 85,
+   "holdings": [
+    {
+     "symbol": "BTC",
+     "weight": 0.0137
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0687
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.5008
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.0967
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.223
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0971
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 86,
+   "holdings": [
+    {
+     "symbol": "UNI",
+     "weight": 0.0619
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.5766
+    },
+    {
+     "symbol": "HYPE",
+     "weight": 0.0137
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.1591
+    },
+    {
+     "symbol": "BCH",
+     "weight": 0.1887
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 87,
+   "holdings": [
+    {
+     "symbol": "ETH",
+     "weight": 0.6007
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0547
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.2584
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.0862
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 88,
+   "holdings": [
+    {
+     "symbol": "HYPE",
+     "weight": 0.3133
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.08
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0687
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.3192
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.2188
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 89,
+   "holdings": [
+    {
+     "symbol": "CC",
+     "weight": 0.0499
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.6372
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.087
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.226
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 90,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.2687
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.066
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1851
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.0325
+    },
+    {
+     "symbol": "BTC",
+     "weight": 0.4478
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 91,
+   "holdings": [
+    {
+     "symbol": "BCH",
+     "weight": 0.0814
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.4805
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2443
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.0578
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.0454
+    },
+    {
+     "symbol": "ZEC",
+     "weight": 0.0906
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 92,
+   "holdings": [
+    {
+     "symbol": "ZEC",
+     "weight": 0.5
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1563
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.1356
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0805
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.1084
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0193
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 93,
+   "holdings": [
+    {
+     "symbol": "XRP",
+     "weight": 0.4698
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.0636
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.2301
+    },
+    {
+     "symbol": "SOL",
+     "weight": 0.2365
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 94,
+   "holdings": [
+    {
+     "symbol": "TRX",
+     "weight": 0.1487
+    },
+    {
+     "symbol": "SUI",
+     "weight": 0.2517
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.1086
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.3323
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1586
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 95,
+   "holdings": [
+    {
+     "symbol": "ZEC",
+     "weight": 0.5553
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.0132
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.065
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.1424
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.1624
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.0615
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 96,
+   "holdings": [
+    {
+     "symbol": "BCH",
+     "weight": 0.1439
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.1675
+    },
+    {
+     "symbol": "LEO",
+     "weight": 0.3099
+    },
+    {
+     "symbol": "ADA",
+     "weight": 0.2029
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.1758
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 97,
+   "holdings": [
+    {
+     "symbol": "SUI",
+     "weight": 0.1679
+    },
+    {
+     "symbol": "ETH",
+     "weight": 0.2907
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.0212
+    },
+    {
+     "symbol": "GRAM",
+     "weight": 0.0032
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.1752
+    },
+    {
+     "symbol": "DOGE",
+     "weight": 0.3417
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 98,
+   "holdings": [
+    {
+     "symbol": "LEO",
+     "weight": 0.191
+    },
+    {
+     "symbol": "XMR",
+     "weight": 0.1304
+    },
+    {
+     "symbol": "XAUt",
+     "weight": 0.0202
+    },
+    {
+     "symbol": "XRP",
+     "weight": 0.2276
+    },
+    {
+     "symbol": "LINK",
+     "weight": 0.2436
+    },
+    {
+     "symbol": "CC",
+     "weight": 0.1872
+    }
+   ]
+  },
+  {
+   "type": "majors",
+   "bag": 99,
+   "holdings": [
+    {
+     "symbol": "ADA",
+     "weight": 0.0513
+    },
+    {
+     "symbol": "XLM",
+     "weight": 0.0998
+    },
+    {
+     "symbol": "NEAR",
+     "weight": 0.5866
+    },
+    {
+     "symbol": "BNB",
+     "weight": 0.0559
+    },
+    {
+     "symbol": "TRX",
+     "weight": 0.046
+    },
+    {
+     "symbol": "UNI",
+     "weight": 0.1435
+    },
+    {
+     "symbol": "LTC",
+     "weight": 0.017
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 0,
+   "holdings": [
+    {
+     "symbol": "ZAMA",
+     "weight": 0.1273
+    },
+    {
+     "symbol": "STABLE",
+     "weight": 0.3639
+    },
+    {
+     "symbol": "GT",
+     "weight": 0.0677
+    },
+    {
+     "symbol": "TAO",
+     "weight": 0.0738
+    },
+    {
+     "symbol": "TRAC",
+     "weight": 0.0229
+    },
+    {
+     "symbol": "FET",
+     "weight": 0.3444
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 1,
+   "holdings": [
+    {
+     "symbol": "TWT",
+     "weight": 0.4336
+    },
+    {
+     "symbol": "ETHFI",
+     "weight": 0.5453
+    },
+    {
+     "symbol": "ENA",
+     "weight": 0
+    },
+    {
+     "symbol": "WLFI",
+     "weight": 0.0211
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 2,
+   "holdings": [
+    {
+     "symbol": "BSV",
+     "weight": 0.5985
+    },
+    {
+     "symbol": "NIGHT",
+     "weight": 0.2006
+    },
+    {
+     "symbol": "FLOKI",
+     "weight": 0.0572
+    },
+    {
+     "symbol": "KAIA",
+     "weight": 0.1436
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 3,
+   "holdings": [
+    {
+     "symbol": "THETA",
+     "weight": 0.0317
+    },
+    {
+     "symbol": "HBAR",
+     "weight": 0.0514
+    },
+    {
+     "symbol": "ENS",
+     "weight": 0.1302
+    },
+    {
+     "symbol": "LDO",
+     "weight": 0.0203
+    },
+    {
+     "symbol": "NIGHT",
+     "weight": 0.4087
+    },
+    {
+     "symbol": "M",
+     "weight": 0.0647
+    },
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.1808
+    },
+    {
+     "symbol": "APT",
+     "weight": 0.1123
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 4,
+   "holdings": [
+    {
+     "symbol": "ENS",
+     "weight": 0.2463
+    },
+    {
+     "symbol": "KITE",
+     "weight": 0.0794
+    },
+    {
+     "symbol": "PUMP",
+     "weight": 0.0955
+    },
+    {
+     "symbol": "XDC",
+     "weight": 0.0221
+    },
+    {
+     "symbol": "TEL",
+     "weight": 0.1434
+    },
+    {
+     "symbol": "NEO",
+     "weight": 0.0343
+    },
+    {
+     "symbol": "SKY",
+     "weight": 0.155
+    },
+    {
+     "symbol": "CFX",
+     "weight": 0.2239
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 5,
+   "holdings": [
+    {
+     "symbol": "TIA",
+     "weight": 0
+    },
+    {
+     "symbol": "BONK",
+     "weight": 0.1077
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.1714
+    },
+    {
+     "symbol": "TRAC",
+     "weight": 0.048
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.6729
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 6,
+   "holdings": [
+    {
+     "symbol": "OKB",
+     "weight": 0.0886
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.0211
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.3767
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.4278
+    },
+    {
+     "symbol": "KAIA",
+     "weight": 0.0858
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 7,
+   "holdings": [
+    {
+     "symbol": "TRAC",
+     "weight": 0.087
+    },
+    {
+     "symbol": "WIF",
+     "weight": 0.3212
+    },
+    {
+     "symbol": "SHIB",
+     "weight": 0.1231
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.1496
+    },
+    {
+     "symbol": "CAKE",
+     "weight": 0.0142
+    },
+    {
+     "symbol": "XCN",
+     "weight": 0.2781
+    },
+    {
+     "symbol": "SPX",
+     "weight": 0.0268
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 8,
+   "holdings": [
+    {
+     "symbol": "CRV",
+     "weight": 0.1157
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.1192
+    },
+    {
+     "symbol": "MX",
+     "weight": 0.403
+    },
+    {
+     "symbol": "币安人生",
+     "weight": 0.274
+    },
+    {
+     "symbol": "A",
+     "weight": 0.0881
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 9,
+   "holdings": [
+    {
+     "symbol": "XDC",
+     "weight": 0.1487
+    },
+    {
+     "symbol": "XEC",
+     "weight": 0.2449
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.2911
+    },
+    {
+     "symbol": "KAS",
+     "weight": 0.3154
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 10,
+   "holdings": [
+    {
+     "symbol": "INJ",
+     "weight": 0.0108
+    },
+    {
+     "symbol": "MNT",
+     "weight": 0.3446
+    },
+    {
+     "symbol": "ZAMA",
+     "weight": 0.0247
+    },
+    {
+     "symbol": "ENS",
+     "weight": 0.2864
+    },
+    {
+     "symbol": "BTT",
+     "weight": 0.2214
+    },
+    {
+     "symbol": "TAO",
+     "weight": 0.0329
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.0791
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 11,
+   "holdings": [
+    {
+     "symbol": "OP",
+     "weight": 0.2293
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.0237
+    },
+    {
+     "symbol": "FLR",
+     "weight": 0.1552
+    },
+    {
+     "symbol": "NFT",
+     "weight": 0.271
+    },
+    {
+     "symbol": "SEI",
+     "weight": 0.3208
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 12,
+   "holdings": [
+    {
+     "symbol": "ZRO",
+     "weight": 0.2786
+    },
+    {
+     "symbol": "ETHFI",
+     "weight": 0.1971
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.0714
+    },
+    {
+     "symbol": "QNT",
+     "weight": 0.1135
+    },
+    {
+     "symbol": "IMX",
+     "weight": 0.2223
+    },
+    {
+     "symbol": "JUP",
+     "weight": 0.0221
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.095
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 13,
+   "holdings": [
+    {
+     "symbol": "ONDO",
+     "weight": 0.1005
+    },
+    {
+     "symbol": "GOMINING",
+     "weight": 0.1262
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.1972
+    },
+    {
+     "symbol": "币安人生",
+     "weight": 0.4869
+    },
+    {
+     "symbol": "BSV",
+     "weight": 0.0892
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 14,
+   "holdings": [
+    {
+     "symbol": "COMP",
+     "weight": 0.5798
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.0483
+    },
+    {
+     "symbol": "MORPHO",
+     "weight": 0.0309
+    },
+    {
+     "symbol": "NEO",
+     "weight": 0.03
+    },
+    {
+     "symbol": "LUNC",
+     "weight": 0.2546
+    },
+    {
+     "symbol": "POL",
+     "weight": 0.0564
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 15,
+   "holdings": [
+    {
+     "symbol": "FLR",
+     "weight": 0.5754
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.2659
+    },
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.1379
+    },
+    {
+     "symbol": "TWT",
+     "weight": 0.0208
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 16,
+   "holdings": [
+    {
+     "symbol": "SUN",
+     "weight": 0.0512
+    },
+    {
+     "symbol": "IOTA",
+     "weight": 0.0777
+    },
+    {
+     "symbol": "XTZ",
+     "weight": 0.3293
+    },
+    {
+     "symbol": "XDC",
+     "weight": 0.1181
+    },
+    {
+     "symbol": "RUNE",
+     "weight": 0.1064
+    },
+    {
+     "symbol": "ZAMA",
+     "weight": 0.0452
+    },
+    {
+     "symbol": "ZBCN",
+     "weight": 0.125
+    },
+    {
+     "symbol": "APT",
+     "weight": 0.1471
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 17,
+   "holdings": [
+    {
+     "symbol": "NEO",
+     "weight": 0.0375
+    },
+    {
+     "symbol": "SPX",
+     "weight": 0.1216
+    },
+    {
+     "symbol": "TIA",
+     "weight": 0.0913
+    },
+    {
+     "symbol": "FET",
+     "weight": 0.3539
+    },
+    {
+     "symbol": "币安人生",
+     "weight": 0.3957
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 18,
+   "holdings": [
+    {
+     "symbol": "OP",
+     "weight": 0.2658
+    },
+    {
+     "symbol": "FF",
+     "weight": 0.1681
+    },
+    {
+     "symbol": "SEI",
+     "weight": 0.2214
+    },
+    {
+     "symbol": "DASH",
+     "weight": 0.3446
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 19,
+   "holdings": [
+    {
+     "symbol": "KITE",
+     "weight": 0.0067
+    },
+    {
+     "symbol": "ICP",
+     "weight": 0.18
+    },
+    {
+     "symbol": "DOT",
+     "weight": 0.0642
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.1949
+    },
+    {
+     "symbol": "COMP",
+     "weight": 0.0574
+    },
+    {
+     "symbol": "DASH",
+     "weight": 0.0225
+    },
+    {
+     "symbol": "POL",
+     "weight": 0.4265
+    },
+    {
+     "symbol": "CFX",
+     "weight": 0.0477
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 20,
+   "holdings": [
+    {
+     "symbol": "XCN",
+     "weight": 0.3635
+    },
+    {
+     "symbol": "DCR",
+     "weight": 0.1002
+    },
+    {
+     "symbol": "STRK",
+     "weight": 0.3837
+    },
+    {
+     "symbol": "DOT",
+     "weight": 0.1526
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 21,
+   "holdings": [
+    {
+     "symbol": "WLFI",
+     "weight": 0.4834
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.2352
+    },
+    {
+     "symbol": "ATOM",
+     "weight": 0.2747
+    },
+    {
+     "symbol": "XCN",
+     "weight": 0.0067
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 22,
+   "holdings": [
+    {
+     "symbol": "ATOM",
+     "weight": 0.3775
+    },
+    {
+     "symbol": "POL",
+     "weight": 0.1495
+    },
+    {
+     "symbol": "BONK",
+     "weight": 0.0082
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.4647
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 23,
+   "holdings": [
+    {
+     "symbol": "PENDLE",
+     "weight": 0.3283
+    },
+    {
+     "symbol": "M",
+     "weight": 0.4743
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.1701
+    },
+    {
+     "symbol": "KMNO",
+     "weight": 0.0274
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 24,
+   "holdings": [
+    {
+     "symbol": "PI",
+     "weight": 0.024
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.0533
+    },
+    {
+     "symbol": "NFT",
+     "weight": 0.1183
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.0814
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.2369
+    },
+    {
+     "symbol": "LDO",
+     "weight": 0.1583
+    },
+    {
+     "symbol": "CRO",
+     "weight": 0.0406
+    },
+    {
+     "symbol": "STX",
+     "weight": 0.2873
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 25,
+   "holdings": [
+    {
+     "symbol": "KCS",
+     "weight": 0.0491
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.0486
+    },
+    {
+     "symbol": "FF",
+     "weight": 0.618
+    },
+    {
+     "symbol": "AKT",
+     "weight": 0.0329
+    },
+    {
+     "symbol": "COMP",
+     "weight": 0.0377
+    },
+    {
+     "symbol": "POL",
+     "weight": 0.0642
+    },
+    {
+     "symbol": "STRK",
+     "weight": 0.1494
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 26,
+   "holdings": [
+    {
+     "symbol": "CFX",
+     "weight": 0.0088
+    },
+    {
+     "symbol": "TRAC",
+     "weight": 0.0845
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.2413
+    },
+    {
+     "symbol": "SUN",
+     "weight": 0.0633
+    },
+    {
+     "symbol": "SEI",
+     "weight": 0.2011
+    },
+    {
+     "symbol": "XEC",
+     "weight": 0.1124
+    },
+    {
+     "symbol": "VET",
+     "weight": 0.0678
+    },
+    {
+     "symbol": "STX",
+     "weight": 0.2208
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 27,
+   "holdings": [
+    {
+     "symbol": "TIA",
+     "weight": 0.4827
+    },
+    {
+     "symbol": "PYTH",
+     "weight": 0.3319
+    },
+    {
+     "symbol": "PIEVERSE",
+     "weight": 0.1832
+    },
+    {
+     "symbol": "VVV",
+     "weight": 0.0022
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 28,
+   "holdings": [
+    {
+     "symbol": "CRO",
+     "weight": 0.1704
+    },
+    {
+     "symbol": "ASTER",
+     "weight": 0.0738
+    },
+    {
+     "symbol": "VVV",
+     "weight": 0.3211
+    },
+    {
+     "symbol": "XCN",
+     "weight": 0.0199
+    },
+    {
+     "symbol": "TAO",
+     "weight": 0.2015
+    },
+    {
+     "symbol": "BSV",
+     "weight": 0.0159
+    },
+    {
+     "symbol": "RUNE",
+     "weight": 0.1864
+    },
+    {
+     "symbol": "GNO",
+     "weight": 0.011
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 29,
+   "holdings": [
+    {
+     "symbol": "XDC",
+     "weight": 0.0967
+    },
+    {
+     "symbol": "GT",
+     "weight": 0.5801
+    },
+    {
+     "symbol": "TWT",
+     "weight": 0.2157
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.1075
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 30,
+   "holdings": [
+    {
+     "symbol": "FET",
+     "weight": 0.1228
+    },
+    {
+     "symbol": "KAIA",
+     "weight": 0.0488
+    },
+    {
+     "symbol": "DASH",
+     "weight": 0.2151
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.3177
+    },
+    {
+     "symbol": "PENDLE",
+     "weight": 0.1073
+    },
+    {
+     "symbol": "XEC",
+     "weight": 0.1884
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 31,
+   "holdings": [
+    {
+     "symbol": "ATOM",
+     "weight": 0.2229
+    },
+    {
+     "symbol": "KAIA",
+     "weight": 0.2594
+    },
+    {
+     "symbol": "OKB",
+     "weight": 0.1827
+    },
+    {
+     "symbol": "SUN",
+     "weight": 0.0179
+    },
+    {
+     "symbol": "SENT",
+     "weight": 0.1059
+    },
+    {
+     "symbol": "MANA",
+     "weight": 0.2112
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 32,
+   "holdings": [
+    {
+     "symbol": "KAS",
+     "weight": 0.2474
+    },
+    {
+     "symbol": "SHIB",
+     "weight": 0.5277
+    },
+    {
+     "symbol": "XDC",
+     "weight": 0.0169
+    },
+    {
+     "symbol": "SOON",
+     "weight": 0.208
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 33,
+   "holdings": [
+    {
+     "symbol": "WLFI",
+     "weight": 0.1042
+    },
+    {
+     "symbol": "KMNO",
+     "weight": 0.2154
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.1426
+    },
+    {
+     "symbol": "KAIA",
+     "weight": 0.483
+    },
+    {
+     "symbol": "STABLE",
+     "weight": 0.0321
+    },
+    {
+     "symbol": "MON",
+     "weight": 0.0227
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 34,
+   "holdings": [
+    {
+     "symbol": "PI",
+     "weight": 0.4082
+    },
+    {
+     "symbol": "GRT",
+     "weight": 0.0536
+    },
+    {
+     "symbol": "ZAMA",
+     "weight": 0.1117
+    },
+    {
+     "symbol": "KITE",
+     "weight": 0.4265
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 35,
+   "holdings": [
+    {
+     "symbol": "COMP",
+     "weight": 0.0064
+    },
+    {
+     "symbol": "WLFI",
+     "weight": 0.0079
+    },
+    {
+     "symbol": "ZRO",
+     "weight": 0.4852
+    },
+    {
+     "symbol": "ZBCN",
+     "weight": 0.3231
+    },
+    {
+     "symbol": "MX",
+     "weight": 0.1517
+    },
+    {
+     "symbol": "ALGO",
+     "weight": 0.0149
+    },
+    {
+     "symbol": "OKB",
+     "weight": 0.0107
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 36,
+   "holdings": [
+    {
+     "symbol": "JST",
+     "weight": 0.0467
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.2952
+    },
+    {
+     "symbol": "SKY",
+     "weight": 0.2479
+    },
+    {
+     "symbol": "GRT",
+     "weight": 0.0968
+    },
+    {
+     "symbol": "CFX",
+     "weight": 0.0558
+    },
+    {
+     "symbol": "M",
+     "weight": 0.0446
+    },
+    {
+     "symbol": "CRO",
+     "weight": 0.2129
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 37,
+   "holdings": [
+    {
+     "symbol": "AKT",
+     "weight": 0.2134
+    },
+    {
+     "symbol": "JASMY",
+     "weight": 0.1562
+    },
+    {
+     "symbol": "FF",
+     "weight": 0.0325
+    },
+    {
+     "symbol": "ETC",
+     "weight": 0.1691
+    },
+    {
+     "symbol": "XDC",
+     "weight": 0.1678
+    },
+    {
+     "symbol": "THETA",
+     "weight": 0.0163
+    },
+    {
+     "symbol": "PAXG",
+     "weight": 0.2118
+    },
+    {
+     "symbol": "KAS",
+     "weight": 0.0329
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 38,
+   "holdings": [
+    {
+     "symbol": "NEXO",
+     "weight": 0.0152
+    },
+    {
+     "symbol": "NFT",
+     "weight": 0.3524
+    },
+    {
+     "symbol": "SKY",
+     "weight": 0.0199
+    },
+    {
+     "symbol": "PAXG",
+     "weight": 0.4784
+    },
+    {
+     "symbol": "DOT",
+     "weight": 0.0058
+    },
+    {
+     "symbol": "TIA",
+     "weight": 0.1222
+    },
+    {
+     "symbol": "XTZ",
+     "weight": 0.0061
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 39,
+   "holdings": [
+    {
+     "symbol": "WLFI",
+     "weight": 0.5433
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.0297
+    },
+    {
+     "symbol": "FF",
+     "weight": 0.2619
+    },
+    {
+     "symbol": "GNO",
+     "weight": 0.165
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 40,
+   "holdings": [
+    {
+     "symbol": "ICP",
+     "weight": 0.3806
+    },
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.0126
+    },
+    {
+     "symbol": "STX",
+     "weight": 0.1574
+    },
+    {
+     "symbol": "RUNE",
+     "weight": 0.3042
+    },
+    {
+     "symbol": "MON",
+     "weight": 0.1452
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 41,
+   "holdings": [
+    {
+     "symbol": "IOTA",
+     "weight": 0.6103
+    },
+    {
+     "symbol": "ZBCN",
+     "weight": 0.2674
+    },
+    {
+     "symbol": "BSV",
+     "weight": 0.0338
+    },
+    {
+     "symbol": "TRAC",
+     "weight": 0.0884
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 42,
+   "holdings": [
+    {
+     "symbol": "LUNC",
+     "weight": 0.53
+    },
+    {
+     "symbol": "DOT",
+     "weight": 0.2187
+    },
+    {
+     "symbol": "STX",
+     "weight": 0.1827
+    },
+    {
+     "symbol": "JASMY",
+     "weight": 0.0418
+    },
+    {
+     "symbol": "ASTER",
+     "weight": 0.0268
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 43,
+   "holdings": [
+    {
+     "symbol": "HBAR",
+     "weight": 0.562
+    },
+    {
+     "symbol": "ONDO",
+     "weight": 0.2422
+    },
+    {
+     "symbol": "VET",
+     "weight": 0.1283
+    },
+    {
+     "symbol": "S",
+     "weight": 0.0674
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 44,
+   "holdings": [
+    {
+     "symbol": "POL",
+     "weight": 0.023
+    },
+    {
+     "symbol": "WLD",
+     "weight": 0.2589
+    },
+    {
+     "symbol": "PAXG",
+     "weight": 0.3784
+    },
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.1956
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.1441
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 45,
+   "holdings": [
+    {
+     "symbol": "TIA",
+     "weight": 0.0005
+    },
+    {
+     "symbol": "CRV",
+     "weight": 0.1271
+    },
+    {
+     "symbol": "ZAMA",
+     "weight": 0.0624
+    },
+    {
+     "symbol": "GRT",
+     "weight": 0.2637
+    },
+    {
+     "symbol": "PI",
+     "weight": 0.0095
+    },
+    {
+     "symbol": "HBAR",
+     "weight": 0.4489
+    },
+    {
+     "symbol": "BONK",
+     "weight": 0.0879
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 46,
+   "holdings": [
+    {
+     "symbol": "NFT",
+     "weight": 0.2266
+    },
+    {
+     "symbol": "FIL",
+     "weight": 0.2945
+    },
+    {
+     "symbol": "ZRO",
+     "weight": 0.0924
+    },
+    {
+     "symbol": "VET",
+     "weight": 0.0111
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.0405
+    },
+    {
+     "symbol": "AAVE",
+     "weight": 0.2837
+    },
+    {
+     "symbol": "CRV",
+     "weight": 0.0512
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 47,
+   "holdings": [
+    {
+     "symbol": "LDO",
+     "weight": 0.1078
+    },
+    {
+     "symbol": "AERO",
+     "weight": 0.0444
+    },
+    {
+     "symbol": "LIT",
+     "weight": 0.0187
+    },
+    {
+     "symbol": "STABLE",
+     "weight": 0.4407
+    },
+    {
+     "symbol": "IOTA",
+     "weight": 0.0122
+    },
+    {
+     "symbol": "BSV",
+     "weight": 0.0996
+    },
+    {
+     "symbol": "WLFI",
+     "weight": 0.2767
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 48,
+   "holdings": [
+    {
+     "symbol": "INJ",
+     "weight": 0.0797
+    },
+    {
+     "symbol": "ARB",
+     "weight": 0.0684
+    },
+    {
+     "symbol": "KAIA",
+     "weight": 0.1419
+    },
+    {
+     "symbol": "MORPHO",
+     "weight": 0.1019
+    },
+    {
+     "symbol": "AAVE",
+     "weight": 0.3968
+    },
+    {
+     "symbol": "TEL",
+     "weight": 0.1897
+    },
+    {
+     "symbol": "币安人生",
+     "weight": 0.0217
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 49,
+   "holdings": [
+    {
+     "symbol": "PIEVERSE",
+     "weight": 0.2794
+    },
+    {
+     "symbol": "KAIA",
+     "weight": 0.3867
+    },
+    {
+     "symbol": "IMX",
+     "weight": 0.3064
+    },
+    {
+     "symbol": "WLD",
+     "weight": 0.0122
+    },
+    {
+     "symbol": "PAXG",
+     "weight": 0.0153
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 50,
+   "holdings": [
+    {
+     "symbol": "FLOKI",
+     "weight": 0.1946
+    },
+    {
+     "symbol": "S",
+     "weight": 0.0939
+    },
+    {
+     "symbol": "IMX",
+     "weight": 0.0332
+    },
+    {
+     "symbol": "ALGO",
+     "weight": 0.0172
+    },
+    {
+     "symbol": "SUN",
+     "weight": 0.2251
+    },
+    {
+     "symbol": "FLR",
+     "weight": 0.0505
+    },
+    {
+     "symbol": "ZAMA",
+     "weight": 0.0799
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.3055
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 51,
+   "holdings": [
+    {
+     "symbol": "TRUMP",
+     "weight": 0.2539
+    },
+    {
+     "symbol": "MORPHO",
+     "weight": 0.0089
+    },
+    {
+     "symbol": "BTT",
+     "weight": 0.2051
+    },
+    {
+     "symbol": "POL",
+     "weight": 0.532
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 52,
+   "holdings": [
+    {
+     "symbol": "FLOKI",
+     "weight": 0.3917
+    },
+    {
+     "symbol": "TIA",
+     "weight": 0.1487
+    },
+    {
+     "symbol": "PEPE",
+     "weight": 0.2263
+    },
+    {
+     "symbol": "ENA",
+     "weight": 0.0672
+    },
+    {
+     "symbol": "IOTA",
+     "weight": 0.0407
+    },
+    {
+     "symbol": "ALGO",
+     "weight": 0.1254
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 53,
+   "holdings": [
+    {
+     "symbol": "ETC",
+     "weight": 0.114
+    },
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.0227
+    },
+    {
+     "symbol": "PUMP",
+     "weight": 0.1396
+    },
+    {
+     "symbol": "S",
+     "weight": 0.0638
+    },
+    {
+     "symbol": "DOT",
+     "weight": 0.1055
+    },
+    {
+     "symbol": "FLR",
+     "weight": 0.2632
+    },
+    {
+     "symbol": "A",
+     "weight": 0.1121
+    },
+    {
+     "symbol": "BSV",
+     "weight": 0.179
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 54,
+   "holdings": [
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.0017
+    },
+    {
+     "symbol": "MORPHO",
+     "weight": 0.3575
+    },
+    {
+     "symbol": "JASMY",
+     "weight": 0.0245
+    },
+    {
+     "symbol": "ZRO",
+     "weight": 0.1387
+    },
+    {
+     "symbol": "ASTER",
+     "weight": 0.2361
+    },
+    {
+     "symbol": "S",
+     "weight": 0.2413
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 55,
+   "holdings": [
+    {
+     "symbol": "ENA",
+     "weight": 0.0519
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.1657
+    },
+    {
+     "symbol": "S",
+     "weight": 0.2088
+    },
+    {
+     "symbol": "MX",
+     "weight": 0.1034
+    },
+    {
+     "symbol": "XTZ",
+     "weight": 0.4702
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 56,
+   "holdings": [
+    {
+     "symbol": "WLD",
+     "weight": 0.2045
+    },
+    {
+     "symbol": "NIGHT",
+     "weight": 0.4023
+    },
+    {
+     "symbol": "SPX",
+     "weight": 0.2094
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.1838
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 57,
+   "holdings": [
+    {
+     "symbol": "SOON",
+     "weight": 0.3178
+    },
+    {
+     "symbol": "RENDER",
+     "weight": 0.0759
+    },
+    {
+     "symbol": "FIL",
+     "weight": 0.1274
+    },
+    {
+     "symbol": "MX",
+     "weight": 0.2143
+    },
+    {
+     "symbol": "GOMINING",
+     "weight": 0.2165
+    },
+    {
+     "symbol": "币安人生",
+     "weight": 0.0152
+    },
+    {
+     "symbol": "AERO",
+     "weight": 0.0168
+    },
+    {
+     "symbol": "CRV",
+     "weight": 0.0161
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 58,
+   "holdings": [
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.0055
+    },
+    {
+     "symbol": "BGB",
+     "weight": 0.0174
+    },
+    {
+     "symbol": "ASTER",
+     "weight": 0.7425
+    },
+    {
+     "symbol": "AERO",
+     "weight": 0.2346
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 59,
+   "holdings": [
+    {
+     "symbol": "RENDER",
+     "weight": 0.2772
+    },
+    {
+     "symbol": "BONK",
+     "weight": 0.1031
+    },
+    {
+     "symbol": "PAXG",
+     "weight": 0.61
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.0097
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 60,
+   "holdings": [
+    {
+     "symbol": "XPL",
+     "weight": 0.4102
+    },
+    {
+     "symbol": "SUN",
+     "weight": 0.2714
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.1606
+    },
+    {
+     "symbol": "GT",
+     "weight": 0.1579
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 61,
+   "holdings": [
+    {
+     "symbol": "A",
+     "weight": 0.0863
+    },
+    {
+     "symbol": "MNT",
+     "weight": 0.0248
+    },
+    {
+     "symbol": "AAVE",
+     "weight": 0.1391
+    },
+    {
+     "symbol": "THETA",
+     "weight": 0.0384
+    },
+    {
+     "symbol": "BONK",
+     "weight": 0.2432
+    },
+    {
+     "symbol": "XTZ",
+     "weight": 0.0651
+    },
+    {
+     "symbol": "IOTA",
+     "weight": 0.0414
+    },
+    {
+     "symbol": "GT",
+     "weight": 0.3618
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 62,
+   "holdings": [
+    {
+     "symbol": "TWT",
+     "weight": 0.1692
+    },
+    {
+     "symbol": "ETC",
+     "weight": 0.2779
+    },
+    {
+     "symbol": "NFT",
+     "weight": 0.053
+    },
+    {
+     "symbol": "ALGO",
+     "weight": 0.4232
+    },
+    {
+     "symbol": "FET",
+     "weight": 0.0766
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 63,
+   "holdings": [
+    {
+     "symbol": "JUP",
+     "weight": 0.0434
+    },
+    {
+     "symbol": "TEL",
+     "weight": 0.0893
+    },
+    {
+     "symbol": "THETA",
+     "weight": 0.3272
+    },
+    {
+     "symbol": "PEPE",
+     "weight": 0.0054
+    },
+    {
+     "symbol": "OP",
+     "weight": 0.0594
+    },
+    {
+     "symbol": "LUNC",
+     "weight": 0.0239
+    },
+    {
+     "symbol": "IOTA",
+     "weight": 0.0634
+    },
+    {
+     "symbol": "LIT",
+     "weight": 0.3881
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 64,
+   "holdings": [
+    {
+     "symbol": "RUNE",
+     "weight": 0.0419
+    },
+    {
+     "symbol": "QNT",
+     "weight": 0.3071
+    },
+    {
+     "symbol": "OKB",
+     "weight": 0.121
+    },
+    {
+     "symbol": "INJ",
+     "weight": 0.0386
+    },
+    {
+     "symbol": "SKY",
+     "weight": 0.0154
+    },
+    {
+     "symbol": "CFX",
+     "weight": 0.476
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 65,
+   "holdings": [
+    {
+     "symbol": "BSV",
+     "weight": 0.1122
+    },
+    {
+     "symbol": "DASH",
+     "weight": 0.0096
+    },
+    {
+     "symbol": "PEPE",
+     "weight": 0.3714
+    },
+    {
+     "symbol": "M",
+     "weight": 0.2605
+    },
+    {
+     "symbol": "PI",
+     "weight": 0.0591
+    },
+    {
+     "symbol": "S",
+     "weight": 0.1873
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 66,
+   "holdings": [
+    {
+     "symbol": "XEC",
+     "weight": 0.0226
+    },
+    {
+     "symbol": "NFT",
+     "weight": 0.3935
+    },
+    {
+     "symbol": "KAS",
+     "weight": 0.0703
+    },
+    {
+     "symbol": "KITE",
+     "weight": 0.5136
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 67,
+   "holdings": [
+    {
+     "symbol": "GRT",
+     "weight": 0.2166
+    },
+    {
+     "symbol": "ICP",
+     "weight": 0.2467
+    },
+    {
+     "symbol": "XPL",
+     "weight": 0.0597
+    },
+    {
+     "symbol": "PYTH",
+     "weight": 0.151
+    },
+    {
+     "symbol": "LUNC",
+     "weight": 0.1163
+    },
+    {
+     "symbol": "ZAMA",
+     "weight": 0.1277
+    },
+    {
+     "symbol": "VVV",
+     "weight": 0.082
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 68,
+   "holdings": [
+    {
+     "symbol": "XCN",
+     "weight": 0.0642
+    },
+    {
+     "symbol": "STX",
+     "weight": 0.2044
+    },
+    {
+     "symbol": "FLOKI",
+     "weight": 0.2954
+    },
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.1757
+    },
+    {
+     "symbol": "VVV",
+     "weight": 0.2157
+    },
+    {
+     "symbol": "ETC",
+     "weight": 0.0446
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 69,
+   "holdings": [
+    {
+     "symbol": "XEC",
+     "weight": 0.056
+    },
+    {
+     "symbol": "STABLE",
+     "weight": 0.0484
+    },
+    {
+     "symbol": "M",
+     "weight": 0.1431
+    },
+    {
+     "symbol": "ONDO",
+     "weight": 0.2834
+    },
+    {
+     "symbol": "PIEVERSE",
+     "weight": 0.1343
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.0556
+    },
+    {
+     "symbol": "WIF",
+     "weight": 0.0261
+    },
+    {
+     "symbol": "ENS",
+     "weight": 0.2531
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 70,
+   "holdings": [
+    {
+     "symbol": "SKY",
+     "weight": 0.0193
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.0606
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.2371
+    },
+    {
+     "symbol": "XTZ",
+     "weight": 0.1872
+    },
+    {
+     "symbol": "NEO",
+     "weight": 0.1112
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.2305
+    },
+    {
+     "symbol": "MON",
+     "weight": 0.1541
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 71,
+   "holdings": [
+    {
+     "symbol": "VVV",
+     "weight": 0.5822
+    },
+    {
+     "symbol": "FET",
+     "weight": 0.1157
+    },
+    {
+     "symbol": "WLD",
+     "weight": 0.1478
+    },
+    {
+     "symbol": "BSV",
+     "weight": 0.1543
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 72,
+   "holdings": [
+    {
+     "symbol": "ICP",
+     "weight": 0.0903
+    },
+    {
+     "symbol": "OKB",
+     "weight": 0.0914
+    },
+    {
+     "symbol": "XTZ",
+     "weight": 0.6735
+    },
+    {
+     "symbol": "INJ",
+     "weight": 0.1448
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 73,
+   "holdings": [
+    {
+     "symbol": "MX",
+     "weight": 0.1202
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.0214
+    },
+    {
+     "symbol": "币安人生",
+     "weight": 0.2975
+    },
+    {
+     "symbol": "XPL",
+     "weight": 0.1584
+    },
+    {
+     "symbol": "XCN",
+     "weight": 0.22
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.0797
+    },
+    {
+     "symbol": "DCR",
+     "weight": 0.0568
+    },
+    {
+     "symbol": "XDC",
+     "weight": 0.046
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 74,
+   "holdings": [
+    {
+     "symbol": "BONK",
+     "weight": 0.0218
+    },
+    {
+     "symbol": "MNT",
+     "weight": 0.2941
+    },
+    {
+     "symbol": "AERO",
+     "weight": 0.0193
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.2196
+    },
+    {
+     "symbol": "NFT",
+     "weight": 0.058
+    },
+    {
+     "symbol": "ASTER",
+     "weight": 0.387
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 75,
+   "holdings": [
+    {
+     "symbol": "MANA",
+     "weight": 0.8162
+    },
+    {
+     "symbol": "COMP",
+     "weight": 0.1472
+    },
+    {
+     "symbol": "LUNC",
+     "weight": 0.0214
+    },
+    {
+     "symbol": "FET",
+     "weight": 0.0152
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 76,
+   "holdings": [
+    {
+     "symbol": "TEL",
+     "weight": 0.1075
+    },
+    {
+     "symbol": "XPL",
+     "weight": 0.0952
+    },
+    {
+     "symbol": "MNT",
+     "weight": 0.2085
+    },
+    {
+     "symbol": "XDC",
+     "weight": 0.1872
+    },
+    {
+     "symbol": "BTT",
+     "weight": 0.2244
+    },
+    {
+     "symbol": "LUNC",
+     "weight": 0.1772
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 77,
+   "holdings": [
+    {
+     "symbol": "THETA",
+     "weight": 0.1803
+    },
+    {
+     "symbol": "VET",
+     "weight": 0.1644
+    },
+    {
+     "symbol": "BEAM",
+     "weight": 0.1288
+    },
+    {
+     "symbol": "STX",
+     "weight": 0.0132
+    },
+    {
+     "symbol": "APT",
+     "weight": 0.3075
+    },
+    {
+     "symbol": "AR",
+     "weight": 0.0575
+    },
+    {
+     "symbol": "SUN",
+     "weight": 0.0382
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.11
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 78,
+   "holdings": [
+    {
+     "symbol": "TEL",
+     "weight": 0.0623
+    },
+    {
+     "symbol": "WIF",
+     "weight": 0.1165
+    },
+    {
+     "symbol": "SKY",
+     "weight": 0.2255
+    },
+    {
+     "symbol": "PAXG",
+     "weight": 0.5317
+    },
+    {
+     "symbol": "PYTH",
+     "weight": 0.064
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 79,
+   "holdings": [
+    {
+     "symbol": "STABLE",
+     "weight": 0.2915
+    },
+    {
+     "symbol": "TWT",
+     "weight": 0.2821
+    },
+    {
+     "symbol": "PYTH",
+     "weight": 0.0287
+    },
+    {
+     "symbol": "PAXG",
+     "weight": 0.3976
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 80,
+   "holdings": [
+    {
+     "symbol": "PYTH",
+     "weight": 0.0508
+    },
+    {
+     "symbol": "PENDLE",
+     "weight": 0.0454
+    },
+    {
+     "symbol": "S",
+     "weight": 0.3446
+    },
+    {
+     "symbol": "PIEVERSE",
+     "weight": 0.1507
+    },
+    {
+     "symbol": "CRV",
+     "weight": 0.2005
+    },
+    {
+     "symbol": "FIL",
+     "weight": 0.0877
+    },
+    {
+     "symbol": "BTT",
+     "weight": 0.1203
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 81,
+   "holdings": [
+    {
+     "symbol": "QNT",
+     "weight": 0.7698
+    },
+    {
+     "symbol": "BONK",
+     "weight": 0.1894
+    },
+    {
+     "symbol": "GRT",
+     "weight": 0.0003
+    },
+    {
+     "symbol": "ZAMA",
+     "weight": 0.0405
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 82,
+   "holdings": [
+    {
+     "symbol": "FET",
+     "weight": 0.0221
+    },
+    {
+     "symbol": "FLOKI",
+     "weight": 0.3679
+    },
+    {
+     "symbol": "INJ",
+     "weight": 0.202
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.0808
+    },
+    {
+     "symbol": "GNO",
+     "weight": 0.3271
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 83,
+   "holdings": [
+    {
+     "symbol": "AAVE",
+     "weight": 0.1504
+    },
+    {
+     "symbol": "VIRTUAL",
+     "weight": 0.1457
+    },
+    {
+     "symbol": "XDC",
+     "weight": 0.0335
+    },
+    {
+     "symbol": "币安人生",
+     "weight": 0.0217
+    },
+    {
+     "symbol": "INJ",
+     "weight": 0.2943
+    },
+    {
+     "symbol": "PIEVERSE",
+     "weight": 0.1367
+    },
+    {
+     "symbol": "ARB",
+     "weight": 0.141
+    },
+    {
+     "symbol": "BGB",
+     "weight": 0.0767
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 84,
+   "holdings": [
+    {
+     "symbol": "PUMP",
+     "weight": 0.0896
+    },
+    {
+     "symbol": "DOT",
+     "weight": 0.1465
+    },
+    {
+     "symbol": "FLOKI",
+     "weight": 0.0527
+    },
+    {
+     "symbol": "CAKE",
+     "weight": 0.0734
+    },
+    {
+     "symbol": "CRV",
+     "weight": 0.2663
+    },
+    {
+     "symbol": "HBAR",
+     "weight": 0.0024
+    },
+    {
+     "symbol": "PENGU",
+     "weight": 0.1616
+    },
+    {
+     "symbol": "JUP",
+     "weight": 0.2075
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 85,
+   "holdings": [
+    {
+     "symbol": "SEI",
+     "weight": 0.6343
+    },
+    {
+     "symbol": "TRAC",
+     "weight": 0.0472
+    },
+    {
+     "symbol": "THETA",
+     "weight": 0.2428
+    },
+    {
+     "symbol": "ENA",
+     "weight": 0.0757
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 86,
+   "holdings": [
+    {
+     "symbol": "LIT",
+     "weight": 0.03
+    },
+    {
+     "symbol": "APT",
+     "weight": 0.0036
+    },
+    {
+     "symbol": "KCS",
+     "weight": 0.3646
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.5162
+    },
+    {
+     "symbol": "LUNC",
+     "weight": 0.0856
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 87,
+   "holdings": [
+    {
+     "symbol": "XCN",
+     "weight": 0.0431
+    },
+    {
+     "symbol": "IMX",
+     "weight": 0.0194
+    },
+    {
+     "symbol": "CFX",
+     "weight": 0.6134
+    },
+    {
+     "symbol": "CRV",
+     "weight": 0.2634
+    },
+    {
+     "symbol": "SUN",
+     "weight": 0.0608
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 88,
+   "holdings": [
+    {
+     "symbol": "KCS",
+     "weight": 0.3519
+    },
+    {
+     "symbol": "INJ",
+     "weight": 0.13
+    },
+    {
+     "symbol": "STRK",
+     "weight": 0.0069
+    },
+    {
+     "symbol": "KMNO",
+     "weight": 0.0564
+    },
+    {
+     "symbol": "PYTH",
+     "weight": 0.024
+    },
+    {
+     "symbol": "FF",
+     "weight": 0.1688
+    },
+    {
+     "symbol": "BTT",
+     "weight": 0.2619
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 89,
+   "holdings": [
+    {
+     "symbol": "S",
+     "weight": 0.2856
+    },
+    {
+     "symbol": "KITE",
+     "weight": 0.14
+    },
+    {
+     "symbol": "SKY",
+     "weight": 0.0733
+    },
+    {
+     "symbol": "IOTA",
+     "weight": 0.3279
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.1733
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 90,
+   "holdings": [
+    {
+     "symbol": "SUN",
+     "weight": 0.2631
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.0099
+    },
+    {
+     "symbol": "TRAC",
+     "weight": 0.0698
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.2295
+    },
+    {
+     "symbol": "WLD",
+     "weight": 0.1128
+    },
+    {
+     "symbol": "LDO",
+     "weight": 0.3149
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 91,
+   "holdings": [
+    {
+     "symbol": "WLD",
+     "weight": 0.0631
+    },
+    {
+     "symbol": "BTT",
+     "weight": 0.4111
+    },
+    {
+     "symbol": "XCN",
+     "weight": 0.1488
+    },
+    {
+     "symbol": "NFT",
+     "weight": 0.1829
+    },
+    {
+     "symbol": "FF",
+     "weight": 0.0884
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.0825
+    },
+    {
+     "symbol": "PUMP",
+     "weight": 0.0231
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 92,
+   "holdings": [
+    {
+     "symbol": "币安人生",
+     "weight": 0.072
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.3983
+    },
+    {
+     "symbol": "CAKE",
+     "weight": 0.2121
+    },
+    {
+     "symbol": "ENA",
+     "weight": 0.0938
+    },
+    {
+     "symbol": "WIF",
+     "weight": 0.2238
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 93,
+   "holdings": [
+    {
+     "symbol": "ETHFI",
+     "weight": 0.0013
+    },
+    {
+     "symbol": "BEAM",
+     "weight": 0.1627
+    },
+    {
+     "symbol": "RAY",
+     "weight": 0.7288
+    },
+    {
+     "symbol": "TEL",
+     "weight": 0.1072
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 94,
+   "holdings": [
+    {
+     "symbol": "SKY",
+     "weight": 0.1229
+    },
+    {
+     "symbol": "JST",
+     "weight": 0.5058
+    },
+    {
+     "symbol": "PIEVERSE",
+     "weight": 0.0147
+    },
+    {
+     "symbol": "FIL",
+     "weight": 0.0718
+    },
+    {
+     "symbol": "ZRO",
+     "weight": 0.0231
+    },
+    {
+     "symbol": "ARB",
+     "weight": 0.0413
+    },
+    {
+     "symbol": "ETHFI",
+     "weight": 0.0254
+    },
+    {
+     "symbol": "SPX",
+     "weight": 0.1951
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 95,
+   "holdings": [
+    {
+     "symbol": "KCS",
+     "weight": 0.0892
+    },
+    {
+     "symbol": "DCR",
+     "weight": 0.1785
+    },
+    {
+     "symbol": "M",
+     "weight": 0.1884
+    },
+    {
+     "symbol": "FIL",
+     "weight": 0.0043
+    },
+    {
+     "symbol": "S",
+     "weight": 0.349
+    },
+    {
+     "symbol": "ETC",
+     "weight": 0.1906
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 96,
+   "holdings": [
+    {
+     "symbol": "ALGO",
+     "weight": 0.4649
+    },
+    {
+     "symbol": "SENT",
+     "weight": 0.0961
+    },
+    {
+     "symbol": "LDO",
+     "weight": 0.0649
+    },
+    {
+     "symbol": "JASMY",
+     "weight": 0.0905
+    },
+    {
+     "symbol": "SUN",
+     "weight": 0.1436
+    },
+    {
+     "symbol": "SEI",
+     "weight": 0.0248
+    },
+    {
+     "symbol": "GNO",
+     "weight": 0.1151
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 97,
+   "holdings": [
+    {
+     "symbol": "XCN",
+     "weight": 0.0388
+    },
+    {
+     "symbol": "IMX",
+     "weight": 0.108
+    },
+    {
+     "symbol": "SENT",
+     "weight": 0.0169
+    },
+    {
+     "symbol": "IOTA",
+     "weight": 0.2252
+    },
+    {
+     "symbol": "PYTH",
+     "weight": 0.2433
+    },
+    {
+     "symbol": "VET",
+     "weight": 0.0047
+    },
+    {
+     "symbol": "MORPHO",
+     "weight": 0.1751
+    },
+    {
+     "symbol": "NEXO",
+     "weight": 0.188
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 98,
+   "holdings": [
+    {
+     "symbol": "RENDER",
+     "weight": 0.6036
+    },
+    {
+     "symbol": "KAS",
+     "weight": 0.0993
+    },
+    {
+     "symbol": "BTT",
+     "weight": 0.0359
+    },
+    {
+     "symbol": "APT",
+     "weight": 0.2612
+    }
+   ]
+  },
+  {
+   "type": "mid",
+   "bag": 99,
+   "holdings": [
+    {
+     "symbol": "AR",
+     "weight": 0.0204
+    },
+    {
+     "symbol": "TRUMP",
+     "weight": 0.4591
+    },
+    {
+     "symbol": "LUNC",
+     "weight": 0.4941
+    },
+    {
+     "symbol": "MORPHO",
+     "weight": 0.0264
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 0,
+   "holdings": [
+    {
+     "symbol": "APEPE",
+     "weight": 0.1136
+    },
+    {
+     "symbol": "VELVET",
+     "weight": 0.1067
+    },
+    {
+     "symbol": "FARTCOIN",
+     "weight": 0.3393
+    },
+    {
+     "symbol": "XAUM",
+     "weight": 0.4404
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 1,
+   "holdings": [
+    {
+     "symbol": "ZEN",
+     "weight": 0.1491
+    },
+    {
+     "symbol": "SN51",
+     "weight": 0.5483
+    },
+    {
+     "symbol": "NMR",
+     "weight": 0.0778
+    },
+    {
+     "symbol": "SOSO",
+     "weight": 0.2248
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 2,
+   "holdings": [
+    {
+     "symbol": "SPACE",
+     "weight": 0.0448
+    },
+    {
+     "symbol": "AXL",
+     "weight": 0.0985
+    },
+    {
+     "symbol": "LBT",
+     "weight": 0.0375
+    },
+    {
+     "symbol": "PLUME",
+     "weight": 0.4117
+    },
+    {
+     "symbol": "PROS",
+     "weight": 0.0276
+    },
+    {
+     "symbol": "CELO",
+     "weight": 0.2919
+    },
+    {
+     "symbol": "ARIA",
+     "weight": 0.0039
+    },
+    {
+     "symbol": "SOSO",
+     "weight": 0.0842
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 3,
+   "holdings": [
+    {
+     "symbol": "TRB",
+     "weight": 0.0649
+    },
+    {
+     "symbol": "ZRX",
+     "weight": 0.0332
+    },
+    {
+     "symbol": "BTSE",
+     "weight": 0.0395
+    },
+    {
+     "symbol": "CTC",
+     "weight": 0.1754
+    },
+    {
+     "symbol": "SUT",
+     "weight": 0.3981
+    },
+    {
+     "symbol": "ARIA",
+     "weight": 0.1043
+    },
+    {
+     "symbol": "SHX",
+     "weight": 0.0893
+    },
+    {
+     "symbol": "AGT",
+     "weight": 0.0952
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 4,
+   "holdings": [
+    {
+     "symbol": "SC",
+     "weight": 0.041
+    },
+    {
+     "symbol": "MEGA",
+     "weight": 0.4999
+    },
+    {
+     "symbol": "AWE",
+     "weight": 0.2521
+    },
+    {
+     "symbol": "HOT",
+     "weight": 0.0747
+    },
+    {
+     "symbol": "KOGE",
+     "weight": 0.1322
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 5,
+   "holdings": [
+    {
+     "symbol": "DOG",
+     "weight": 0.2874
+    },
+    {
+     "symbol": "TIBBIR",
+     "weight": 0.1853
+    },
+    {
+     "symbol": "ADI",
+     "weight": 0.0489
+    },
+    {
+     "symbol": "BAT",
+     "weight": 0.0588
+    },
+    {
+     "symbol": "RALLY",
+     "weight": 0.1081
+    },
+    {
+     "symbol": "DODO",
+     "weight": 0.2311
+    },
+    {
+     "symbol": "ARC",
+     "weight": 0.047
+    },
+    {
+     "symbol": "WFI",
+     "weight": 0.0334
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 6,
+   "holdings": [
+    {
+     "symbol": "MINA",
+     "weight": 0.2191
+    },
+    {
+     "symbol": "ONT",
+     "weight": 0.0292
+    },
+    {
+     "symbol": "RLB",
+     "weight": 0.1829
+    },
+    {
+     "symbol": "DHN",
+     "weight": 0.1604
+    },
+    {
+     "symbol": "MSTRX",
+     "weight": 0.3325
+    },
+    {
+     "symbol": "BRETT",
+     "weight": 0.0758
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 7,
+   "holdings": [
+    {
+     "symbol": "AXL",
+     "weight": 0.088
+    },
+    {
+     "symbol": "YELLOW",
+     "weight": 0.0687
+    },
+    {
+     "symbol": "POWER",
+     "weight": 0.0075
+    },
+    {
+     "symbol": "ARC",
+     "weight": 0.8358
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 8,
+   "holdings": [
+    {
+     "symbol": "ELF",
+     "weight": 0.6299
+    },
+    {
+     "symbol": "DHN",
+     "weight": 0.1638
+    },
+    {
+     "symbol": "STRCX",
+     "weight": 0.1909
+    },
+    {
+     "symbol": "TA",
+     "weight": 0.0153
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 9,
+   "holdings": [
+    {
+     "symbol": "WIN",
+     "weight": 0.8243
+    },
+    {
+     "symbol": "RALLY",
+     "weight": 0.0879
+    },
+    {
+     "symbol": "GEOD",
+     "weight": 0.0344
+    },
+    {
+     "symbol": "POLYX",
+     "weight": 0.0413
+    },
+    {
+     "symbol": "LISTA",
+     "weight": 0.012
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 10,
+   "holdings": [
+    {
+     "symbol": "IRYS",
+     "weight": 0.1685
+    },
+    {
+     "symbol": "ELSA",
+     "weight": 0.0867
+    },
+    {
+     "symbol": "SSV",
+     "weight": 0.0873
+    },
+    {
+     "symbol": "SKYAI",
+     "weight": 0.1047
+    },
+    {
+     "symbol": "MERL",
+     "weight": 0.2088
+    },
+    {
+     "symbol": "TSLAX",
+     "weight": 0.3403
+    },
+    {
+     "symbol": "BAN",
+     "weight": 0.0038
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 11,
+   "holdings": [
+    {
+     "symbol": "OPG",
+     "weight": 0.4376
+    },
+    {
+     "symbol": "LINEA",
+     "weight": 0.0451
+    },
+    {
+     "symbol": "ONE",
+     "weight": 0.1722
+    },
+    {
+     "symbol": "BOME",
+     "weight": 0.3452
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 12,
+   "holdings": [
+    {
+     "symbol": "NVDAon",
+     "weight": 0.1782
+    },
+    {
+     "symbol": "GRASS",
+     "weight": 0.114
+    },
+    {
+     "symbol": "AB",
+     "weight": 0.0296
+    },
+    {
+     "symbol": "DEEP",
+     "weight": 0.0319
+    },
+    {
+     "symbol": "TRUTH",
+     "weight": 0.42
+    },
+    {
+     "symbol": "QQQon",
+     "weight": 0.2262
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 13,
+   "holdings": [
+    {
+     "symbol": "OMI",
+     "weight": 0.0308
+    },
+    {
+     "symbol": "CRCLX",
+     "weight": 0.0442
+    },
+    {
+     "symbol": "DGB",
+     "weight": 0.2753
+    },
+    {
+     "symbol": "COW",
+     "weight": 0.0269
+    },
+    {
+     "symbol": "YZY",
+     "weight": 0.2514
+    },
+    {
+     "symbol": "TURBO",
+     "weight": 0.1124
+    },
+    {
+     "symbol": "NVDAon",
+     "weight": 0.2589
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 14,
+   "holdings": [
+    {
+     "symbol": "COW",
+     "weight": 0.2942
+    },
+    {
+     "symbol": "0G",
+     "weight": 0.0485
+    },
+    {
+     "symbol": "VTHO",
+     "weight": 0.1251
+    },
+    {
+     "symbol": "SUT",
+     "weight": 0.0218
+    },
+    {
+     "symbol": "CHZ",
+     "weight": 0.1119
+    },
+    {
+     "symbol": "PROM",
+     "weight": 0.2072
+    },
+    {
+     "symbol": "IO",
+     "weight": 0.1913
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 15,
+   "holdings": [
+    {
+     "symbol": "GLM",
+     "weight": 0.2521
+    },
+    {
+     "symbol": "MINA",
+     "weight": 0.3297
+    },
+    {
+     "symbol": "GPS",
+     "weight": 0.1073
+    },
+    {
+     "symbol": "QQQon",
+     "weight": 0.214
+    },
+    {
+     "symbol": "GALA",
+     "weight": 0.0071
+    },
+    {
+     "symbol": "IRYS",
+     "weight": 0.0897
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 16,
+   "holdings": [
+    {
+     "symbol": "LINEA",
+     "weight": 0.1142
+    },
+    {
+     "symbol": "MET",
+     "weight": 0.2178
+    },
+    {
+     "symbol": "QANX",
+     "weight": 0.1436
+    },
+    {
+     "symbol": "CET",
+     "weight": 0.5245
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 17,
+   "holdings": [
+    {
+     "symbol": "ELG",
+     "weight": 0.0139
+    },
+    {
+     "symbol": "ACH",
+     "weight": 0.2376
+    },
+    {
+     "symbol": "BAT",
+     "weight": 0.0882
+    },
+    {
+     "symbol": "SOMI",
+     "weight": 0.2102
+    },
+    {
+     "symbol": "CTM",
+     "weight": 0.0038
+    },
+    {
+     "symbol": "VELO",
+     "weight": 0.1932
+    },
+    {
+     "symbol": "EIGEN",
+     "weight": 0.0434
+    },
+    {
+     "symbol": "DIEM",
+     "weight": 0.2097
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 18,
+   "holdings": [
+    {
+     "symbol": "ICX",
+     "weight": 0.111
+    },
+    {
+     "symbol": "TA",
+     "weight": 0.4849
+    },
+    {
+     "symbol": "BANANAS31",
+     "weight": 0.0263
+    },
+    {
+     "symbol": "BORG",
+     "weight": 0.0309
+    },
+    {
+     "symbol": "RALLY",
+     "weight": 0.3229
+    },
+    {
+     "symbol": "ZEN",
+     "weight": 0.0212
+    },
+    {
+     "symbol": "DOG",
+     "weight": 0.0028
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 19,
+   "holdings": [
+    {
+     "symbol": "SUPER",
+     "weight": 0.2643
+    },
+    {
+     "symbol": "MNGO",
+     "weight": 0.0882
+    },
+    {
+     "symbol": "TURBO",
+     "weight": 0.2903
+    },
+    {
+     "symbol": "JSM",
+     "weight": 0.2059
+    },
+    {
+     "symbol": "BORG",
+     "weight": 0.0843
+    },
+    {
+     "symbol": "GMX",
+     "weight": 0.067
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 20,
+   "holdings": [
+    {
+     "symbol": "QTUM",
+     "weight": 0.026
+    },
+    {
+     "symbol": "SUPER",
+     "weight": 0.0711
+    },
+    {
+     "symbol": "GLM",
+     "weight": 0.0645
+    },
+    {
+     "symbol": "DEXE",
+     "weight": 0.1926
+    },
+    {
+     "symbol": "DRV",
+     "weight": 0.1713
+    },
+    {
+     "symbol": "WAL",
+     "weight": 0.0639
+    },
+    {
+     "symbol": "MNGO",
+     "weight": 0.1524
+    },
+    {
+     "symbol": "YZY",
+     "weight": 0.2581
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 21,
+   "holdings": [
+    {
+     "symbol": "GROW",
+     "weight": 0.0735
+    },
+    {
+     "symbol": "QQQX",
+     "weight": 0.3653
+    },
+    {
+     "symbol": "GENIUS",
+     "weight": 0.0096
+    },
+    {
+     "symbol": "MBG",
+     "weight": 0.2676
+    },
+    {
+     "symbol": "ABEY",
+     "weight": 0.0778
+    },
+    {
+     "symbol": "QTUM",
+     "weight": 0.1402
+    },
+    {
+     "symbol": "SPACE",
+     "weight": 0.0659
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 22,
+   "holdings": [
+    {
+     "symbol": "ZEN",
+     "weight": 0.148
+    },
+    {
+     "symbol": "RAIN",
+     "weight": 0.1746
+    },
+    {
+     "symbol": "ALE",
+     "weight": 0.023
+    },
+    {
+     "symbol": "EGLD",
+     "weight": 0.011
+    },
+    {
+     "symbol": "SOMI",
+     "weight": 0.0235
+    },
+    {
+     "symbol": "MINA",
+     "weight": 0.3495
+    },
+    {
+     "symbol": "HTX",
+     "weight": 0.1176
+    },
+    {
+     "symbol": "ONE",
+     "weight": 0.1528
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 23,
+   "holdings": [
+    {
+     "symbol": "ABEY",
+     "weight": 0.1031
+    },
+    {
+     "symbol": "CTM",
+     "weight": 0.019
+    },
+    {
+     "symbol": "IVVon",
+     "weight": 0.0132
+    },
+    {
+     "symbol": "PURR",
+     "weight": 0.0664
+    },
+    {
+     "symbol": "SSV",
+     "weight": 0.2219
+    },
+    {
+     "symbol": "DODO",
+     "weight": 0.0051
+    },
+    {
+     "symbol": "FORM",
+     "weight": 0.5616
+    },
+    {
+     "symbol": "Q",
+     "weight": 0.0097
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 24,
+   "holdings": [
+    {
+     "symbol": "CKB",
+     "weight": 0.09
+    },
+    {
+     "symbol": "YFI",
+     "weight": 0.5351
+    },
+    {
+     "symbol": "XPIN",
+     "weight": 0.1324
+    },
+    {
+     "symbol": "SHX",
+     "weight": 0.2425
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 25,
+   "holdings": [
+    {
+     "symbol": "PLUME",
+     "weight": 0.0826
+    },
+    {
+     "symbol": "AIOT",
+     "weight": 0.1208
+    },
+    {
+     "symbol": "WFI",
+     "weight": 0.5649
+    },
+    {
+     "symbol": "ARRR",
+     "weight": 0.2318
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 26,
+   "holdings": [
+    {
+     "symbol": "SUT",
+     "weight": 0.8815
+    },
+    {
+     "symbol": "WIN",
+     "weight": 0.0161
+    },
+    {
+     "symbol": "SFP",
+     "weight": 0.0732
+    },
+    {
+     "symbol": "ATH",
+     "weight": 0.0292
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 27,
+   "holdings": [
+    {
+     "symbol": "JTO",
+     "weight": 0.0066
+    },
+    {
+     "symbol": "APE",
+     "weight": 0.1948
+    },
+    {
+     "symbol": "ESP",
+     "weight": 0.2744
+    },
+    {
+     "symbol": "TIBBIR",
+     "weight": 0.315
+    },
+    {
+     "symbol": "NMR",
+     "weight": 0.0383
+    },
+    {
+     "symbol": "SPYon",
+     "weight": 0.1061
+    },
+    {
+     "symbol": "ASTR",
+     "weight": 0.0648
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 28,
+   "holdings": [
+    {
+     "symbol": "MET",
+     "weight": 0.063
+    },
+    {
+     "symbol": "MERL",
+     "weight": 0.0656
+    },
+    {
+     "symbol": "KOGE",
+     "weight": 0.0486
+    },
+    {
+     "symbol": "BabyDoge",
+     "weight": 0.7628
+    },
+    {
+     "symbol": "ELSA",
+     "weight": 0.0038
+    },
+    {
+     "symbol": "MNGO",
+     "weight": 0.0169
+    },
+    {
+     "symbol": "USELESS",
+     "weight": 0.0139
+    },
+    {
+     "symbol": "GROW",
+     "weight": 0.0254
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 29,
+   "holdings": [
+    {
+     "symbol": "GLM",
+     "weight": 0.4948
+    },
+    {
+     "symbol": "XPIN",
+     "weight": 0.0112
+    },
+    {
+     "symbol": "T",
+     "weight": 0.3102
+    },
+    {
+     "symbol": "VCNT",
+     "weight": 0.0062
+    },
+    {
+     "symbol": "ACX",
+     "weight": 0.0176
+    },
+    {
+     "symbol": "ZRX",
+     "weight": 0.1074
+    },
+    {
+     "symbol": "SRX",
+     "weight": 0.0225
+    },
+    {
+     "symbol": "B",
+     "weight": 0.0301
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 30,
+   "holdings": [
+    {
+     "symbol": "POWER",
+     "weight": 0.0668
+    },
+    {
+     "symbol": "DEEP",
+     "weight": 0.3709
+    },
+    {
+     "symbol": "NOCK",
+     "weight": 0.2866
+    },
+    {
+     "symbol": "TAG",
+     "weight": 0.0003
+    },
+    {
+     "symbol": "BORG",
+     "weight": 0.0702
+    },
+    {
+     "symbol": "CHEEMS",
+     "weight": 0.2052
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 31,
+   "holdings": [
+    {
+     "symbol": "DOG",
+     "weight": 0.4592
+    },
+    {
+     "symbol": "DEEP",
+     "weight": 0.1524
+    },
+    {
+     "symbol": "HOT",
+     "weight": 0.085
+    },
+    {
+     "symbol": "GOOGLX",
+     "weight": 0.0319
+    },
+    {
+     "symbol": "AXL",
+     "weight": 0.0623
+    },
+    {
+     "symbol": "USX",
+     "weight": 0.2091
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 32,
+   "holdings": [
+    {
+     "symbol": "DUSK",
+     "weight": 0.1008
+    },
+    {
+     "symbol": "SPACE",
+     "weight": 0.0177
+    },
+    {
+     "symbol": "SPYX",
+     "weight": 0.1492
+    },
+    {
+     "symbol": "QUBIC",
+     "weight": 0.1882
+    },
+    {
+     "symbol": "MINA",
+     "weight": 0.0914
+    },
+    {
+     "symbol": "FTT",
+     "weight": 0.4527
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 33,
+   "holdings": [
+    {
+     "symbol": "OPG",
+     "weight": 0.1001
+    },
+    {
+     "symbol": "T",
+     "weight": 0.3329
+    },
+    {
+     "symbol": "PEAQ",
+     "weight": 0.5462
+    },
+    {
+     "symbol": "NOCK",
+     "weight": 0.0207
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 34,
+   "holdings": [
+    {
+     "symbol": "SHX",
+     "weight": 0.1221
+    },
+    {
+     "symbol": "TSLAX",
+     "weight": 0.1198
+    },
+    {
+     "symbol": "PLUME",
+     "weight": 0.1346
+    },
+    {
+     "symbol": "SRX",
+     "weight": 0.6234
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 35,
+   "holdings": [
+    {
+     "symbol": "LPT",
+     "weight": 0.1402
+    },
+    {
+     "symbol": "LBT",
+     "weight": 0.3243
+    },
+    {
+     "symbol": "QQQon",
+     "weight": 0.0261
+    },
+    {
+     "symbol": "POWER",
+     "weight": 0.0998
+    },
+    {
+     "symbol": "MET",
+     "weight": 0.2225
+    },
+    {
+     "symbol": "SSV",
+     "weight": 0.0842
+    },
+    {
+     "symbol": "RSR",
+     "weight": 0.103
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 36,
+   "holdings": [
+    {
+     "symbol": "WFI",
+     "weight": 0.0737
+    },
+    {
+     "symbol": "BLESS",
+     "weight": 0.0327
+    },
+    {
+     "symbol": "HOT",
+     "weight": 0.4454
+    },
+    {
+     "symbol": "ACU",
+     "weight": 0.1265
+    },
+    {
+     "symbol": "RAIN",
+     "weight": 0.1433
+    },
+    {
+     "symbol": "SYRUP",
+     "weight": 0.1785
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 37,
+   "holdings": [
+    {
+     "symbol": "CELO",
+     "weight": 0.1047
+    },
+    {
+     "symbol": "SSV",
+     "weight": 0.3125
+    },
+    {
+     "symbol": "QQQon",
+     "weight": 0.1444
+    },
+    {
+     "symbol": "NMR",
+     "weight": 0.1578
+    },
+    {
+     "symbol": "NILA",
+     "weight": 0.2531
+    },
+    {
+     "symbol": "ORDI",
+     "weight": 0.0123
+    },
+    {
+     "symbol": "MERL",
+     "weight": 0.0152
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 38,
+   "holdings": [
+    {
+     "symbol": "NMR",
+     "weight": 0.102
+    },
+    {
+     "symbol": "ARC",
+     "weight": 0.0118
+    },
+    {
+     "symbol": "CHEEMS",
+     "weight": 0.0461
+    },
+    {
+     "symbol": "CTM",
+     "weight": 0.1894
+    },
+    {
+     "symbol": "GEOD",
+     "weight": 0.2668
+    },
+    {
+     "symbol": "B",
+     "weight": 0.3061
+    },
+    {
+     "symbol": "T",
+     "weight": 0.0777
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 39,
+   "holdings": [
+    {
+     "symbol": "COLLECT",
+     "weight": 0.0521
+    },
+    {
+     "symbol": "ZK",
+     "weight": 0.2123
+    },
+    {
+     "symbol": "XAUM",
+     "weight": 0.1391
+    },
+    {
+     "symbol": "AWE",
+     "weight": 0.0218
+    },
+    {
+     "symbol": "RLB",
+     "weight": 0.2571
+    },
+    {
+     "symbol": "BabyDoge",
+     "weight": 0.0109
+    },
+    {
+     "symbol": "CTC",
+     "weight": 0.0162
+    },
+    {
+     "symbol": "SPYon",
+     "weight": 0.2906
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 40,
+   "holdings": [
+    {
+     "symbol": "DUSK",
+     "weight": 0.2632
+    },
+    {
+     "symbol": "ATH",
+     "weight": 0.2536
+    },
+    {
+     "symbol": "0G",
+     "weight": 0.4536
+    },
+    {
+     "symbol": "RALLY",
+     "weight": 0.0296
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 41,
+   "holdings": [
+    {
+     "symbol": "TSLAX",
+     "weight": 0.076
+    },
+    {
+     "symbol": "GRASS",
+     "weight": 0.2783
+    },
+    {
+     "symbol": "QUBIC",
+     "weight": 0.061
+    },
+    {
+     "symbol": "GEOD",
+     "weight": 0.5261
+    },
+    {
+     "symbol": "CHIP",
+     "weight": 0.0587
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 42,
+   "holdings": [
+    {
+     "symbol": "ELF",
+     "weight": 0.0157
+    },
+    {
+     "symbol": "SFP",
+     "weight": 0.3261
+    },
+    {
+     "symbol": "MEGA",
+     "weight": 0.0943
+    },
+    {
+     "symbol": "FIGHT",
+     "weight": 0.1884
+    },
+    {
+     "symbol": "ENJ",
+     "weight": 0.0209
+    },
+    {
+     "symbol": "TFUEL",
+     "weight": 0.3546
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 43,
+   "holdings": [
+    {
+     "symbol": "ZRX",
+     "weight": 0.6592
+    },
+    {
+     "symbol": "GOOGLX",
+     "weight": 0.0373
+    },
+    {
+     "symbol": "SPYX",
+     "weight": 0.1797
+    },
+    {
+     "symbol": "W",
+     "weight": 0.105
+    },
+    {
+     "symbol": "ARRR",
+     "weight": 0.0188
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 44,
+   "holdings": [
+    {
+     "symbol": "ONE",
+     "weight": 0.1412
+    },
+    {
+     "symbol": "RIF",
+     "weight": 0.6604
+    },
+    {
+     "symbol": "ALE",
+     "weight": 0.1212
+    },
+    {
+     "symbol": "BP",
+     "weight": 0.0773
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 45,
+   "holdings": [
+    {
+     "symbol": "TA",
+     "weight": 0.0925
+    },
+    {
+     "symbol": "MEGA",
+     "weight": 0.0746
+    },
+    {
+     "symbol": "YELLOW",
+     "weight": 0.4514
+    },
+    {
+     "symbol": "CKB",
+     "weight": 0.192
+    },
+    {
+     "symbol": "FIGHT",
+     "weight": 0.0425
+    },
+    {
+     "symbol": "SPK",
+     "weight": 0.147
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 46,
+   "holdings": [
+    {
+     "symbol": "VTHO",
+     "weight": 0.3543
+    },
+    {
+     "symbol": "RIF",
+     "weight": 0.0631
+    },
+    {
+     "symbol": "CKB",
+     "weight": 0.4013
+    },
+    {
+     "symbol": "ZANO",
+     "weight": 0.028
+    },
+    {
+     "symbol": "PURR",
+     "weight": 0.1469
+    },
+    {
+     "symbol": "GROW",
+     "weight": 0.0065
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 47,
+   "holdings": [
+    {
+     "symbol": "BORG",
+     "weight": 0.012
+    },
+    {
+     "symbol": "FOLKS",
+     "weight": 0.1512
+    },
+    {
+     "symbol": "USX",
+     "weight": 0.0417
+    },
+    {
+     "symbol": "NVDAon",
+     "weight": 0.3295
+    },
+    {
+     "symbol": "EDGE",
+     "weight": 0.1943
+    },
+    {
+     "symbol": "TSLAX",
+     "weight": 0.0196
+    },
+    {
+     "symbol": "MAGMA",
+     "weight": 0.2518
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 48,
+   "holdings": [
+    {
+     "symbol": "MSTRX",
+     "weight": 0.0761
+    },
+    {
+     "symbol": "VTHO",
+     "weight": 0.0439
+    },
+    {
+     "symbol": "BTW",
+     "weight": 0.0948
+    },
+    {
+     "symbol": "QQQX",
+     "weight": 0.6523
+    },
+    {
+     "symbol": "STRCX",
+     "weight": 0.1329
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 49,
+   "holdings": [
+    {
+     "symbol": "AB",
+     "weight": 0.2884
+    },
+    {
+     "symbol": "AIAT",
+     "weight": 0.0248
+    },
+    {
+     "symbol": "UB",
+     "weight": 0.029
+    },
+    {
+     "symbol": "CTM",
+     "weight": 0.2149
+    },
+    {
+     "symbol": "PEAQ",
+     "weight": 0.1166
+    },
+    {
+     "symbol": "NILA",
+     "weight": 0.0154
+    },
+    {
+     "symbol": "YFI",
+     "weight": 0.2496
+    },
+    {
+     "symbol": "OMI",
+     "weight": 0.0612
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 50,
+   "holdings": [
+    {
+     "symbol": "ORDI",
+     "weight": 0.2829
+    },
+    {
+     "symbol": "HTX",
+     "weight": 0.1754
+    },
+    {
+     "symbol": "ZIG",
+     "weight": 0.2584
+    },
+    {
+     "symbol": "ARC",
+     "weight": 0.0883
+    },
+    {
+     "symbol": "FIGHT",
+     "weight": 0.0395
+    },
+    {
+     "symbol": "JTO",
+     "weight": 0.1555
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 51,
+   "holdings": [
+    {
+     "symbol": "TIBBIR",
+     "weight": 0.2009
+    },
+    {
+     "symbol": "RALLY",
+     "weight": 0.3009
+    },
+    {
+     "symbol": "FORM",
+     "weight": 0.0026
+    },
+    {
+     "symbol": "GENIUS",
+     "weight": 0.1356
+    },
+    {
+     "symbol": "HOT",
+     "weight": 0.1963
+    },
+    {
+     "symbol": "USDon",
+     "weight": 0.1636
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 52,
+   "holdings": [
+    {
+     "symbol": "QQQon",
+     "weight": 0.211
+    },
+    {
+     "symbol": "ELF",
+     "weight": 0.4366
+    },
+    {
+     "symbol": "GRASS",
+     "weight": 0.0362
+    },
+    {
+     "symbol": "RED",
+     "weight": 0.0537
+    },
+    {
+     "symbol": "QQQX",
+     "weight": 0.1818
+    },
+    {
+     "symbol": "JSM",
+     "weight": 0.0807
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 53,
+   "holdings": [
+    {
+     "symbol": "USELESS",
+     "weight": 0.1149
+    },
+    {
+     "symbol": "WEMIX",
+     "weight": 0.1779
+    },
+    {
+     "symbol": "DODO",
+     "weight": 0.22
+    },
+    {
+     "symbol": "AWE",
+     "weight": 0.1714
+    },
+    {
+     "symbol": "RLB",
+     "weight": 0.2968
+    },
+    {
+     "symbol": "SAND",
+     "weight": 0.0191
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 54,
+   "holdings": [
+    {
+     "symbol": "GMX",
+     "weight": 0.1085
+    },
+    {
+     "symbol": "XAUM",
+     "weight": 0.0247
+    },
+    {
+     "symbol": "VCNT",
+     "weight": 0.3303
+    },
+    {
+     "symbol": "ZCHF",
+     "weight": 0.1622
+    },
+    {
+     "symbol": "AB",
+     "weight": 0.0913
+    },
+    {
+     "symbol": "MBG",
+     "weight": 0.1453
+    },
+    {
+     "symbol": "YZY",
+     "weight": 0.1377
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 55,
+   "holdings": [
+    {
+     "symbol": "USX",
+     "weight": 0.0905
+    },
+    {
+     "symbol": "CTC",
+     "weight": 0.2081
+    },
+    {
+     "symbol": "PROM",
+     "weight": 0.0914
+    },
+    {
+     "symbol": "FORM",
+     "weight": 0.3217
+    },
+    {
+     "symbol": "BP",
+     "weight": 0.1008
+    },
+    {
+     "symbol": "BIO",
+     "weight": 0.042
+    },
+    {
+     "symbol": "GENIUS",
+     "weight": 0.1032
+    },
+    {
+     "symbol": "YELLOW",
+     "weight": 0.0423
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 56,
+   "holdings": [
+    {
+     "symbol": "GROW",
+     "weight": 0.1585
+    },
+    {
+     "symbol": "ZEN",
+     "weight": 0.1716
+    },
+    {
+     "symbol": "MEGA",
+     "weight": 0.2946
+    },
+    {
+     "symbol": "MET",
+     "weight": 0.0674
+    },
+    {
+     "symbol": "EIGEN",
+     "weight": 0.3079
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 57,
+   "holdings": [
+    {
+     "symbol": "MBG",
+     "weight": 0.1291
+    },
+    {
+     "symbol": "BLESS",
+     "weight": 0.0906
+    },
+    {
+     "symbol": "CTM",
+     "weight": 0.461
+    },
+    {
+     "symbol": "BP",
+     "weight": 0.3139
+    },
+    {
+     "symbol": "SPYon",
+     "weight": 0.0054
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 58,
+   "holdings": [
+    {
+     "symbol": "IO",
+     "weight": 0.0183
+    },
+    {
+     "symbol": "LBT",
+     "weight": 0.1963
+    },
+    {
+     "symbol": "MET",
+     "weight": 0.1884
+    },
+    {
+     "symbol": "NVDAX",
+     "weight": 0.4825
+    },
+    {
+     "symbol": "CHEEMS",
+     "weight": 0.0248
+    },
+    {
+     "symbol": "GROW",
+     "weight": 0.0822
+    },
+    {
+     "symbol": "GMX",
+     "weight": 0.0076
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 59,
+   "holdings": [
+    {
+     "symbol": "Q",
+     "weight": 0.0715
+    },
+    {
+     "symbol": "POWER",
+     "weight": 0.0519
+    },
+    {
+     "symbol": "BLESS",
+     "weight": 0.0836
+    },
+    {
+     "symbol": "RSR",
+     "weight": 0.1902
+    },
+    {
+     "symbol": "VELVET",
+     "weight": 0.3655
+    },
+    {
+     "symbol": "MNGO",
+     "weight": 0.2374
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 60,
+   "holdings": [
+    {
+     "symbol": "AIOT",
+     "weight": 0.2948
+    },
+    {
+     "symbol": "AGT",
+     "weight": 0.2509
+    },
+    {
+     "symbol": "YFI",
+     "weight": 0.0693
+    },
+    {
+     "symbol": "FARTCOIN",
+     "weight": 0.3007
+    },
+    {
+     "symbol": "TSLAX",
+     "weight": 0.0558
+    },
+    {
+     "symbol": "TFUEL",
+     "weight": 0.0284
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 61,
+   "holdings": [
+    {
+     "symbol": "SUPER",
+     "weight": 0.3423
+    },
+    {
+     "symbol": "COLLECT",
+     "weight": 0.0078
+    },
+    {
+     "symbol": "KOGE",
+     "weight": 0.3395
+    },
+    {
+     "symbol": "GALA",
+     "weight": 0.3104
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 62,
+   "holdings": [
+    {
+     "symbol": "ZIG",
+     "weight": 0.3712
+    },
+    {
+     "symbol": "Q",
+     "weight": 0.1778
+    },
+    {
+     "symbol": "POLYX",
+     "weight": 0.3038
+    },
+    {
+     "symbol": "XNO",
+     "weight": 0.009
+    },
+    {
+     "symbol": "USX",
+     "weight": 0.1383
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 63,
+   "holdings": [
+    {
+     "symbol": "VELO",
+     "weight": 0.0419
+    },
+    {
+     "symbol": "SPYX",
+     "weight": 0.1097
+    },
+    {
+     "symbol": "VELVET",
+     "weight": 0.1314
+    },
+    {
+     "symbol": "BIO",
+     "weight": 0.45
+    },
+    {
+     "symbol": "CET",
+     "weight": 0.05
+    },
+    {
+     "symbol": "QQQX",
+     "weight": 0.0761
+    },
+    {
+     "symbol": "BTW",
+     "weight": 0.1408
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 64,
+   "holdings": [
+    {
+     "symbol": "MERL",
+     "weight": 0.2526
+    },
+    {
+     "symbol": "EDGE",
+     "weight": 0.3888
+    },
+    {
+     "symbol": "BIM",
+     "weight": 0.0734
+    },
+    {
+     "symbol": "UB",
+     "weight": 0.1869
+    },
+    {
+     "symbol": "ALE",
+     "weight": 0.0983
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 65,
+   "holdings": [
+    {
+     "symbol": "MET",
+     "weight": 0.0964
+    },
+    {
+     "symbol": "YELLOW",
+     "weight": 0.0065
+    },
+    {
+     "symbol": "WIN",
+     "weight": 0.2813
+    },
+    {
+     "symbol": "GAS",
+     "weight": 0.0411
+    },
+    {
+     "symbol": "TFUEL",
+     "weight": 0.1291
+    },
+    {
+     "symbol": "ICX",
+     "weight": 0.4456
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 66,
+   "holdings": [
+    {
+     "symbol": "ACU",
+     "weight": 0.0922
+    },
+    {
+     "symbol": "ATH",
+     "weight": 0.0428
+    },
+    {
+     "symbol": "SHFL",
+     "weight": 0.2329
+    },
+    {
+     "symbol": "EDGE",
+     "weight": 0.6321
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 67,
+   "holdings": [
+    {
+     "symbol": "PROM",
+     "weight": 0.0455
+    },
+    {
+     "symbol": "ALE",
+     "weight": 0.1603
+    },
+    {
+     "symbol": "ELG",
+     "weight": 0.2384
+    },
+    {
+     "symbol": "ARIA",
+     "weight": 0.5558
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 68,
+   "holdings": [
+    {
+     "symbol": "WFI",
+     "weight": 0.0361
+    },
+    {
+     "symbol": "AB",
+     "weight": 0.1334
+    },
+    {
+     "symbol": "BabyDoge",
+     "weight": 0.2829
+    },
+    {
+     "symbol": "APE",
+     "weight": 0.3291
+    },
+    {
+     "symbol": "GALA",
+     "weight": 0.0199
+    },
+    {
+     "symbol": "EGLD",
+     "weight": 0.1987
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 69,
+   "holdings": [
+    {
+     "symbol": "DEEP",
+     "weight": 0.3963
+    },
+    {
+     "symbol": "RLB",
+     "weight": 0.124
+    },
+    {
+     "symbol": "YELLOW",
+     "weight": 0.2462
+    },
+    {
+     "symbol": "SUT",
+     "weight": 0.0395
+    },
+    {
+     "symbol": "DRV",
+     "weight": 0.0641
+    },
+    {
+     "symbol": "XPIN",
+     "weight": 0.1299
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 70,
+   "holdings": [
+    {
+     "symbol": "RLB",
+     "weight": 0.1967
+    },
+    {
+     "symbol": "VCNT",
+     "weight": 0.0577
+    },
+    {
+     "symbol": "GLM",
+     "weight": 0.5546
+    },
+    {
+     "symbol": "AMP",
+     "weight": 0.191
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 71,
+   "holdings": [
+    {
+     "symbol": "NMR",
+     "weight": 0.0452
+    },
+    {
+     "symbol": "TURBO",
+     "weight": 0.2101
+    },
+    {
+     "symbol": "WFI",
+     "weight": 0.2668
+    },
+    {
+     "symbol": "BIO",
+     "weight": 0.2385
+    },
+    {
+     "symbol": "DODO",
+     "weight": 0.1635
+    },
+    {
+     "symbol": "KNTQ",
+     "weight": 0.0737
+    },
+    {
+     "symbol": "OMI",
+     "weight": 0.0021
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 72,
+   "holdings": [
+    {
+     "symbol": "SPYon",
+     "weight": 0.0988
+    },
+    {
+     "symbol": "SNX",
+     "weight": 0.4347
+    },
+    {
+     "symbol": "KNTQ",
+     "weight": 0.1729
+    },
+    {
+     "symbol": "1INCH",
+     "weight": 0.2937
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 73,
+   "holdings": [
+    {
+     "symbol": "LOCUS",
+     "weight": 0.2039
+    },
+    {
+     "symbol": "XNO",
+     "weight": 0.362
+    },
+    {
+     "symbol": "MELANIA",
+     "weight": 0.0172
+    },
+    {
+     "symbol": "LINEA",
+     "weight": 0.2542
+    },
+    {
+     "symbol": "STRCX",
+     "weight": 0.1627
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 74,
+   "holdings": [
+    {
+     "symbol": "TFUEL",
+     "weight": 0.0343
+    },
+    {
+     "symbol": "CVX",
+     "weight": 0.2964
+    },
+    {
+     "symbol": "NVDAon",
+     "weight": 0.0463
+    },
+    {
+     "symbol": "MSTRX",
+     "weight": 0.3845
+    },
+    {
+     "symbol": "ARC",
+     "weight": 0.1882
+    },
+    {
+     "symbol": "ZRX",
+     "weight": 0.0503
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 75,
+   "holdings": [
+    {
+     "symbol": "TSLAX",
+     "weight": 0.007
+    },
+    {
+     "symbol": "USELESS",
+     "weight": 0.5707
+    },
+    {
+     "symbol": "CKB",
+     "weight": 0.2066
+    },
+    {
+     "symbol": "RED",
+     "weight": 0.2157
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 76,
+   "holdings": [
+    {
+     "symbol": "SNX",
+     "weight": 0.1516
+    },
+    {
+     "symbol": "ORDI",
+     "weight": 0.398
+    },
+    {
+     "symbol": "Q",
+     "weight": 0.0331
+    },
+    {
+     "symbol": "ALE",
+     "weight": 0.0594
+    },
+    {
+     "symbol": "CTC",
+     "weight": 0.1073
+    },
+    {
+     "symbol": "BDX",
+     "weight": 0.1517
+    },
+    {
+     "symbol": "VCNT",
+     "weight": 0.0253
+    },
+    {
+     "symbol": "ACX",
+     "weight": 0.0736
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 77,
+   "holdings": [
+    {
+     "symbol": "SYRUP",
+     "weight": 0.1136
+    },
+    {
+     "symbol": "FIGHT",
+     "weight": 0.0559
+    },
+    {
+     "symbol": "TA",
+     "weight": 0.103
+    },
+    {
+     "symbol": "GEOD",
+     "weight": 0.2138
+    },
+    {
+     "symbol": "QTUM",
+     "weight": 0.2518
+    },
+    {
+     "symbol": "NOCK",
+     "weight": 0.2301
+    },
+    {
+     "symbol": "RIF",
+     "weight": 0.0006
+    },
+    {
+     "symbol": "QUBIC",
+     "weight": 0.0313
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 78,
+   "holdings": [
+    {
+     "symbol": "NVDAX",
+     "weight": 0.0055
+    },
+    {
+     "symbol": "HOT",
+     "weight": 0.1316
+    },
+    {
+     "symbol": "LBT",
+     "weight": 0.0696
+    },
+    {
+     "symbol": "SUPER",
+     "weight": 0.1284
+    },
+    {
+     "symbol": "NMR",
+     "weight": 0.228
+    },
+    {
+     "symbol": "ESP",
+     "weight": 0.1678
+    },
+    {
+     "symbol": "QQQX",
+     "weight": 0.2691
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 79,
+   "holdings": [
+    {
+     "symbol": "2Z",
+     "weight": 0.1916
+    },
+    {
+     "symbol": "HOT",
+     "weight": 0.029
+    },
+    {
+     "symbol": "COLLECT",
+     "weight": 0.0691
+    },
+    {
+     "symbol": "BabyDoge",
+     "weight": 0.0494
+    },
+    {
+     "symbol": "PROM",
+     "weight": 0.2086
+    },
+    {
+     "symbol": "RSR",
+     "weight": 0.2481
+    },
+    {
+     "symbol": "IVVon",
+     "weight": 0.047
+    },
+    {
+     "symbol": "QQQX",
+     "weight": 0.1572
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 80,
+   "holdings": [
+    {
+     "symbol": "CRCLX",
+     "weight": 0.0444
+    },
+    {
+     "symbol": "2Z",
+     "weight": 0.0744
+    },
+    {
+     "symbol": "TA",
+     "weight": 0.4848
+    },
+    {
+     "symbol": "JTO",
+     "weight": 0.1839
+    },
+    {
+     "symbol": "GLM",
+     "weight": 0.2125
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 81,
+   "holdings": [
+    {
+     "symbol": "T",
+     "weight": 0.1477
+    },
+    {
+     "symbol": "VELVET",
+     "weight": 0.0579
+    },
+    {
+     "symbol": "APE",
+     "weight": 0.3373
+    },
+    {
+     "symbol": "WFI",
+     "weight": 0.439
+    },
+    {
+     "symbol": "CHEEMS",
+     "weight": 0.0181
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 82,
+   "holdings": [
+    {
+     "symbol": "ACH",
+     "weight": 0.039
+    },
+    {
+     "symbol": "ESP",
+     "weight": 0.7218
+    },
+    {
+     "symbol": "ONE",
+     "weight": 0.0436
+    },
+    {
+     "symbol": "BAN",
+     "weight": 0.0089
+    },
+    {
+     "symbol": "VCNT",
+     "weight": 0.1535
+    },
+    {
+     "symbol": "WFI",
+     "weight": 0.0332
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 83,
+   "holdings": [
+    {
+     "symbol": "ZANO",
+     "weight": 0.1698
+    },
+    {
+     "symbol": "TA",
+     "weight": 0.1473
+    },
+    {
+     "symbol": "VCNT",
+     "weight": 0.1009
+    },
+    {
+     "symbol": "EIGEN",
+     "weight": 0.582
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 84,
+   "holdings": [
+    {
+     "symbol": "EIGEN",
+     "weight": 0.0711
+    },
+    {
+     "symbol": "DOG",
+     "weight": 0.1684
+    },
+    {
+     "symbol": "APE",
+     "weight": 0.155
+    },
+    {
+     "symbol": "ESP",
+     "weight": 0.2427
+    },
+    {
+     "symbol": "TRUTH",
+     "weight": 0.1494
+    },
+    {
+     "symbol": "RLB",
+     "weight": 0.0066
+    },
+    {
+     "symbol": "WEMIX",
+     "weight": 0.2068
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 85,
+   "holdings": [
+    {
+     "symbol": "ORCA",
+     "weight": 0.0774
+    },
+    {
+     "symbol": "DEEP",
+     "weight": 0.0815
+    },
+    {
+     "symbol": "CHIP",
+     "weight": 0.1431
+    },
+    {
+     "symbol": "MNGO",
+     "weight": 0.0627
+    },
+    {
+     "symbol": "CET",
+     "weight": 0.2031
+    },
+    {
+     "symbol": "SRX",
+     "weight": 0.2027
+    },
+    {
+     "symbol": "FOLKS",
+     "weight": 0.2294
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 86,
+   "holdings": [
+    {
+     "symbol": "EGLD",
+     "weight": 0.37
+    },
+    {
+     "symbol": "MET",
+     "weight": 0.1128
+    },
+    {
+     "symbol": "SKYAI",
+     "weight": 0.1808
+    },
+    {
+     "symbol": "DHN",
+     "weight": 0.2603
+    },
+    {
+     "symbol": "BR",
+     "weight": 0.0762
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 87,
+   "holdings": [
+    {
+     "symbol": "GALA",
+     "weight": 0.1055
+    },
+    {
+     "symbol": "MERL",
+     "weight": 0.24
+    },
+    {
+     "symbol": "DRV",
+     "weight": 0.4283
+    },
+    {
+     "symbol": "ORE",
+     "weight": 0.1136
+    },
+    {
+     "symbol": "ONE",
+     "weight": 0.0692
+    },
+    {
+     "symbol": "EUSX",
+     "weight": 0.0181
+    },
+    {
+     "symbol": "RSR",
+     "weight": 0.0253
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 88,
+   "holdings": [
+    {
+     "symbol": "NVDAon",
+     "weight": 0.1021
+    },
+    {
+     "symbol": "CELO",
+     "weight": 0.0406
+    },
+    {
+     "symbol": "CHEEMS",
+     "weight": 0.2187
+    },
+    {
+     "symbol": "DYDX",
+     "weight": 0.087
+    },
+    {
+     "symbol": "AMP",
+     "weight": 0.0406
+    },
+    {
+     "symbol": "ADI",
+     "weight": 0.3949
+    },
+    {
+     "symbol": "PEAQ",
+     "weight": 0.0734
+    },
+    {
+     "symbol": "POWER",
+     "weight": 0.0426
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 89,
+   "holdings": [
+    {
+     "symbol": "BabyDoge",
+     "weight": 0.0446
+    },
+    {
+     "symbol": "QANX",
+     "weight": 0.0436
+    },
+    {
+     "symbol": "BTW",
+     "weight": 0.2614
+    },
+    {
+     "symbol": "TRB",
+     "weight": 0.2279
+    },
+    {
+     "symbol": "FLUID",
+     "weight": 0.1824
+    },
+    {
+     "symbol": "ICX",
+     "weight": 0.0379
+    },
+    {
+     "symbol": "BDX",
+     "weight": 0.0272
+    },
+    {
+     "symbol": "GRASS",
+     "weight": 0.1751
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 90,
+   "holdings": [
+    {
+     "symbol": "LBT",
+     "weight": 0.0401
+    },
+    {
+     "symbol": "2Z",
+     "weight": 0.0692
+    },
+    {
+     "symbol": "RAIN",
+     "weight": 0.4752
+    },
+    {
+     "symbol": "EDGE",
+     "weight": 0.1448
+    },
+    {
+     "symbol": "GALA",
+     "weight": 0.139
+    },
+    {
+     "symbol": "ENJ",
+     "weight": 0.0969
+    },
+    {
+     "symbol": "AIAT",
+     "weight": 0.0347
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 91,
+   "holdings": [
+    {
+     "symbol": "ORDI",
+     "weight": 0.12
+    },
+    {
+     "symbol": "SOMI",
+     "weight": 0.0061
+    },
+    {
+     "symbol": "CARDS",
+     "weight": 0.0745
+    },
+    {
+     "symbol": "ORCA",
+     "weight": 0.2075
+    },
+    {
+     "symbol": "TA",
+     "weight": 0.0473
+    },
+    {
+     "symbol": "ACX",
+     "weight": 0.0002
+    },
+    {
+     "symbol": "LPT",
+     "weight": 0.2037
+    },
+    {
+     "symbol": "MERL",
+     "weight": 0.3406
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 92,
+   "holdings": [
+    {
+     "symbol": "YFI",
+     "weight": 0.1516
+    },
+    {
+     "symbol": "GALA",
+     "weight": 0.2117
+    },
+    {
+     "symbol": "JELLYJELLY",
+     "weight": 0.0206
+    },
+    {
+     "symbol": "SKR",
+     "weight": 0.3907
+    },
+    {
+     "symbol": "IRYS",
+     "weight": 0.2078
+    },
+    {
+     "symbol": "WEMIX",
+     "weight": 0.0176
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 93,
+   "holdings": [
+    {
+     "symbol": "DYDX",
+     "weight": 0.1111
+    },
+    {
+     "symbol": "NVDAX",
+     "weight": 0.1147
+    },
+    {
+     "symbol": "USELESS",
+     "weight": 0.3947
+    },
+    {
+     "symbol": "ACX",
+     "weight": 0.2115
+    },
+    {
+     "symbol": "RED",
+     "weight": 0.1681
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 94,
+   "holdings": [
+    {
+     "symbol": "TAG",
+     "weight": 0.1556
+    },
+    {
+     "symbol": "ADI",
+     "weight": 0.0382
+    },
+    {
+     "symbol": "OMI",
+     "weight": 0.2972
+    },
+    {
+     "symbol": "T",
+     "weight": 0.4837
+    },
+    {
+     "symbol": "AMP",
+     "weight": 0.0252
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 95,
+   "holdings": [
+    {
+     "symbol": "BR",
+     "weight": 0.1945
+    },
+    {
+     "symbol": "BRETT",
+     "weight": 0.0128
+    },
+    {
+     "symbol": "BP",
+     "weight": 0.0146
+    },
+    {
+     "symbol": "QQQon",
+     "weight": 0.2791
+    },
+    {
+     "symbol": "OPG",
+     "weight": 0.2565
+    },
+    {
+     "symbol": "GROW",
+     "weight": 0.1212
+    },
+    {
+     "symbol": "OMI",
+     "weight": 0.1213
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 96,
+   "holdings": [
+    {
+     "symbol": "ONE",
+     "weight": 0.0828
+    },
+    {
+     "symbol": "CHZ",
+     "weight": 0.0372
+    },
+    {
+     "symbol": "TIBBIR",
+     "weight": 0.0222
+    },
+    {
+     "symbol": "DIEM",
+     "weight": 0.0182
+    },
+    {
+     "symbol": "ICNT",
+     "weight": 0.2123
+    },
+    {
+     "symbol": "AIOT",
+     "weight": 0.0369
+    },
+    {
+     "symbol": "BP",
+     "weight": 0.5904
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 97,
+   "holdings": [
+    {
+     "symbol": "AGT",
+     "weight": 0.0425
+    },
+    {
+     "symbol": "CTM",
+     "weight": 0.2648
+    },
+    {
+     "symbol": "LPT",
+     "weight": 0.022
+    },
+    {
+     "symbol": "NPC",
+     "weight": 0.093
+    },
+    {
+     "symbol": "EDGE",
+     "weight": 0.134
+    },
+    {
+     "symbol": "JELLYJELLY",
+     "weight": 0.0064
+    },
+    {
+     "symbol": "CARDS",
+     "weight": 0.3373
+    },
+    {
+     "symbol": "VCNT",
+     "weight": 0.1001
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 98,
+   "holdings": [
+    {
+     "symbol": "ZK",
+     "weight": 0.2529
+    },
+    {
+     "symbol": "ACU",
+     "weight": 0.2975
+    },
+    {
+     "symbol": "GENIUS",
+     "weight": 0.1622
+    },
+    {
+     "symbol": "OPG",
+     "weight": 0.0935
+    },
+    {
+     "symbol": "YFI",
+     "weight": 0.1582
+    },
+    {
+     "symbol": "SPYX",
+     "weight": 0.0357
+    }
+   ]
+  },
+  {
+   "type": "tail",
+   "bag": 99,
+   "holdings": [
+    {
+     "symbol": "CRCLon",
+     "weight": 0.0722
+    },
+    {
+     "symbol": "SSV",
+     "weight": 0.5133
+    },
+    {
+     "symbol": "JSM",
+     "weight": 0.1601
+    },
+    {
+     "symbol": "KOGE",
+     "weight": 0.1378
+    },
+    {
+     "symbol": "BAT",
+     "weight": 0.0993
+    },
+    {
+     "symbol": "SPACE",
+     "weight": 0.0172
+    }
+   ]
+  }
+ ]
+}

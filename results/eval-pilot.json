@@ -195,6 +195,44 @@
    }
   }
  },
+ "targets": [
+  {
+   "id": 1,
+   "text": "Whole bags: DROGUE median HE > BTC_BETA median HE in every bag type",
+   "pass": true
+  },
+  {
+   "id": 2,
+   "text": "Whole bags: DROGUE harm rate <= BTC_BETA harm rate in every bag type",
+   "pass": true
+  },
+  {
+   "id": 3,
+   "text": "NEG_CONTROL median HE < 0 in every bag type",
+   "pass": true
+  },
+  {
+   "id": 4,
+   "text": "Perp-less holdings, pooled: DROGUE harm rate < BTC_BETA harm rate",
+   "pass": true,
+   "values": {
+    "DROGUE": 0.09343434343434344,
+    "BTC_BETA": 0.29292929292929293
+   }
+  },
+  {
+   "id": 5,
+   "text": "Perp-less holdings, pooled: DROGUE mean HE > BTC_BETA mean HE",
+   "pass": true,
+   "values": {
+    "DROGUE": 0.11933056966406265,
+    "BTC_BETA": -0.688053238984297
+   }
+  }
+ ],
+ "pooledPerpless": {
+  "windows": 396
+ },
  "routeMix": {
   "DIRECT": 924,
   "NAKED": 152,
