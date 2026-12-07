@@ -39,7 +39,7 @@ export const DEFAULT_ROUTE_CONFIG: RouteConfig = {
   maxInstruments: 3,
   minR2: 0.15,
   minDirectOiUsd: 2_000_000,
-  proxyMinOiUsd: 20_000_000,
+  proxyMinOiUsd: 100_000_000,
   lambdaPerObs: 1e-4,
   // BTC, ETH, SOL, BNB, XRP, DOGE
   majors: [1, 1027, 5426, 1839, 52, 74],
@@ -111,8 +111,8 @@ export function routeHolding(h: HoldingInput, ctx: RouteContext): Route {
     .filter((x) => x.c > 0);
   const pool = new Map<number, Instrument>();
   for (const x of withCorr) if (cfg.majors.includes(x.i.id)) pool.set(x.i.id, x.i);
-  for (const x of [...withCorr].sort((a, b) => b.c - a.c).slice(0, 6)) pool.set(x.i.id, x.i);
-  for (const x of withCorr.filter((x) => sharesSector(x.i.tags, h.tags)).sort((a, b) => b.i.oiUsd - a.i.oiUsd).slice(0, 3)) pool.set(x.i.id, x.i);
+  for (const x of [...withCorr].sort((a, b) => b.c - a.c).slice(0, 4)) pool.set(x.i.id, x.i);
+  for (const x of withCorr.filter((x) => sharesSector(x.i.tags, h.tags)).sort((a, b) => b.i.oiUsd - a.i.oiUsd).slice(0, 2)) pool.set(x.i.id, x.i);
 
   const candidates = [...pool.values()];
   const dates = ctx.returns.commonDates([h.id, ...candidates.map((c) => c.id)], { days: cfg.fitDays, until: ctx.until });

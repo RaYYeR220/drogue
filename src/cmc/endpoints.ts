@@ -100,13 +100,36 @@ export async function getDerivVenues(opts: CmcOptions = {}): Promise<WithReceipt
   return { data: normalizeVenues(data), receipts: [receipt] };
 }
 
-export async function getLiquidations(limit = 500, opts: CmcOptions = {}): Promise<WithReceipts<LiqRow[]>> {
-  const { data, receipt } = await cmcGet<Parameters<typeof normalizeLiquidations>[0]>(
-    ENDPOINTS.liqByCrypto,
-    { limit },
-    { ttlSec: 600, ...opts },
-  );
-  return { data: normalizeLiquidations(data), receipts: [receipt] };
+/** Rolling liquidations per coin. Pass `ids` for specific coins, or page through the top `limit` (max 250 per call). */
+export async function getLiquidations(sel: { ids?: number[]; limit?: number } = {}, opts: CmcOptions = {}): Promise<WithReceipts<LiqRow[]>> {
+  type Raw = Parameters<typeof normalizeLiquidations>[0] & { has_more?: boolean };
+  const out: LiqRow[] = [];
+  const receipts: Receipt[] = [];
+  if (sel.ids?.length) {
+    const ids = [...new Set(sel.ids)].sort((a, b) => a - b);
+    for (let i = 0; i < ids.length; i += 100) {
+      const { data, receipt } = await cmcGet<Raw>(
+        ENDPOINTS.liqByCrypto,
+        { crypto_id: ids.slice(i, i + 100).join(","), skip_invalid: true, limit: 250 },
+        { ttlSec: 600, ...opts },
+      );
+      out.push(...normalizeLiquidations(data));
+      receipts.push(receipt);
+    }
+    return { data: out, receipts };
+  }
+  const limit = sel.limit ?? 250;
+  for (let start = 1; start <= limit; start += 250) {
+    const { data, receipt } = await cmcGet<Raw>(
+      ENDPOINTS.liqByCrypto,
+      { start, limit: Math.min(250, limit - start + 1) },
+      { ttlSec: 600, ...opts },
+    );
+    out.push(...normalizeLiquidations(data));
+    receipts.push(receipt);
+    if (!data.has_more) break;
+  }
+  return { data: out, receipts };
 }
 
 export interface GlobalLiq {
