@@ -3,7 +3,7 @@
 **Hold the bag. Short its shadow.** Paste the coins you won't sell. Drogue shorts each one on the perpetual that tracks it best: sized, placed on a venue, costed per week. Every number traces back to the CoinMarketCap call that produced it.
 
 - Live app: https://drogue-two.vercel.app (no sign-up, no wallet, no key)
-- Demo video: __VIDEO__
+- Demo video: https://youtu.be/VVCQcfztDoE
 - Track: Markets and Trading Tools · Build with CMC: API Hackathon, Round 2
 
 On held-out data, shorting BTC against a mid-cap alt bag removed <!--v:eval.summary.mid.medianHE.BTC_BETA|frac-->49.1%<!--/v--> of its daily swings. Drogue's per-coin hedge removed <!--v:eval.summary.mid.medianHE.DROGUE|frac-->99.3%<!--/v-->. The bag's median worst week fell from <!--v:eval.summary.mid.medianWorst7.NONE|frac-->-11.7%<!--/v--> unhedged and <!--v:eval.summary.mid.medianWorst7.BTC_BETA|frac-->-7.9%<!--/v--> with the BTC short to <!--v:eval.summary.mid.medianWorst7.DROGUE|frac-->-1.0%<!--/v-->. ([Proof](#proof))
