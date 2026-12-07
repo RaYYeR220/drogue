@@ -35,6 +35,7 @@ Then for every instrument it:
 - **normalises funding.** Hyperliquid settles hourly, most venues every 8 hours, and CoinMarketCap reports both in one field. Rates are shown per 8 hours and per week as income or cost. Unknown intervals are flagged.
 - **reads squeeze risk.** It uses rolling short and long liquidations and open-interest-weighted funding.
 - **stress-tests the bag.** It shows the bag's worst week of the last year, with and without today's hedge.
+- **watches the hedge.** "Watch this hedge" freezes today's legs into the link. Open it later and the plan says which shorts drifted more than 10% from what the bag now needs (and by how many coins), where funding flipped sign, and which routes changed. No account and no database: it is all in the URL.
 - **keeps receipts for every number.** Each receipt records the endpoint, the parameters, the credits spent and the SHA-256 of the exact response, plus a `curl` to reproduce it.
 
 It runs on the Basic plan. A plan costs about 10 credits. Live answers are cached and rate-limited, and below a 2,000-credit reserve the app answers from a dated snapshot and says so on screen.

@@ -8,6 +8,7 @@ No sign-up, key, wallet or install. Everything below runs in the browser.
    - Type a coin (e.g. `PEPE`, `CRO`, `LEO`) and press **Hedge this bag**.
    - Coins without a usable perp get a proxy basket with its out-of-sample R², or an honest "Can't hedge".
    - Pick only the venues you trade on and watch the shorts move.
+   - Press **Watch this hedge**, change an amount in the link (e.g. `5426:220` → `5426:300`) and reopen it: the plan says how many SOL to add.
 4. **Read the proof:** https://drogue-two.vercel.app/proof. Pre-registered targets, all met, on held-out windows. The table shows Drogue against shorting BTC, plus a negative control that must fail and does. The limits are listed.
 5. **Read the census:** https://drogue-two.vercel.app/census. How much of the top 400 can be hedged at $10k, $100k and $1M, and the <!--v:census.openInterest.cmcExcludedPct|pct-->25.4%<!--/v--> of perp open interest that CoinMarketCap itself excludes.
 6. **Agents:** point any MCP client at `https://drogue-two.vercel.app/api/mcp` (tools `plan_hedge`, `perp_coverage`, `perp_census`), or:
