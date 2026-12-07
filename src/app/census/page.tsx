@@ -34,7 +34,9 @@ export default function CensusPage() {
           {cap.map((x) => (
             <div key={x.usd} className={s.rung}>
               <span className={s.rungSize}>{compactUsd(x.usd)}</span>
-              <span className={s.rungBar} style={{ width: `${(x.coins / c.universe) * 100}%` }} />
+              <span className={s.rungTrack}>
+                <span className={s.rungBar} style={{ display: "block", width: `${(x.coins / c.universe) * 100}%` }} />
+              </span>
               <span className={s.rungCount}>
                 {x.coins} coins · {pct(x.pct)}
               </span>

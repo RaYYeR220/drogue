@@ -5,7 +5,8 @@ export const usdSigned = (x: number) => `${x >= 0 ? "+" : "−"}$${Math.abs(x).t
 
 export const compactUsd = (x: number) => {
   const a = Math.abs(x);
-  const s = a >= 1e9 ? `${(a / 1e9).toFixed(1)}B` : a >= 1e6 ? `${(a / 1e6).toFixed(1)}M` : a >= 1e3 ? `${(a / 1e3).toFixed(1)}k` : a.toFixed(0);
+  const one = (x: number) => x.toFixed(1).replace(/\.0$/, "");
+  const s = a >= 1e9 ? `${one(a / 1e9)}B` : a >= 1e6 ? `${one(a / 1e6)}M` : a >= 1e3 ? `${one(a / 1e3)}k` : a.toFixed(0);
   return `${x < 0 ? "−" : ""}$${s}`;
 };
 
