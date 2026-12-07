@@ -48,7 +48,15 @@ export function Planner() {
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.error ?? `HTTP ${res.status}`);
-        setData(json as PlanPayload);
+        const payload = json as PlanPayload;
+        setData(payload);
+        // Fill in names and ids the server resolved, so the bag reads clearly and the URL pins exact coins.
+        setRows((prev) =>
+          prev.map((r) => {
+            const h = payload.plan.holdings.find((x) => (r.id ? x.id === r.id : x.symbol.toUpperCase() === r.symbol.toUpperCase()));
+            return h ? { ...r, id: h.id, symbol: h.symbol, name: h.name } : r;
+          }),
+        );
       } catch (e) {
         setError((e as Error).message);
       } finally {
