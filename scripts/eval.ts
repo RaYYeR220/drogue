@@ -240,7 +240,7 @@ for (const r of routeCache.values()) routeMix[r.kind] = (routeMix[r.kind] ?? 0) 
 const out = {
   asOf: snap.meta.asOf,
   seed: SEED,
-  design: { windowsUsed: wArg, bagsPerType: BAGS, holdings: "4-8, Dirichlet(1) weights", bagUsd: BAG_USD, fitDays: FIT, testDays: TEST, stepDays: STEP, windows: windows.length, negControlShiftDays: SHIFT },
+  design: { windowsUsed: wArg, bagsPerType: BAGS, holdings: "4 to 8 coins each with random weights", bagUsd: BAG_USD, fitDays: FIT, testDays: TEST, stepDays: STEP, windows: windows.length, negControlShiftDays: SHIFT },
   windows: windows.map((w) => ({ fitEnd: w.fitEnd, testFrom: w.test[0], testTo: w.test[w.test.length - 1] })),
   summary,
   targets,

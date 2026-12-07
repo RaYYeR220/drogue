@@ -4,7 +4,7 @@
  "design": {
   "windowsUsed": "5-8",
   "bagsPerType": 100,
-  "holdings": "4-8, Dirichlet(1) weights",
+  "holdings": "4 to 8 coins each with random weights",
   "bagUsd": 25000,
   "fitDays": 120,
   "testDays": 30,
@@ -3480,7 +3480,7 @@
      "weight": 0.403
     },
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.274
     },
     {
@@ -3622,7 +3622,7 @@
      "weight": 0.1972
     },
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.4869
     },
     {
@@ -3742,7 +3742,7 @@
      "weight": 0.3539
     },
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.3957
     }
    ]
@@ -4636,7 +4636,7 @@
      "weight": 0.1897
     },
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.0217
     }
    ]
@@ -4898,7 +4898,7 @@
      "weight": 0.2165
     },
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.0152
     },
     {
@@ -5354,7 +5354,7 @@
      "weight": 0.0214
     },
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.2975
     },
     {
@@ -5646,7 +5646,7 @@
      "weight": 0.0335
     },
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.0217
     },
     {
@@ -5908,7 +5908,7 @@
    "bag": 92,
    "holdings": [
     {
-     "symbol": "币安人生",
+     "symbol": "\u5e01\u5b89\u4eba\u751f",
      "weight": 0.072
     },
     {
