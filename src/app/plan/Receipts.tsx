@@ -39,7 +39,7 @@ export function Receipts({ receipts, focus, onClose }: { receipts: Receipt[]; fo
         {receipts.map((r) => (
           <li key={r.id} data-receipt={r.id} className={`${s.receipt} ${focus === r.id ? s.receiptFocus : ""}`}>
             <div className={s.receiptTop}>
-              <span className={`${s.tier} ${s[`tier_${r.tier}`]}`}>{r.tier}</span>
+              <span className={`${s.tier} ${s[`tier_${r.tier}`]}`}>{r.tier === "keyed" ? "live" : r.tier === "keyless" ? "live · keyless" : "snapshot"}</span>
               <code className={s.endpoint}>{r.endpoint}</code>
             </div>
             <dl className={s.receiptMeta}>
